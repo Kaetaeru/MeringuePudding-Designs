@@ -207,7 +207,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | drop | table / item, chance | 물건을 떨어뜨린다 |
 | give_item / take_item | item, count | 주고받는다 |
 | money | amount | 금고에 넣거나 뺀다 |
-| xp | amount, split: `party` / `each` | XP를 준다. 전투 XP는 `party`(나눔), 마일스톤은 `each`(각자) |
+| xp | amount, split: `divide` / `whole` | 파티 XP에 더한다. 전투 XP는 `divide`(원정 인원으로 나눈 몫), 마일스톤은 `whole`(그대로) |
 | noise | radius | 소리를 낸다 |
 | light | radius, duration_s | 빛을 낸다 |
 | area | shape, radius, duration_s, tick_s, effects | 장판을 만든다 (불바다, 가스, 기름) |
@@ -412,6 +412,8 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | pickpocket | crouch_E | 손재주 vs 수동 지각 |
 | first_aid | E (쓰러진 동료) | 의학 |
 | help | 알림에서 E | 없음 (이점) |
+| give | E_hold (동료) | 없음 |
+| gesture | 휠 | 없음 (소리 없음) |
 | hide | C 길게 | 은신 |
 
 ### 13.2 Request, Lie
