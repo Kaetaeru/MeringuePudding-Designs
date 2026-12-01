@@ -73,6 +73,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | abilities | {str, dex, con, int, wis, cha} | |
 | level, class | 정수, Class id (선택) | 플레이어와 클래스 NPC |
 | cr | 문자열 (선택) | 몬스터 도전 등급 |
+| xp | 정수 (선택) | 처치·무력화 XP. 비우면 Constants의 `xp_by_cr`로 계산하고, NPC는 템플릿 값을 쓴다(10 런과 성장 문서 6.3절). |
 | speed | 배율 (플레이어 걷기 = 1) | |
 | senses | {view_angle, view_range_lit, view_range_dark, darkvision} | 07 몬스터 도감 1.3절 |
 | skills | {기술 id: 보정} | 지정하지 않으면 능력치 보정만 |
@@ -206,6 +207,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | drop | table / item, chance | 물건을 떨어뜨린다 |
 | give_item / take_item | item, count | 주고받는다 |
 | money | amount | 금고에 넣거나 뺀다 |
+| xp | amount, split: `party` / `each` | XP를 준다. 전투 XP는 `party`(나눔), 마일스톤은 `each`(각자) |
 | noise | radius | 소리를 낸다 |
 | light | radius, duration_s | 빛을 낸다 |
 | area | shape, radius, duration_s, tick_s, effects | 장판을 만든다 (불바다, 가스, 기름) |
@@ -494,6 +496,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | groups | {floor: [{group, weight}]} | |
 | special_rooms | Room id 목록 | |
 | endpoint | Room id | |
+| endpoint_xp | 정수 | 종착점 클리어 마일스톤 XP |
 | category_weights | {category: 배율} | 08 던전 문서 4.2절 |
 | object_weights | {object: 배율} | 08 던전 문서 12.6절 |
 | living_object_chance | 확률 | 악마의 항문 0.2 |
@@ -554,6 +557,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | freedom | `attitude_dc`, `notoriety_tiers`, `fines`, `vision_angle: 120` |
 | dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor` |
 | party | `party_scale: {1: 0.5, 2: 0.7, 3: 0.85, 4: 1.0}` |
+| progression | `xp_by_cr`, `xp_levels: {2: 300, 3: 900, 4: 2700, 5: 6500}`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.15` |
 
 ## 18. 파일 구성 (권장)
 
