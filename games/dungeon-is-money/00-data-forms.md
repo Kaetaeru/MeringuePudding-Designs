@@ -325,7 +325,8 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | 필드 | 형식 | 설명 |
 |------|------|------|
 | id, name, desc | id, 문자열 키 | desc는 01 세계관의 톤 가이드를 따른다 |
-| category | `metal` / `monster_part` / `herb` / `relic` / `jewelry` / `junk` / `food` / `document` / `gear` / `relic_gear` / `story` / `consumable` / `tool` | 상인의 매입 분류 |
+| category | `metal` / `monster_part` / `herb` / `relic` / `jewelry` / `junk` / `food` / `document` / `gear` / `relic_gear` / `story` / `consumable` / `tool` / `magic` / `gem` / `art` | 상인의 매입 분류 |
+| tier | 1 / 2 / 3 | 나오는 굴 티어 |
 | material, weight, tags | | Entity와 같다 |
 | value | cp | 기준가 |
 | rarity | `common` / `uncommon` / `rare` | 감정 DC와 가격 공개 여부 |
@@ -336,6 +337,14 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | on_break | Effect 목록 (선택) | 깨지면 (기름 바닥, 산 웅덩이) |
 | clue | Clue id (선택) | |
 | disguise_of | Item id (선택) | 깨진 유리 구슬처럼 다른 것처럼 보이는 물건 |
+| magic | 블록 (선택) | 마법 물건이면 아래 필드 |
+| magic.rarity | `common` / `uncommon` / `rare` / `very_rare` | 가격과 감정 DC(06 경제와 아이템 문서 7.1절) |
+| magic.attunement | 참/거짓 | |
+| magic.bonus | 정수 | 무기는 피해와 튕김 확률, 갑옷은 AC |
+| magic.charges | {max, recharge} (선택) | 구슬, 사용 횟수 |
+| magic.cursed | 블록 (선택) | {reveal: `on_attune`, effects: Effect 목록, remove_by: [`remove_curse`, `temple`]} |
+| magic.passive | Effect 목록 | 장착하거나 조율하면 계속 적용 (STR 19, 은신 이점 등) |
+| magic.capacity | {weight, max_size} (선택) | 보관 가방처럼 무게를 지우는 용기 |
 
 ```yaml
 - id: lamp_oil
