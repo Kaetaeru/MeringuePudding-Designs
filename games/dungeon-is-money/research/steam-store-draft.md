@@ -5,6 +5,8 @@
 > 2026-12-02 대화와 주사위 결정 반영: NPC는 주사위 눈을 소리 내어 읽지 않는다. 고블린 눈 읽기("…넷.", "하나.")를 빼고, 고개로 주사위를 따라 보기, 주사위 위의 결과 판, 자연 1 뒤 무리 돌격으로 바꿨다(1장 B, 2장, 5장, 6장). 녹음 대사는 없다.
 > 2026-12-02 반영: 레벨 1~10과 서브클래스 카드, 캐릭터 만들기 없음, 런의 끝(파산, 감옥, 최종 보스와 결말 두 개), 전원 입장, 입장료 인상 30%, 깨지는 전리품, 매입소 [전부 팔기], 내성 굴림 없음, 새 목소리 소음 규칙, 가격 9.99달러, 영어 이름, 출시 언어 계획, 일정 보류(입대). 근거는 [퀘스처네어](questionnaire.md) 맨 끝 세 절과 README 16장.
 
+> **2026-12-02 출시 결정 반영:** 2027-02-16(화) **정식 출시**(얼리 액세스 아님). 기본 출시판은 품삯 굴(3층 + 고블린 두목 방), 레벨 1~3, 2~4인(1인도 막지 않음)이다. 확장 1(송장 창고, 레벨 4~6)과 확장 2(악마의 항문, 결말 두 개, 레벨 7~10)는 1/10, 1/17에 정한다(README 14.5절). 그래서 짧은 설명, 게임 소개, 기능 목록을 기본 출시판에 맞추고 확장이 들어가면 바꿀 줄에 `[확장 1]`, `[확장 2]` 표시를 했다. 얼리 액세스 FAQ는 지웠다(3장). 일정은 [출시 계획](dev-plan.md)을 따른다(8장).
+
 ## 0. 먼저 읽을 것
 
 ### 0.1 이 초안의 규칙
@@ -14,7 +16,7 @@
 - **"D&D", "Dungeons & Dragons"를 어디에도 쓰지 않는다.** 규칙 출처는 7장의 SRD 출처 문구와 "5E 호환(5E compatible)" 표현으로만 밝힌다.
 - **숨겨진 진실(01 세계관 8장)은 상점에 쓰지 않는다.** 오르마, "갱은 몸속이다" 같은 내용은 금지. "갱은 숨을 쉰다"까지만 공개된 사실이다.
 - **최종 보스도 이름을 쓰지 않는다.** 아우렌 왕, 카노푸스 단지는 상점에 쓰지 않는다. "가장 깊은 굴 끝에 무언가가 있다"와 "결말은 두 개"까지만 쓴다.
-- **얼리 액세스 규칙:** 상점에는 출시 빌드에 실제로 있는 것만 쓴다. 미래 기능은 약속이 아니라 "현재 계획"으로 쓴다(스팀 규칙: 미래에 대해 구체적인 약속을 하지 않는다).
+- **출시 규칙:** 상점에는 출시 빌드에 실제로 있는 것만 쓴다. 다음 업데이트를 약속하지 않는다(스팀 규칙: 미래에 대해 구체적인 약속을 하지 않는다). 관문의 회색 "곧 열림" 굴은 게임 안에 보이는 것이지만, 상점 글에서는 언제 열린다고 쓰지 않는다.
 - `[확인]` 표시는 출시 빌드나 팀 결정으로 채울 자리다.
 
 ### 0.2 고유명사 영어 표기 (가안)
@@ -40,51 +42,53 @@
 
 ## 1. 짧은 설명 (Short Description) — 3종
 
-스팀의 짧은 설명 칸은 약 300자다. 아래 글자 수는 공백 포함이다. 세 가지는 서로 다른 훅이다. A/B 테스트 대신, 상점 공개 → 넥스트 페스트 → 얼리 액세스 단계마다 하나씩 바꿔 쓰는 것도 방법이다.
+스팀의 짧은 설명 칸은 약 300자다. 아래 글자 수는 공백 포함이다. 세 가지는 서로 다른 훅이다. 상점 공개 때는 A, 출시 주에는 B(트레일러 첫 컷과 맞춘다), 첫 업데이트 때 C로 바꿔 쓰는 안을 권한다.
 
-**출시 언어 계획 `[미정]` (2026-12-02):** 영어와 일본어를 먼저 낸다. 한국어는 한국 등급분류(게임물관리위원회) 뒤에 낸다. 그래서 상점 글은 영어와 일본어가 먼저이고, 한국어 글은 한국어 출시 때 쓴다. 한국 판매 방식(등급분류, 자체등급분류 사업자를 통한 등급, 한국 지역 판매 제외)은 게임위와 스토브에 직접 확인한 뒤 정한다(퀘스처네어 Q48 메모). 일본어 글은 모두 원어민 검수 전 가안이다.
+**출시 언어 (2026-12-02 결정, 로드맵 6장 K1):** 영어와 일본어로 낸다. 한국 지역은 출시 때 팔지 않고, 한국어 글은 한국어 출시 때 쓴다. 일본어 글은 일본어 테스터와 디자이너가 검수한다(유료 검수 없음).
 
 ### A. 돈과 입장료 (경제 훅) — 추천: 상점 첫 공개
 
-**KR (152자)**
+**KR (150자)**
 
-> 입장료를 내고 던전에 들어간다. 녹슨 경첩, 고블린 이빨, 벽에 박힌 횃불걸이까지 뜯어 나와 전부 판다. 원정이 끝날 때마다 남작은 입장료를 30% 올린다. 욕심낸 만큼 무겁고, 무거운 만큼 느리다. 파산하기 전에 갱 맨 밑바닥까지 가라. 1~4인 협동 1인칭 던전 루터.
+> 입장료를 내고 던전에 들어간다. 녹슨 경첩, 고블린 이빨, 벽에 박힌 횃불걸이까지 뜯어 나와 전부 판다. 원정이 끝날 때마다 남작은 입장료를 올린다. 욕심낸 만큼 무겁고, 무거운 만큼 느리다. 파산하기 전까지 몇 번을 버틸 수 있을까. 2~4인 협동 1인칭 던전 루터.
 
-**EN (298 chars)**
+`[확장 2]` 마지막 두 문장 앞에 "파산하기 전에 갱 맨 밑바닥까지 가라."를 되살릴 수 있다.
 
-> Pay the toll, walk in, and strip the place bare: rusty hinges, goblin teeth, the torch brackets off the walls. Everything sells. After every expedition the Baron raises the toll by 30%. Greed makes you heavy, and heavy makes you slow. Reach the bottom before you go broke. 1–4 player co-op looting.
+**EN (296 chars)**
+
+> Pay the toll, walk in, and strip the place bare: rusty hinges, goblin teeth, the torch brackets off the walls. Everything sells. After every expedition the Baron raises the toll. Greed makes you heavy, and heavy makes you slow. How long can you last before you go broke? 2–4 player co-op looting.
 
 **JA (139字)**
 
-> 通行料を払ってダンジョンに入る。錆びた蝶番、ゴブリンの歯、壁の松明掛けまで剥がして持ち帰り、全部売る。遠征が終わるたびに男爵は通行料を30%引き上げる。欲張るほど重く、重いほど遅い。破産する前に、坑道の底までたどり着け。1～4人協力プレイ、一人称視点のダンジョンお宝漁りゲーム。
+> 通行料を払ってダンジョンに入る。錆びた蝶番、ゴブリンの歯、壁の松明掛けまで剥がして持ち帰り、全部売る。遠征が終わるたびに男爵は通行料を引き上げる。欲張るほど重く、重いほど遅い。破産するまで、何回の遠征を生き延びられるか。2～4人協力プレイ、一人称視点のダンジョンお宝漁りゲーム。
 
-### B. 고블린이 따라 보는 주사위 (판정 훅) — 추천: 넥스트 페스트 (트레일러 첫 컷과 맞춘다)
+### B. 고블린이 따라 보는 주사위 (판정 훅) — 추천: 출시 주 (트레일러 첫 컷과 맞춘다)
 
 **KR (181자)**
 
-> 이 세계에서는 모두가 주사위를 들고 다닌다. 고블린에게 거짓말을 하면 당신의 d20이 고블린 발밑으로 굴러가고, 고블린은 고개를 돌려 멈출 때까지 주사위를 따라 본다. 주사위 위에 뜬 글자는 "자연 1". 무리 전체가 달려든다. 진지한 세계, 대놓고 굴리는 판정. 5E 호환 규칙으로 즐기는 1~4인 협동 1인칭 던전 루터.
+> 이 세계에서는 모두가 주사위를 들고 다닌다. 고블린에게 거짓말을 하면 당신의 d20이 고블린 발밑으로 굴러가고, 고블린은 고개를 돌려 멈출 때까지 주사위를 따라 본다. 주사위 위에 뜬 글자는 "자연 1". 무리 전체가 달려든다. 진지한 세계, 대놓고 굴리는 판정. 5E 호환 규칙으로 즐기는 2~4인 협동 1인칭 던전 루터.
 
 **EN (298 chars)**
 
-> Everyone in this world carries a die. Lie to a goblin and your d20 rolls to its feet. It follows the die with its head until it stops. Natural 1. The whole pack charges. A serious world where every check is a real roll everyone watches. 1-4 player first-person co-op looting on 5E compatible rules.
+> Everyone in this world carries a die. Lie to a goblin and your d20 rolls to its feet. It follows the die with its head until it stops. Natural 1. The whole pack charges. A serious world where every check is a real roll everyone watches. 2-4 player first-person co-op looting on 5E compatible rules.
 
 **JA (153字)**
 
-> この世界では誰もがサイコロを持ち歩いている。ゴブリンに嘘をつけば、あなたのd20はゴブリンの足元へ転がっていく。ゴブリンは止まるまでサイコロを目で追う。浮かんだ文字は「出目1」。群れが一斉に襲いかかる。世界は大真面目、判定は目の前で振る。5E互換ルールで遊ぶ、1～4人協力の一人称ダンジョンお宝漁りゲーム。
+> この世界では誰もがサイコロを持ち歩いている。ゴブリンに嘘をつけば、あなたのd20はゴブリンの足元へ転がっていく。ゴブリンは止まるまでサイコロを目で追う。浮かんだ文字は「出目1」。群れが一斉に襲いかかる。世界は大真面目、判定は目の前で振る。5E互換ルールで遊ぶ、2～4人協力の一人称ダンジョンお宝漁りゲーム。
 
 ### C. 목소리, 목격, 숨 (자유도 훅)
 
 **KR (150자)**
 
-> 떠들어도 된다. 몬스터는 고함만 듣는다. 하지만 당신을 눈치챈 놈은 말소리까지 듣는다. 소매치기, 뇌물, 시체 숨기기. 범죄는 누가 봤을 때만 범죄다. 숨을 쉬는 갱도가 안에 남은 자를 삼키기 전에, 들 수 있는 건 전부 들고 나와라. 1~4인 협동 1인칭 던전 루터.
+> 떠들어도 된다. 몬스터는 고함만 듣는다. 하지만 당신을 눈치챈 놈은 말소리까지 듣는다. 소매치기, 뇌물, 시체 숨기기. 범죄는 누가 봤을 때만 범죄다. 숨을 쉬는 갱도가 안에 남은 자를 삼키기 전에, 들 수 있는 건 전부 들고 나와라. 2~4인 협동 1인칭 던전 루터.
 
 **EN (299 chars)**
 
-> Talk all you want. Monsters only hear you shout, until one notices you. Then it hears every word. Pick pockets, bribe guards, hide bodies. It's only a crime if someone sees it. Carry out everything you can before the mine breathes and swallows whoever is still inside. 1-4 player first-person co-op.
+> Talk all you want. Monsters only hear you shout, until one notices you. Then it hears every word. Pick pockets, bribe guards, hide bodies. It's only a crime if someone sees it. Carry out everything you can before the mine breathes and swallows whoever is still inside. 2-4 player first-person co-op.
 
 **JA (143字)**
 
-> おしゃべりは自由だ。モンスターが聞きつけるのは叫び声だけ。ただし、こちらに気づいたやつには普通の声も聞こえている。スリ、賄賂、死体隠し。罪は見られたときだけ罪になる。息をする坑道が中に残った者を呑み込む前に、持てるものは全部持ち出せ。1～4人協力プレイの一人称ダンジョンお宝漁りゲーム。
+> おしゃべりは自由だ。モンスターが聞きつけるのは叫び声だけ。ただし、こちらに気づいたやつには普通の声も聞こえている。スリ、賄賂、死体隠し。罪は見られたときだけ罪になる。息をする坑道が中に残った者を呑み込む前に、持てるものは全部持ち出せ。2～4人協力プレイの一人称ダンジョンお宝漁りゲーム。
 
 ---
 
@@ -128,12 +132,12 @@
 
 ▶ 움짤: 관문 게시판에 새 칙령이 붙고, 공동 금고의 숫자가 줄어드는 장면
 
-- 원정을 한 번 마칠 때마다 남작이 관문세를 30% 올린다.
+- 원정을 한 번 마칠 때마다 남작이 관문세를 35% 올린다. `[확장 1이 들어가면 30%]`
 - 원정에는 파티 전원이 함께 들어간다. 입장료도 전원 몫을 낸다.
 - 돌아오면 관문 출구 매입소에서 [전부 팔기] 한 번으로 판다. 흥정은 파티가 함께, 매입소 저울잡이와 테이블 위에서 주사위를 굴린다.
 - 판매 수익, 입장료, 부활 벌금이 모두 파티의 공동 금고 하나로 오간다. 전원의 입장료를 낼 돈이 없으면 파산이다. 파산도 다 함께 한다.
-- 런은 파산하거나, 감옥에 가거나, 가장 깊은 굴 끝의 무언가를 쓰러뜨리면 끝난다. 결말은 두 개다. 한 판은 원정 10번 안팎, 약 3시간이다.
-- 끝나면 기록이 남는다. 버틴 원정 수, 가장 비싸게 판 물건, 그리고 누가 누구를 죽였는지.
+- 런은 파산하거나 감옥에 가면 끝난다. 한 판은 원정 10번 안팎, 약 3시간이다. `[확장 2: "가장 깊은 굴 끝의 무언가를 쓰러뜨려도 끝난다. 결말은 두 개다."를 더한다]`
+- 버틴 원정 수가 점수이고, 같으면 번 돈이 가른다. 기록에는 가장 비싸게 판 물건과, 누가 누구를 죽였는지가 남는다.
 
 #### 몬스터도 당신 목소리를 듣는다
 
@@ -141,7 +145,7 @@
 
 - 근접 음성. 가까이 있어야 동료와 말할 수 있다. 흩어지면 정말로 혼자가 된다.
 - 평소에는 마음껏 떠들어도 된다. 몬스터는 고함만 듣는다. 하지만 당신을 눈치챈 몬스터는 보통 말소리까지 듣는다. 그 순간 "쉿" 하는 것이 기술이다.
-- 죽은 사람의 목소리는 산 사람에게 들리지 않는다. 클레릭이 시체와 대화 주문을 걸어 주면, 60초 동안 시체가 당신 목소리로 말한다.
+- 죽은 사람의 목소리는 산 사람에게 들리지 않는다. 클레릭이 시체와 대화 주문을 걸어 주면, 60초 동안 시체가 당신 목소리로 말한다. `[확장 1: 시체와 대화는 3레벨 주문(클레릭 5레벨)이라 기본 출시판에는 없다. 기본만 나가면 둘째 문장을 뺀다]`
 
 #### 몰래 하면 괜찮다. 들키면 값을 치른다
 
@@ -171,25 +175,24 @@
 
 - 화면에 타이머는 없다. 먼 들숨 소리가 들리고 횃불 불꽃이 갱 안쪽으로 기울면 서둘러야 한다.
 - 숨이 올 때 안에 남은 사람은 삼켜진다. 가방도 함께 사라진다. 다음 원정에 데려가려면 금고에서 부활 벌금을 낸다.
-- 관문 안쪽에는 굴이 여럿 있다. 공식 이름은 번호지만 아무도 그렇게 부르지 않는다. 광부들은 품삯 굴, 송장 창고, 악마의 항문이라고 부른다.
+- 관문 안쪽에는 굴이 여럿 있다. 공식 이름은 번호지만 아무도 그렇게 부르지 않는다. 지금 관문이 들여보내는 곳은 광부들이 품삯 굴이라 부르는 굴이다. `[확장 1·2: 들어간 굴 이름(송장 창고, 악마의 항문)을 더한다]`
 
 #### 직업 하나 고르고 바로 들어간다
 
-▶ 움짤: 레벨업 화면에 서브클래스 카드 3장이 펼쳐지고 하나를 고르는 장면
+▶ 움짤: 레벨 3이 되는 긴 휴식에서 서브클래스 카드 3장이 펼쳐지고 하나를 고르는 장면
 
 - 캐릭터 만들기는 없다. 파이터, 로그, 클레릭 중 하나를 고르면 바로 여관에 선다. 같은 직업을 고른 친구와는 망토 색과 문양으로 구분한다.
-- 레벨은 1부터 10까지. 짝수 레벨에는 클래스 특성을 받고, 홀수 레벨(3·5·7·9)에는 서브클래스 카드 3장 중 1장을 고른다. 런마다 빌드가 달라진다.
-- 클래스마다 서브클래스가 둘이다. 하나는 처음부터 열려 있고, 이 게임에만 있는 서브클래스(짐꾼 투사, 협잡꾼, 장례 영역)는 플레이로 해금한다.
-- 런이 끝나면 레벨과 돈은 사라진다. 해금은 남는다.
+- 레벨은 1부터 3까지. 레벨 2에는 클래스 특성을, 레벨 3에는 서브클래스와 카드 3장 중 1장을 받는다. 그 뒤로 커지는 것은 장비와 금고다. `[확장 1: 레벨 1~6, 확장 2: 레벨 1~10과 홀수 레벨마다 카드]`
+- 런이 끝나면 레벨과 돈은 사라진다. 기록과 단서는 남는다.
 
-#### 얼리 액세스에 들어 있는 것 `[확인: 출시 빌드 기준]`
+#### 출시 버전에 들어 있는 것 `[확인: 출시 빌드 기준]`
 
-- 1~4인 온라인 협동(친구 초대 전용). 혼자서도 할 수 있다. 여관에서 동료를 고용할 수 있다.
-- 클래스 3종(파이터, 로그, 클레릭), 레벨 1~10. 클래스마다 서브클래스 2개(하나는 해금), 서브클래스마다 카드 6장
-- 굴 3곳(티어마다 하나), 가장 깊은 굴 끝의 최종 보스와 결말 두 개
-- 여관 "기울어진 저울"과 이름 있는 NPC 12명
+- 2~4인 온라인 협동(친구 초대 전용). 혼자서도 시작할 수 있다.
+- 클래스 3종(파이터, 로그, 클레릭), 레벨 1~3, 클래스마다 서브클래스 1개 `[확장 1: 레벨 1~6] [확장 2: 레벨 1~10]`
+- 굴 1곳: 품삯 굴(3층과 고블린 두목 방) `[확장 1: + 송장 창고] [확장 2: + 악마의 항문, 가장 깊은 굴 끝의 최종 보스와 결말 두 개]`
+- 여관 "기울어진 저울"과 이름 있는 NPC 12명, 관문 매입소
 - 5E 호환 규칙: 능력치, d20 판정, 이점과 불리, 사망 내성. 그 밖의 내성 굴림은 없다. 범위 공격과 함정은 움직여서 피한다.
-- 지원 언어 `[미정]`: 영어, 일본어. 한국어는 한국 등급분류 뒤 지원할 계획이다.
+- 지원 언어: 영어, 일본어(인터페이스와 자막). 키보드와 마우스.
 
 (이 아래에 7.1절의 SRD 출처 문구를 붙인다.)
 
@@ -226,12 +229,12 @@ Going in costs a toll.
 
 ▶ GIF: a new decree nailed to the gate board while the party coffer drains
 
-- Every time you finish an expedition, the Baron raises the toll by 30%.
+- Every time you finish an expedition, the Baron raises the toll by 35%. `[Expansion 1: 30%]`
 - The whole party goes in together, and the whole party pays.
 - Back outside, the buyer's counter at the gate takes everything with one "Sell All". Haggling is one roll for the whole party, dice on the table against the buyer's.
 - Sales, tolls and resurrection fines all go through one shared party coffer. If it can't cover everyone's toll, you're bankrupt. Bankruptcy is a group activity.
-- A run ends when you go broke, go to jail, or kill whatever waits at the bottom of the deepest shaft. There are two endings. A run is about ten expeditions, around three hours.
-- Then you get the record: expeditions survived, the most expensive thing you sold, and who killed whom.
+- A run ends when you go broke or go to jail. A run is about ten expeditions, around three hours. `[Expansion 2: add "or kill whatever waits at the bottom of the deepest shaft. There are two endings."]`
+- Your score is how many expeditions you survived, with total earnings as the tiebreaker. The record also keeps the most expensive thing you sold, and who killed whom.
 
 #### Monsters can hear you
 
@@ -239,7 +242,7 @@ Going in costs a toll.
 
 - Proximity voice chat. You have to be close to talk. Split up and you really are alone.
 - Talk all you want. Monsters only hear you shout. But once a monster is onto you, it hears normal talk too. Knowing when to say "shh" is the skill.
-- The dead can't talk to the living. Unless your cleric casts speak with dead, and your corpse gets sixty seconds to talk in your voice.
+- The dead can't talk to the living. Unless your cleric casts speak with dead, and your corpse gets sixty seconds to talk in your voice. `[Expansion 1 only: speak with dead is a 3rd-level spell. Cut the second sentence for the base launch]`
 
 #### It's fine if nobody sees
 
@@ -269,117 +272,45 @@ Going in costs a toll.
 
 - There's no timer on screen. When you hear a distant inhale and the torch flames start leaning deeper into the mine, it's time to leave.
 - Anyone still inside when the mine breathes is swallowed. So is their bag. Bringing them back next expedition costs a fine from the coffer.
-- Past the gate there are several shafts. They have official numbers, but nobody uses them. The miners call them the Wage Pit, the Corpse Cellar and the Devil's Arsehole.
+- Past the gate there are several shafts. They have official numbers, but nobody uses them. Right now the gate only lets you into the one the miners call the Wage Pit. `[Expansions 1–2: name the shafts that are in]`
 
 #### Pick a class and go
 
-▶ GIF: three subclass cards fanning out on the level-up screen, one gets picked
+▶ GIF: on the long rest that reaches level 3, three subclass cards fan out and one gets picked
 
 - No character creation. Pick Fighter, Rogue or Cleric and you're standing in the tavern. Friends on the same class get their own cloak color and mark.
-- Levels 1 to 10. Even levels give class features. Odd levels (3, 5, 7, 9) deal you three subclass cards to pick one from, so every run builds differently.
-- Each class has two subclasses. One is open from the start. The other, original to this game (Porter, Swindler, Funeral Domain), is unlocked by playing.
-- When a run ends, your levels and money are gone. Unlocks stay.
+- Levels 1 to 3. Level 2 gives a class feature, level 3 gives your subclass and one card out of three. After that, what grows is your gear and your coffer. `[Expansion 1: levels 1–6. Expansion 2: levels 1–10, a card every odd level]`
+- When a run ends, your levels and money are gone. Your records and clues stay.
 
-#### In Early Access `[confirm against the launch build]`
+#### What's in the game `[confirm against the launch build]`
 
-- 1–4 player online co-op (friends and invite codes only). Playable solo, with hirelings from the tavern.
-- 3 classes (Fighter, Rogue, Cleric), levels 1–10. Two subclasses per class (one unlockable), six cards per subclass
-- 3 shafts, one per tier, with a final boss at the bottom of the last one and two endings
-- The tavern The Tilted Scale with 12 named NPCs
+- 2–4 player online co-op (friends and invite codes only). You can also start alone.
+- 3 classes (Fighter, Rogue, Cleric), levels 1–3, one subclass per class `[Expansion 1: levels 1–6] [Expansion 2: levels 1–10]`
+- 1 shaft: the Wage Pit, three levels and the goblin boss's room `[Expansion 1: + the Corpse Cellar] [Expansion 2: + the Devil's Arsehole, a final boss at the bottom and two endings]`
+- The tavern The Tilted Scale with 12 named NPCs, and the buyer's counter at the gate
 - 5E compatible rules: ability scores, d20 checks, advantage and disadvantage, death saves. No other saving throws: you dodge area attacks and traps by moving.
-- Languages `[undecided]`: English and Japanese. Korean is planned after the Korean age rating.
+- Languages: English and Japanese (interface and subtitles). Keyboard and mouse.
 
 (Paste the SRD attribution from 7.1 below this.)
 
 ---
 
-## 3. 얼리 액세스 FAQ
+## 3. 출시 형태와 가격
 
-근거는 README 14장(14.1 만들 것, 14.4 업데이트 계획)과 퀘스처네어 Q41·Q46이다. 가격은 9.99달러로 정했고(Q46), 기간은 `[결정 필요]`로 둔다. 스팀 규칙상 날짜나 기능을 약속하지 않는다.
+- 2026-12-02 결정으로 **정식 출시**다. 얼리 액세스 FAQ(옛 3.1, 3.2절)는 필요 없어 지웠다. 옛 글은 git 기록에 있다.
+- 정식 출시 상점에는 업데이트 계획을 쓰지 않는다. 업데이트는 나온 뒤 공지와 상점 글 고침으로 알린다. 출시 공지(EN/JA)에도 다음 업데이트 날짜를 약속하지 않는다.
+- 커뮤니티 문장 하나는 게임 소개 맨 끝에 둘 수 있다: "버그와 의견은 디스코드와 스팀 토론장에서 받습니다. 밸런스를 바꾸면 패치 노트에 숫자로 적습니다." / "We take bug reports and feedback on Discord and the Steam forums. Balance changes go in the patch notes with the actual numbers."
 
-- README 14.4의 "대형 업데이트 간격 5개월 이하"는 내부 목표다. 디자이너의 군 복무 기간과 겹칠 수 있으므로 상점 글에는 쓰지 않는다.
-- 1.0의 기준(굴 수, 클래스 수, 레벨 상한)은 얼리 액세스 출시 때 공개한다(Q41). 숫자는 출시 전에 정해서 아래 `[확인]` 자리에 넣는다.
+### 3.1 가격 메모
 
-### 3.1 KR
-
-**왜 얼리 액세스인가요?**
-이 게임의 재미는 스크립트가 아니라 규칙 몇 개가 부딪혀서 생기는 사고에서 나옵니다. 목격, 악명, 근접 음성, 물리, 주사위가 어떤 사고를 만드는지는 많은 파티가 실제로 해 봐야 보입니다. 입장료, 상인 가격, 판정 난이도 같은 숫자도 실제 플레이로 맞춰야 합니다. 그래서 핵심 루프가 완성된 지금 함께 다듬으려 합니다.
-
-**얼리 액세스는 얼마나 걸리나요?**
-`[결정 필요: 입대 일정에 맞춰 다시 짬]` 피드백에 따라 짧아지거나 길어질 수 있습니다.
-
-**정식 버전은 어떻게 달라지나요?**
-지금 계획은 아래 순서입니다. 피드백에 따라 순서와 내용이 바뀔 수 있습니다. 1.0의 기준은 굴 `[확인]`곳, 클래스 `[확인]`종, 최대 레벨 `[확인]`입니다.
-
-1. 1티어 굴 추가: 유치원생들의 놀이터, 발목 수집가. 거대 쥐와 쥐 떼.
-2. 환경이 다른 1티어 굴: 물에 잠긴 축축한 겨드랑이, 독 포자가 떠다니는 방귀 동굴. 새 몬스터.
-3. 2티어와 3티어에 새 굴 하나씩.
-4. 종족과 메타 해금.
-5. 현상금 사냥꾼, 추가 클래스.
-- 그 사이사이: 클래스마다 새 서브클래스와 카드.
-
-모든 굴이 같은 규칙과 에셋 위에 서 있어서, 새 굴은 새 규칙이 아니라 새 환경과 몬스터와 물건입니다.
-
-**지금 얼리 액세스 버전은 어떤 상태인가요?** `[확인: 출시 빌드 기준]`
-- 여관 "기울어진 저울" 1곳, 이름 있는 NPC 12명과 런을 넘어 이어지는 이야기
-- 굴 3곳(티어마다 하나): 품삯 굴, 송장 창고, 악마의 항문. 가장 깊은 굴 끝에 최종 보스가 있습니다.
-- 클래스 3종(파이터, 로그, 클레릭), 레벨 1~10. 클래스마다 서브클래스 2개(하나는 플레이로 해금)
-- 1~4인 온라인 협동과 근접 음성, 실물 주사위 판정, 목격과 악명, 고블린과 코볼드 협상
-- 한 판을 처음부터 끝까지 할 수 있습니다. 파산하거나 감옥에 가면 게임 오버, 최종 보스를 쓰러뜨리면 결말 두 개 중 하나를 봅니다. 한 판은 원정 10번 안팎, 약 3시간입니다.
-- 가격, 입장료, 난이도는 초기값이고 계속 조정합니다.
-- Windows를 먼저 지원합니다. Steam Deck과 Linux 지원 상태는 `[확인]`.
-- 지원 언어는 `[미정]` 영어, 일본어입니다. 한국어는 한국 등급분류를 받은 뒤 지원할 계획입니다.
-- 공개 매칭은 없습니다. 친구 초대와 초대 코드로만 함께합니다.
-
-**얼리 액세스 동안과 이후의 가격이 다른가요?**
-`[확인]` 가격은 9.99달러입니다. 게임 안 유료 결제(소액결제)는 없습니다. 정식 출시 때 가격을 바꾸게 되면 미리 공지합니다.
-
-**커뮤니티는 개발에 어떻게 참여하나요?**
-디스코드와 스팀 토론장에서 버그와 의견을 받습니다. 업데이트 순서는 얼리 액세스 피드백으로 정합니다. 가장 많이 원하는 굴이 먼저 나옵니다. 밸런스 변경은 패치 노트에 숫자로 공개합니다. 웃긴 사고 클립은 언제나 환영합니다.
-
-### 3.2 EN
-
-**Why Early Access?**
-This game isn't built from scripts. It's built from a few rules colliding: witnesses, notoriety, proximity voice, physics and dice. The only way to see what those collisions produce is to have a lot of parties play it. Numbers like tolls, merchant prices and check difficulty also need real play to tune. The core loop is done, and we want to sharpen it with you.
-
-**Approximately how long will this game be in Early Access?**
-`[decision needed: to be rescheduled around the military service dates]` It may get shorter or longer with feedback.
-
-**How is the full version planned to differ from the Early Access version?**
-This is the current plan, in order. Order and content may change based on feedback. The bar for 1.0 is `[confirm]` shafts, `[confirm]` classes and a level cap of `[confirm]`.
-
-1. New tier 1 shafts: the Kindergarten and the Ankle Collector. Giant rats and rat swarms.
-2. Tier 1 shafts with their own environments: the flooded Damp Armpit and the spore-filled Fart Cave. New monsters.
-3. One new shaft each for tiers 2 and 3.
-4. Races and meta unlocks.
-5. Bounty hunters and more classes.
-- Along the way: new subclasses and cards for each class.
-
-Every shaft runs on the same rules and assets, so a new shaft means a new environment, monsters and loot, not new rules.
-
-**What is the current state of the Early Access version?** `[confirm against the launch build]`
-- One tavern, The Tilted Scale, with 12 named NPCs whose stories continue across runs
-- 3 shafts, one per tier: the Wage Pit, the Corpse Cellar and the Devil's Arsehole. A final boss waits at the bottom of the last one.
-- 3 classes (Fighter, Rogue, Cleric), levels 1–10. Two subclasses per class, one unlocked by playing
-- 1–4 player online co-op with proximity voice, physical dice checks, witnesses and notoriety, goblin and kobold negotiation
-- A full run is playable, start to finish. Bankruptcy or jail is game over. Beat the final boss and you get one of two endings. A run is about ten expeditions, around three hours.
-- Prices, tolls and difficulty are starting values and will keep changing.
-- Windows first. Steam Deck and Linux status: `[confirm]`.
-- Languages `[undecided]`: English and Japanese. Korean is planned after the Korean age rating.
-- No public matchmaking. You play with friends via invites and codes.
-
-**Will the game be priced differently during and after Early Access?**
-`[confirm]` The price is $9.99. There are no microtransactions. If the price changes at full release, we will announce it in advance.
-
-**How are you planning on involving the Community in your development process?**
-We take bug reports and feedback on Discord and the Steam forums. Early Access feedback decides the update order, so the shaft most players ask for comes first. Balance changes are posted in patch notes with the actual numbers. Clips of things going wrong are always welcome.
-
-### 3.3 가격 메모 (스팀 규칙)
-
-- **정한 것 (2026-12-02, Q46):** 9.99달러, 소액결제 없음. 코스메틱이 생기면 게임 안 화폐로만 판다. 얼리 액세스를 이보다 낮게 시작할지는 `[확인]`. 국내 가격(11,000~12,000원 안)은 한국어 출시 때 정한다.
-- 얼리 액세스 가격은 다른 상점의 가격보다 높으면 안 된다.
-- 얼리 액세스에서 상시 할인은 쓸 수 없다. 낮은 기본가로 시작하는 것이 정석이다.
-- 가격을 올리면 30일 동안 할인을 할 수 없다. 정식 출시 할인도 포함이다. 정식 출시 직전에 값을 올리면 출시 할인이 막힌다.
+- **정한 것 (Q46):** $9.99, 소액결제 없음. 코스메틱이 생기면 게임 안 화폐로만 판다.
+- **다시 묻는 것:** Q46은 MVP 전체(굴 3개, 레벨 1~10)를 보고 정했다. 출시판이 작아져 다시 본다. 추천은 1/17에 확장 2가 들어가면 $9.99, 아니면 $7.99다(출시 계획 11장 질문 1).
+- 국내 가격(11,000~12,000원 안)은 한국어 출시 때 정한다.
+- **Steam 할인 규칙 (Steamworks 할인 문서, 2026-12-02 확인):**
+  - 출시 할인은 출시 전에 걸어야 하고, 7~14일, 40% 이하다.
+  - 할인과 할인 사이에는 30일을 쉰다. 계절 할인은 이 규칙에서 빠진다. 하지만 출시 뒤 30일 안과 값을 올린 뒤 30일 안에는 계절 할인에 들어갈 수 없다.
+  - 어느 통화든 값을 올리면 30일 동안 할인할 수 없다. 내리는 것은 괜찮다.
+  - 그래서 낮게 시작해 큰 업데이트 때 올리는 편이, 높게 시작해 할인으로 버티는 편보다 일정이 덜 막힌다.
 
 ---
 
@@ -413,7 +344,7 @@ We take bug reports and feedback on Discord and the Steam forums. Early Access f
 | 6 | Co-op | 4/5 | Online Co-Op과 함께 검색 필터에 걸린다. |
 | 7 | Physics | REPO, PEAK, CW | 들기, 던지기, 깨지는 전리품("−3gp"), 불바다, 무너지는 다리. |
 | 8 | Fantasy | DaD | SF가 대부분인 비교군과 갈라지는 점. |
-| 9 | Roguelite | — | 런 구조. 파산이나 감옥이면 초기화되고 서브클래스 해금만 남는다. README의 장르 정의. |
+| 9 | Roguelite | — | 런 구조. 파산이나 감옥이면 초기화되고 기록과 단서만 남는다. README의 장르 정의. |
 | 10 | Procedural Generation | 4/5 | 원정마다 새로 생성되는 던전. |
 | 11 | Multiplayer | 4/5 | 겹침 확보. |
 | 12 | Funny | LC, REPO, CW | 분위기 태그. Comedy와 함께 쓴다. |
@@ -432,17 +363,17 @@ We take bug reports and feedback on Discord and the Steam forums. Early Access f
 - Extraction Shooter, PvP, Battle Royale: PvP가 없고 총이 없다. 잘못 들어온 손님은 부정 평가를 남긴다.
 - Sci-fi, Robots, Aliens, Post-apocalyptic: 해당 없음.
 - "Dungeons & Dragons"류 태그: 스팀 태그 목록에 없고(2026-12-01 확인), 있어도 쓰지 않는다. "Proximity Chat" 태그도 목록에 없다. 근접 음성은 설명문으로 알린다.
-- Early Access: 장르에서 얼리 액세스를 고르면 보통 따로 붙는다. 붙지 않으면 20번째 칸 후보.
+- Early Access: 정식 출시라 붙지 않는다(2026-12-02 결정).
 
 ### 4.3 장르와 카테고리
 
 | 항목 | 선택 | 이유 |
 |------|------|------|
-| 장르 | Action, Adventure, RPG, Indie, Early Access | 비교군의 Action, Adventure, Indie에 RPG를 더한다. 클래스, 레벨 1~10, 서브클래스 카드, 5E 호환 규칙이 있다. |
-| 플레이어 | Single-player, Online Co-op | 혼자서도 된다(11 문서 1장). 공개 매칭이 없으므로 "Online PvP", "MMO"는 고르지 않는다. |
+| 장르 | Action, Adventure, RPG, Indie | 비교군의 Action, Adventure, Indie에 RPG를 더한다. 클래스, 레벨, 서브클래스 카드, 5E 호환 규칙이 있다. 정식 출시라 Early Access는 고르지 않는다. |
+| 플레이어 | Online Co-op. Single-player는 체크하지 않는 안을 권한다 | 혼자서도 시작할 수 있지만(11 문서 1장, README 14.5) 2~4인용으로 맞췄다. 혼자 하려고 산 손님이 실망해 부정 평가를 남길 수 있다. 체크하지 않아도 설명에 "혼자서도 시작할 수 있다"를 쓴다. 공개 매칭이 없으므로 "Online PvP", "MMO"는 고르지 않는다. 디자이너가 정한다(9장). |
 | 기능 | Steam Cloud `[구현 시]`, Steam Achievements `[구현 시]` | 저장은 JSON 파일이라 클라우드에 맞다(12 문서 2.4절). |
-| 컨트롤러 | `[확인]` | 게임패드는 첫 개발 범위에 들어 있다(README 14.1, Q45). 들기와 던지기까지 패드로 다 되면 Full, 아니면 Partial Controller Support. Steam Deck 목표(12 문서 2.6절)와 함께 확인. |
-| 언어 | `[미정]` 영어, 일본어: 인터페이스와 자막. 한국어는 한국 등급분류 뒤 추가 | NPC 대사는 웅얼거림과 자막이다. 녹음 대사가 없으므로(2026-12-02 결정) "전체 음성"은 체크하지 않는다. |
+| 컨트롤러 | 없음 (키보드와 마우스) | 게임패드는 출시판에 없다(README 14.5, 나중 후보). 컨트롤러 지원은 체크하지 않는다. Steam Deck 목표(12 문서 2.6절)는 출시판에서 확인하지 않는다. |
+| 언어 | 영어, 일본어: 인터페이스와 자막. 한국 지역은 팔지 않는다(로드맵 6장 K1) | NPC 대사는 웅얼거림과 자막이다. 녹음 대사가 없으므로(2026-12-02 결정) "전체 음성"은 체크하지 않는다. |
 
 ---
 
@@ -528,7 +459,7 @@ We take bug reports and feedback on Discord and the Steam forums. Early Access f
 - 게임 화면만 쓴다. 근접 음성은 팀원이 실제로 플레이하며 녹음한다(녹음 동의를 받는다).
 - 많은 사람이 소리 없이 본다. 핵심 대사는 자막을 단다. 자막은 게임 안 대화 자막 스타일로(대화에는 말풍선이 없다).
 - 언어판은 같은 컷에 자막, 결과 판 글자, 플레이어 음성만 바꾼다. 고블린은 웅얼거림이라 바꿀 것이 없다. 영어판과 일본어판을 먼저 만들고(일본어 자막은 영어판에서 옮긴다 `[번역]`), 한국어판은 한국어 출시 때 만든다. 아래 표는 KR / EN 자막만 적었다.
-- 넥스트 페스트 공식 트레일러 후보가 되려면 등록 마감 전에 상점에 공개 트레일러가 하나 이상 있어야 한다(8장).
+- 트레일러 v1은 상점 공개 주(1/18~1/22)에 올린다. 넥스트 페스트는 하지 않는다(8.1절).
 - 2026-12-02에 바뀐 규칙을 반영했다: 치유 주문의 1이 고블린에게 가던 컷은 명령 주문의 역류(03 판정 문서 7장)로, "한 명만 들여보내는" 마지막 컷은 전원 입장과 파산으로, 속삭임 컷은 새 목소리 소음 규칙(11 멀티플레이 2.2절)으로 바꿨다. 입장료 숫자는 인상 30%(10 런과 성장 5장)를 따른다.
 
 | 시간 | 화면 | 소리 | 자막 / 문구 (KR / EN) |
@@ -543,15 +474,15 @@ We take bug reports and feedback on Discord and the Steam forums. Early Access f
 | 0:43–0:49 | 클레릭이 고블린을 가리키며 명령 주문. "엎드려." 주사위가 금이 가며 "1". 클레릭이 그 자리에 납작 엎드린다. 고블린이 엎드린 클레릭을 내려다본다. | 성가 → 끊김. 바닥에 몸 부딪히는 소리. 정적. 클레릭: "엎드려." / "Grovel." | 없음 (장면만으로 웃긴다) |
 | 0:49–0:55 | 여관. 손님 뒤에서 소매치기. 주사위가 손님 발밑으로 굴러간다. 손님과 옆 테이블 사람들이 고개를 돌려 주사위를 따라 본다. 주사위 위에 "3 · 실패 ✗". 손님이 돌아서서 경비를 부른다. | 여관 소음 → 주사위 소리 → 정적. 손님: "경비." / "Guard." | 몰래 하면 괜찮다. / It's fine if nobody sees. |
 | 0:55–1:01 | 썩은 나무 다리. 문짝과 촛대를 잔뜩 든 캐릭터가 건너다 다리가 무너진다. | 나무 갈라지는 소리. 동료들 웃음(근접 음성). | 욕심의 대가. / Greed has a weight limit. |
-| 1:01–1:07 | 관전 화면 "관전 중 · 이름". 시체와 대화 주문. 시체가 말한다. | 시체(플레이어 목소리): "내 가방 챙겨." / "Take my bag." | 죽은 친구에게는 60초가 있다. / Dead friends get sixty seconds. |
+| 1:01–1:07 | 관전 화면 "관전 중 · 이름". 시체와 대화 주문. 시체가 말한다. `[확장 1: 시체와 대화는 3레벨 주문이라 기본 출시판에 없다. 기본만이면 관전 화면에서 죽은 두 사람이 서로 탓하는 컷(죽은 사람끼리만 들리는 음성)으로 바꾼다]` | 시체(플레이어 목소리): "내 가방 챙겨." / "Take my bag." | 죽은 친구에게는 60초가 있다. / Dead friends get sixty seconds. |
 | 1:07–1:14 | 숨. 횃불 불꽃이 갱 안쪽으로 기울고 먼지가 안쪽으로 흐른다. 파티가 짐을 든 채 출구로 뛴다. 한 명이 금 촛대를 떨어뜨리고 멈칫, 돌아간다. | 먼 들숨 소리가 점점 커진다. | 갱은 숨을 쉰다. / The mine breathes. |
-| 1:14–1:20 | 관문 게시판에 새 칙령. 1인 입장료 숫자가 5gp → 8.5gp → 31.4gp → 53gp로 바뀐다(원정 1, 3, 8, 10). 금고 숫자가 넷의 입장료에 모자란다. 관문지기가 고개를 젓고 관문이 닫힌다. | 칙령 못 박는 소리. 동전 몇 개 떨어지는 소리. 관문 닫히는 소리. | 파산하거나, 맨 밑바닥에 닿을 때까지. / Until you go broke. Or reach the very bottom. |
-| 1:20–1:26 | 로고. 주사위 하나가 굴러 "20"으로 멈추고 금빛으로 빛난다. 그 옆에 "던전은 돈이다" / "DUNGEON IS MONEY". | 짧은 금속음. | 1~4인 온라인 협동 · 얼리 액세스 · 지금 찜하기 / 1–4 Player Online Co-op · Early Access · Wishlist Now |
+| 1:14–1:20 | 관문 게시판에 새 칙령. 1인 입장료 숫자가 5gp → 9.1gp → 40.9gp → 74.5gp로 바뀐다(원정 1, 3, 8, 10. 기본 출시판 35%, 10 문서 10.4절. 확장 1이 들어가면 30%의 5 → 8.5 → 31.4 → 53). 금고 숫자가 넷의 입장료에 모자란다. 관문지기가 고개를 젓고 관문이 닫힌다. | 칙령 못 박는 소리. 동전 몇 개 떨어지는 소리. 관문 닫히는 소리. | 파산할 때까지. / Until you go broke. `[확장 2: "Or reach the very bottom."을 되살린다]` |
+| 1:20–1:26 | 로고. 주사위 하나가 굴러 "20"으로 멈추고 금빛으로 빛난다. 그 옆에 "던전은 돈이다" / "DUNGEON IS MONEY". | 짧은 금속음. | 2~4인 온라인 협동 · 2027년 2월 16일 · 지금 찜하기 / 2–4 Player Online Co-op · February 16, 2027 · Wishlist Now (출시 뒤에는 "지금 구매" / "Available Now") |
 
 추가 편집본:
 - **30초판(소셜):** 0:00–0:08, 0:23–0:28, 0:43–0:49, 0:49–0:55, 1:20–1:26.
 - **세로 15초판(쇼츠, 릴스):** 고블린 컷 하나만. 주사위 → 고블린이 고개로 따라 봄 → "자연 1" → 무리 돌격 → 로고.
-- 넥스트 페스트 기간에는 상점의 첫 트레일러를 게임 플레이 트레일러(이 스토리보드)로 둔다.
+- 출시 주에는 상점의 첫 트레일러를 게임 플레이 트레일러(이 스토리보드)로 둔다.
 
 ---
 
@@ -649,90 +580,72 @@ UI 테마 시안(`ui/themes/`)에 쓰인 글꼴. 채택하면 위와 같이 각 
 
 ## 8. 상점 페이지 체크리스트와 준비 순서
 
-### 8.1 넥스트 페스트 일정 (2026-12-01 Steamworks 문서에서 확인)
+### 8.1 Steam 일정 규칙 (Steamworks 문서, 2026-12-02 확인)
 
-- **2027년 2월 넥스트 페스트는 취소됐다.** Steamworks 문서에 "CANCELLED"로 표시되어 있다(원래 2/22~3/1). 일부 기사와 검색 결과는 아직 2월 일정을 싣고 있으니 공식 문서를 기준으로 한다. 이유는 Steamworks 블로그 글에 있다고 하나 확인하지 못했다.
-- ~~목표: 2027년 6월 넥스트 페스트 (6월 14일~21일, 오전 10시 PDT).~~ → **목표 회차: 미정. 입대 일정에 맞춰 다시 짬 (2026-12-02).** 디자이너가 2027년 3월에 입대하므로 2027년 6월 회차는 현실적으로 어렵다(퀘스처네어 Q48 보류). 아래 표는 2027년 6월 회차의 공식 일정이다. 회차를 다시 고를 때 "마감이 행사 몇 주 전인가"를 보는 참고로만 남긴다.
+- 공개 예정(Coming Soon) 페이지는 출시 **2주 이상** 전에 공개되어 있어야 한다.
+- 상점 페이지 검토는 보통 영업일 3~5일이다. 고칠 일이 생길 수 있으니 공개 희망일 7일 전에 낸다. 상점 페이지를 먼저 내고 빌드를 낸다.
+- 출시 빌드도 검토를 받는다. 기본 브랜치의 빌드를 본다. 상점에 보인 기능이 들어 있어야 하지만 완전히 최종일 필요는 없다.
+- 검토를 통과해도 자동으로 출시되지 않는다. "Release App" → 요약 확인 → "Publish Now" → 확인 → "Release Now".
+- 공개 예정 페이지 공개와 출시에는 "앱 변경 게시"와 "가격·할인 관리" 두 권한이 필요하다.
+- 앱 등록비를 낸 뒤 출시까지 대기 기간이 있다. 언어판마다 21일, 30일로 달라 30일로 잡는다.
+- **넥스트 페스트:** 2027년 2월 회차는 취소됐다(원래 2/22~3/1). 6월 회차(6/14~6/21)는 출시 전 게임만 참가할 수 있어 해당이 없다. 넥스트 페스트와 데모는 계획에서 뺐다.
 
-| 날짜 (PDT, 2027년 6월 회차) | 할 일 |
-|-----------|------|
-| 4월 25일 23:59 | **등록 마감.** 본편 앱에서 등록한다(데모 앱이 아니다). |
-| 4월 25일 전 | 본편 상점 페이지에 공개 트레일러 1개 이상(공식 넥스트 페스트 트레일러 후보 조건) |
-| 5월 3일 | 스팀이 공식 트레일러용 영상을 가져간다 |
-| 5월 10일 | 데모 빌드와 데모 상점 페이지를 검토에 제출 |
-| 5월 24일 | 필요한 모든 항목 검토 제출 마감 |
-| 6월 3일 | 프레스 프리뷰 시작(10시). 트레일러 사용 거부 마감 |
-| 6월 14일~21일 | 넥스트 페스트. 라이브 방송은 선택 |
+### 8.2 준비 순서 (출시 계획 기준)
 
-참가 조건: 본편 상점 페이지가 공개 상태, 행사 시작 때 누구나 할 수 있는 데모, 행사 종료 전에 출시하지 않음, 한 게임은 넥스트 페스트에 한 번만.
+| 순서 | 날짜 | 할 일 | 누가 | 산출물 |
+|------|------|------|------|-------|
+| 1 | 12/3~12/13 | Steamworks 가입, 세금과 은행 정보, 본인 확인 | 운영자 | 계정 |
+| 2 | 12/15까지 | Steam Direct 앱 등록비 → App ID. 디자이너를 제한 권한 사용자로 추가 | 운영자 | App ID |
+| 3 | 12/22까지 | 제목 상표 검색(KIPRIS, USPTO, J-PlatPat, 스팀 안). 일본어 제목을 따로 둘지 | 출시·사업 매니저, 디자이너 | 확정 제목 |
+| 4 | 12/18까지 정함 | SRD 사용 범위 법률 검토를 할지. 쓸 SRD 판(5.2.1 권장) | 디자이너, 운영자 | 7장 문구 |
+| 5 | 1/4~1/10 | 짧은 설명, 게임 소개, 태그, 장르, 언어(1~4장) EN/JA 초안 | 출시·사업 매니저 | 상점 글 |
+| 6 | 1/10~1/17 | 품삯 굴 최종 그림의 스크린샷 5장 이상, 키 아트·로고·캡슐 전부(게임 모델 렌더, 5장) | 아트 매니저, 디자이너 | 캡슐 세트 |
+| 7 | 1/17 | 확장 결정에 맞춰 `[확장]` 줄 정리. 가격 결정 | 디자이너 | 최종 글 |
+| 8 | 1/17 | 콘텐츠 설문(폭력: NPC를 죽일 수 있음, 상스러운 굴 이름, 음성 채팅), AI 공개(에셋 목록 6.2절), 시스템 요구 사항 | 출시·사업 매니저, 디자이너 | 설문 |
+| 9 | **1/18(월)** | 공개 예정 페이지 검토 제출 | 운영자(디자이너가 준비) | 접수 |
+| 10 | 1/19~1/26 | 공개. 반려되면 바로 고쳐 다시 낸다. 2/2까지는 공개되어야 한다 | 운영자 | 공개 상점 페이지 |
+| 11 | 1/18~1/22 | 트레일러 v1(6장)을 공개 페이지에 올린다 | 출시·사업 매니저, 디자이너 | 트레일러 |
+| 12 | 1/22까지 | 가격 입력 | 운영자 | 가격 |
+| 13 | 1/25~1/29 | 디스코드 열기, 크리에이터 첫 메일, 프레스 키트 | 디자이너, 출시·사업 매니저 | 프레스 키트 |
+| 14 | 1/29까지 | 한국 지역 판매 제외 설정, 출시일 표시 확인 | 운영자 | 설정 |
+| 15 | **2/1(월)** | 출시 빌드 검토 제출 | 운영자(디자이너가 준비) | 접수 |
+| 16 | 2/2~2/9 | 크리에이터 키(4개 묶음), Curator Connect | 디자이너 | 키 |
+| 17 | 2/10 | 출시 시각, 출시 할인, 출시 공지 확정 | 운영자, 디자이너 | 기록 |
+| 18 | **2/16(화)** | 출시. 짧은 설명을 B안으로 바꾼다 | 운영자 | 출시 |
 
-**현실 점검 (2026-12-02):**
-- 일정은 복무 기간을 넣어 다시 짠다. 넥스트 페스트는 한 번만 참가할 수 있으니, 데모가 준비되지 않은 채 들어가지 않는다.
-- 복무 중 판매는 영리 업무 금지(군인복무기본법 제30조)에 걸릴 수 있다. 상점 공개, 넥스트 페스트, 얼리 액세스 출시를 복무 기간 안에 둘지는 입대 전에 확인한다.
-- 사업자등록은 매출이 생기기 전(출시 전)에 하면 된다.
-- 한국어와 한국 판매는 등급분류 문제를 정한 뒤에 넣는다(1장 머리의 출시 언어 계획).
-
-### 8.2 준비 순서
-
-앞 단계가 뒤 단계의 재료다. 상점 페이지는 일찍 열수록 찜(위시리스트)이 쌓이지만, 실제 게임 화면 없이 열 수는 없다(스크린샷은 플레이 화면만 허용).
-
-**시기는 입대 일정에 맞춰 다시 짠다 (2026-12-02).** 예전 시기(2026-12 ~ 2027-06)는 지웠고 순서만 남겼다. 넥스트 페스트에 묶인 단계는 회차를 정한 뒤 그 회차의 마감으로 채운다.
-
-| 순서 | 시기 | 할 일 | 산출물 |
-|------|------|------|-------|
-| 1 | 다시 짬 | Steamworks 가입, Steam Direct 비용, 세금과 은행 정보, 본인 확인. 앱 만들기 | 앱 ID |
-| 2 | 다시 짬 | 제목 상표 검색(KIPRIS, USPTO, 일본 J-PlatPat, 스팀 안 같은 이름). 영어 제목 "Dungeon Is Money"는 정했고(Q49) 검색만 남았다. 일본어 제목을 따로 둘지 정한다 | 확정 제목 |
-| 3 | 다시 짬 | SRD 사용 범위 법률 검토 시작. 쓸 SRD 판(5.2.1 권장) 확정 | 7장 문구 확정 |
-| 4 | 다시 짬 | 짧은 설명, 게임 소개, 태그, 장르, 언어 입력(이 문서 1~4장). 영어와 일본어 먼저. 일본어 글은 원어민 검수 | 상점 글 |
-| 5 | 다시 짬 | 상점용 수직 단면(품삯 굴 1층, 여관, 고블린 판정)을 아트 디렉션대로 찍을 수 있는 상태로 | 캡처 가능한 빌드 |
-| 6 | 다시 짬 | 키 아트와 로고(영어, 일본어 제목을 따로 두면 일본어) → 모든 캡슐과 라이브러리 자산(5장) | 캡슐 세트 |
-| 7 | 다시 짬 | 스크린샷 5장 이상(1920×1080, 플레이 화면만, 4장 이상 모든 연령 적합) | 스크린샷 |
-| 8 | 다시 짬 | 콘텐츠 설문(폭력: NPC를 죽일 수 있음, 상스러운 굴 이름, 음성 채팅), AI 사용 공개 항목(현재 문구를 읽고 답한다), 시스템 요구 사항(목표: GTX 1060급, 12 문서 2.6절) | 설문 완료 |
-| 9 | 다시 짬 | 공개 예정(Coming Soon) 상점 페이지 검토 제출 → 공개. 검토에 며칠 걸리니 공개 희망일 1~2주 전에 낸다 | 공개 상점 페이지 |
-| 10 | 다시 짬 | 트레일러 v1(6장) 상점에 올림 | 공개 트레일러 |
-| 11 | 다시 짬 | 데모 범위 확정(권장: 품삯 굴만, 레벨 1~3, 클래스 3종, 여관). 데모 앱 만들기 | 데모 앱 |
-| 12 | 회차 등록 마감 전 | 넥스트 페스트 등록 | 등록 완료 |
-| 13 | 회차 데모 검토 마감 전 | 데모 빌드와 데모 상점 페이지 검토 제출 | 검토 통과 |
-| 14 | 회차 한 달 전 | 보도자료와 프레스 키트, 디스코드 열기, 스트리머 목록과 데모 키 | 프레스 키트 |
-| 15 | 회차 프레스 프리뷰 | 스트리머에게 데모 공유 | — |
-| 16 | 회차 기간 | 넥스트 페스트. 짧은 설명을 B안으로, 행사용 아트워크 덮어쓰기 | — |
-| 17 | 얼리 액세스 전 | 얼리 액세스 FAQ(3장) 확정, 얼리 액세스 가격 확인(정가 9.99달러), 출시 2주 이상 전부터 공개 예정 상태 유지 | 출시 준비 |
+- 공개 뒤 상점 글과 그림을 고칠 때 다시 검토를 받는지는 확인하지 못했다(로드맵 10장). 확장 결정을 1/17로 둔 것도 그래서다.
 
 ### 8.3 상점 페이지 체크리스트
 
 **글**
 - [ ] 짧은 설명 EN, JA (300자 이내). KR은 한국어 출시 때
-- [ ] 게임 소개 EN, JA (BBCode로 변환, 움짤 자리 채움). KR은 한국어 출시 때
-- [ ] 얼리 액세스 FAQ 6문항 EN, JA (얼리 액세스 출시 때). KR은 한국어 출시 때
-- [ ] 일본어 글 원어민 검수
+- [ ] 게임 소개 EN, JA (BBCode로 변환, 움짤 자리 채움). `[확장]` 표시 줄을 결정대로 정리
+- [ ] 일본어 글 검수(일본어 테스터, 디자이너)
 - [ ] SRD 출처 문구(게임 소개 맨 아래)
 - [ ] "D&D", "Dungeons & Dragons", 다른 게임 이름이 어디에도 없는지 검색
 - [ ] 숨겨진 진실(오르마)과 최종 보스 이름(아우렌 왕, 카노푸스 단지)이 어디에도 없는지 검색
-- [ ] 옛 규칙이 남아 있지 않은지 검색: "15%", "레벨 1~15", "13명", "한 명만 들여보낸다", 치유 주문이 고블린에게 가는 장면
+- [ ] 옛 규칙과 옛 형태가 남아 있지 않은지 검색: "15%", "30%"(기본만 나갈 때), "레벨 1~15", "13명", "한 명만 들여보낸다", 치유 주문이 고블린에게 가는 장면, "얼리 액세스", "Early Access", "1~4인", "1-4 player"
+- [ ] 기본 출시판에 없는 것이 없는지: 시체와 대화(3레벨 주문), 서브클래스 해금, 고용 동료, 게임패드, 송장 창고·악마의 항문 장면(확장이 빠졌을 때)
 - [ ] 느낌표 없는지, 미래를 약속하는 문장 없는지
 
 **그림과 영상**
-- [ ] 헤더 920×430, 작은 462×174, 메인 1232×706, 세로 748×896 (EN 로고. 일본어 제목을 따로 두면 JA 로고, 한국어 출시 때 KR 로고)
+- [ ] 헤더 920×430, 작은 462×174, 메인 1232×706, 세로 748×896 (EN 로고. 일본어 제목을 따로 두면 JA 로고)
 - [ ] 라이브러리 캡슐 600×900, 헤더 920×430, 히어로 3840×1240(글자 없음), 로고(투명 PNG)
 - [ ] 페이지 배경 1438×810 (선택)
 - [ ] 스크린샷 5장 이상, 4장 이상 모든 연령 적합 표시
-- [ ] 트레일러 1개 이상 (넥스트 페스트 등록 마감 전)
+- [ ] 트레일러 1개 이상 (상점 공개 주)
 - [ ] 캡슐에 제목 외 글자 없음
 
 **설정**
 - [ ] 태그 20개, 순서(4.2절)
-- [ ] 장르: Action, Adventure, RPG, Indie, Early Access
-- [ ] 카테고리: Single-player, Online Co-op (+ 구현된 것만 Cloud, Achievements)
-- [ ] 언어 `[미정]`: 영어, 일본어 (인터페이스, 자막). 한국어는 한국 등급분류 뒤
-- [ ] 한국 판매 방식 확인(게임위 등급분류, 자체등급분류 사업자, 한국 지역 판매 제외 중에서)
+- [ ] 장르: Action, Adventure, RPG, Indie
+- [ ] 카테고리: Online Co-op (+ 구현된 것만 Cloud, Achievements). Single-player는 4.3절 결정대로
+- [ ] 언어: 영어, 일본어 (인터페이스, 자막)
+- [ ] 한국 지역 판매 제외
 - [ ] 콘텐츠 설문, AI 공개 항목
-- [ ] 시스템 요구 사항 (Windows 먼저, Steam Deck 상태 `[확인]`)
+- [ ] 시스템 요구 사항 (Windows. 목표 GTX 1060급, 12 문서 2.6절. Steam Deck은 확인하지 않는다)
 - [ ] 크레딧과 라이선스 화면(7.3, 7.4절)
-
-**넥스트 페스트**
-- [ ] 본편 상점 페이지 공개 상태
-- [ ] 데모 앱과 데모 상점 페이지
-- [ ] 등록, 데모 검토 제출, 전체 제출 (회차를 정한 뒤 그 회차의 마감으로)
+- [ ] 가격, 출시 할인(할지), 출시일 2/16
 
 ---
 
@@ -740,17 +653,21 @@ UI 테마 시안(`ui/themes/`)에 쓰인 글꼴. 채택하면 위와 같이 각 
 
 | 항목 | 이 문서의 가안 | 상태 (2026-12-02) |
 |------|-------------|----------------|
+| 출시 형태와 날짜 | 정식 출시, 2027-02-16(화) | 정함 |
+| 출시 범위 | 기본 출시판 + 확장 1·2 | 확장 1은 1/10, 확장 2는 1/17에 정한다 |
 | 영어 제목 | Dungeon Is Money | 정함(Q49). 상표 검색은 아직 |
-| 굴 영어 이름, 특히 악마의 항문 | the Devil's Arsehole | 정함(Q49). 순화안 the Devil's Backside는 꼭 필요한 곳에만 |
-| 일본어 제목과 고유명사 | 0.2절 가안 (ダンジョンは金なり) | 미정. 원어민 검수 필요 |
-| 오리지널 서브클래스 영어 이름 | Porter, Swindler, Funeral Domain | 가안 |
-| 출시 언어 | 영어, 일본어 먼저. 한국어는 한국 등급분류 뒤 | 미정(계획). 게임위와 스토브에 확인한 뒤 정한다(Q48 메모) |
-| 얼리 액세스 기간 | — | 미정. 입대 일정에 맞춰 다시 짬 |
-| 가격 | 9.99달러, 소액결제 없음 | 정함(Q46). 얼리 액세스를 더 낮게 시작할지는 미정 |
+| 굴 영어 이름, 특히 악마의 항문 | the Devil's Arsehole | 정함(Q49). 확장 2가 들어갈 때만 상점에 나온다 |
+| 일본어 제목과 고유명사 | 0.2절 가안 (ダンジョンは金なり) | 미정. 일본어 테스터와 디자이너가 검수 |
+| 오리지널 서브클래스 영어 이름 | Porter, Swindler, Funeral Domain | 가안. 출시판에는 없다 |
+| 출시 언어 | 영어, 일본어. 한국 지역은 팔지 않는다 | 정함(로드맵 6장 K1) |
+| 가격 | $9.99 (Q46) | 다시 묻는다. 추천: 확장 2가 빠지면 $7.99. 1/17에 정한다 |
+| 출시 할인 | $7.99면 하지 않음, $9.99면 10% 7일 (추천) | 미정. 2/10까지 |
+| Single-player 카테고리 | 체크하지 않음 (추천, 4.3절) | 미정 |
 | 출처로 밝힐 SRD 판 | 5.2.1 (5.1에서만 가져온 것이 있으면 5.1도) | 미정 |
-| 변경 표시 한 줄 | 법률 검토에서 결정 | 미정 |
-| 넥스트 페스트 회차 | — | 미정. 입대 일정에 맞춰 다시 짬(2027년 6월 목표는 거둠) |
-| Horror 태그 | 플레이 테스트 뒤 유지 또는 Time Management로 교체 | 미정 |
+| 변경 표시 한 줄 | 법률 검토에서 결정 | 미정. 법률 검토를 할지부터 정한다 |
+| Horror 태그 | PT-B 뒤 유지 또는 Time Management로 교체 | 미정 |
+| AI 공개 문구 | 에셋 목록 6.2절 초안 | 상점 제출 때 설문 문구로 확인 |
+| 넥스트 페스트, 데모 | — | 하지 않는다(2월 회차 취소, 6월 회차는 출시 뒤) |
 
 ## 10. 확인한 출처 (2026-12-01)
 
