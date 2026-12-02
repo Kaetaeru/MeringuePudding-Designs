@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<title>관문 굴 고르기</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&amp;display=swap');
+svg{font-family:'Pretendard','Pretendard Variable','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-variant-numeric:tabular-nums;font-size:18px;fill:#E8E6E1}
+.t{font-family:'Nanum Myeongjo','NanumMyeongjo','Batang',serif;font-weight:800;letter-spacing:1px}
+.bd{font-weight:700}.c{text-anchor:middle}.r{text-anchor:end}
+.z16{font-size:16px}.z17{font-size:17px}.z18{font-size:18px}.z20{font-size:20px}.z22{font-size:22px}.z24{font-size:24px}.z26{font-size:26px}.z28{font-size:28px}.z30{font-size:30px}.z34{font-size:34px}.z40{font-size:40px}.z48{font-size:48px}.z56{font-size:56px}
+.w{fill:#E8E6E1}.s2{fill:#9AA0A6}.dm{fill:#5E646C}.g{fill:#E8B64C}.ok{fill:#5FBF7A}.ng{fill:#D9534F}.inf{fill:#6FA8DC}.wh{fill:#FFFFFF}.k{fill:#14100A}
+.p1{fill:#59B8F0}.p2{fill:#F07AB0}.p3{fill:#A98BF0}.p4{fill:#F0A05A}
+</style>
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#E8B64C" stop-opacity="0"/><stop offset=".5" stop-color="#E8B64C" stop-opacity=".5"/><stop offset="1" stop-color="#E8B64C" stop-opacity="0"/></linearGradient>
+<linearGradient id="sel" x1="0" x2="1"><stop offset="0" stop-color="#E8B64C" stop-opacity=".16"/><stop offset="1" stop-color="#E8B64C" stop-opacity=".03"/></linearGradient>
+<linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9534F"/><stop offset="1" stop-color="#7A1E1A"/></linearGradient>
+<linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C86A"/><stop offset="1" stop-color="#9A7428"/></linearGradient>
+<radialGradient id="fire" cx=".84" cy=".95" r=".75"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".34"/><stop offset=".45" stop-color="#C8562A" stop-opacity=".1"/><stop offset="1" stop-color="#3A2A1E" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+<radialGradient id="torch" cx=".2" cy=".92" r=".75"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".5"/><stop offset=".4" stop-color="#C8562A" stop-opacity=".18"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>
+<symbol id="coin" viewBox="-10 -10 20 20"><path d="M0 -8A8 8 0 1 1 -5.6 -5.7L-3 -3.4L-4.6 -1.4L-6.6 -4.4A8 8 0 0 1 0 -8Z" fill="none" stroke="#E8B64C" stroke-width="1.6"/><circle r="3.2" fill="none" stroke="#E8B64C" stroke-width="1.2"/></symbol>
+<symbol id="cn" viewBox="0 0 44 44"><path d="M3 42V19M19 3H42" fill="none" stroke="#E8B64C" stroke-opacity=".5" stroke-width="2"/><path d="M9 42V25M25 9H42" fill="none" stroke="#E8B64C" stroke-opacity=".25"/><use href="#coin" x="0" y="0" width="18" height="18" opacity=".7"/></symbol>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15142A"/><stop offset=".45" stop-color="#2B2A4A"/><stop offset=".66" stop-color="#C8562A"/><stop offset=".68" stop-color="#2A1A14"/><stop offset="1" stop-color="#0E0B09"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<path d="M700 735Q960 520 1220 735Z" fill="#05070A"/>
+<rect width="1920" height="1080" fill="url(#vig)"/>
+<text x="96" y="112" class="z48 t">하르그 갱 관문</text>
+<text x="96" y="152" class="z18 s2">관문세는 원정을 마칠 때마다 굴마다 따로 30%씩 오른다. 누가 고르든 고른 굴은 모두에게 보인다.</text>
+<text x="1824" y="82" class="z18 r">원정 5번째 · 파티 레벨 4 · 4명</text>
+<text x="1824" y="118" class="z26 r g bd">금고 412gp 6sp</text>
+<use href="#coin" x="1594" y="96" width="26" height="26"/>
+<text x="1824" y="152" class="z16 r s2">허가증 없음</text>
+<rect x="96" y="184" width="392" height="614" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#E8B64C" stroke-opacity=".85" stroke-width="2"/><use href="#cn" x="91" y="179" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(493 179) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(91 803) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(493 803) scale(-1 -1)"/>
+<text x="120" y="220" class="z16 s2">2번 굴 · 1티어</text>
+<text x="464" y="220" class="z16 r s2">권장 레벨 1~3</text>
+<text x="120" y="274" class="z40 t">품삯 굴</text>
+<text x="120" y="308" class="z18 s2">아우렌 하층 작업장</text>
+<rect x="120" y="326" width="344" height="1.5" fill="url(#gl)"/><use href="#coin" x="284" y="318.75" width="16" height="16" opacity=".8"/>
+<text x="120" y="360" class="z16 s2">환경</text>
+<text x="208" y="360" class="z18">기준 굴 · 특별한 것이 없다</text>
+<text x="120" y="392" class="z16 s2">나오는 것</text>
+<text x="208" y="392" class="z18">고블린, 코볼드, 스켈레톤,</text>
+<text x="208" y="418" class="z18">미믹, 큐브 · 금속, 생활용품</text>
+<text x="120" y="450" class="z16 s2">숨</text>
+<text x="208" y="450" class="z18">12분</text>
+<rect x="120" y="474" width="344" height="1" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="120" y="512" class="z16 s2">1인 입장료</text>
+<text x="464" y="512" class="z26 r g bd">14gp 2sp 9cp</text>
+<text x="464" y="538" class="z16 r s2">인상 4번 · 5gp × 1.3⁴</text>
+<text x="120" y="576" class="z16 s2">4명 합계</text>
+<text x="464" y="576" class="z20 r bd">57gp 1sp 6cp</text>
+<text x="120" y="610" class="z16 s2">낸 뒤 남는 금고</text>
+<text x="464" y="610" class="z20 r ">355gp 4sp 4cp</text>
+<text x="120" y="644" class="z16 s2">전멸하면 낼 벌금</text>
+<text x="464" y="644" class="z20 r ">57gp 1sp 6cp</text>
+<text x="464" y="670" class="z16 r s2">4명 × 지금 1인 입장료</text>
+<rect x="120" y="696" width="344" height="34" rx="6" fill="#FFFFFF" fill-opacity=".05"/>
+<text x="136" y="719" class="z16 s2">파티 레벨 4보다 쉽다 · XP가 적다</text>
+<circle cx="128.64" cy="763.52" r="7.2" fill="#59B8F0"/><text x="143.28" y="770" class="z18 p1 bd">서아가 골랐다</text>
+<path d="M440 764L445.6 769.6L456 757.6" fill="none" stroke="#5FBF7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="512" y="184" width="392" height="614" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="507" y="179" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(909 179) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(507 803) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(909 803) scale(-1 -1)"/>
+<text x="536" y="220" class="z16 s2">6번 굴 · 2티어</text>
+<text x="880" y="220" class="z16 r s2">권장 레벨 4~6</text>
+<text x="536" y="274" class="z40 t">송장 창고</text>
+<text x="536" y="308" class="z18 s2">아우렌 공동묘지</text>
+<rect x="536" y="326" width="344" height="1.5" fill="url(#gl)"/><use href="#coin" x="700" y="318.75" width="16" height="16" opacity=".8"/>
+<text x="536" y="360" class="z16 s2">환경</text>
+<text x="624" y="360" class="z18">빛이 닿는 거리가 절반</text>
+<text x="536" y="392" class="z16 s2">나오는 것</text>
+<text x="624" y="392" class="z18">구울, 가스트, 와이트, 미라,</text>
+<text x="624" y="418" class="z18">스펙터, 레이스 · 유물, 마법 물건</text>
+<text x="536" y="450" class="z16 s2">숨</text>
+<text x="624" y="450" class="z18">12분</text>
+<rect x="536" y="474" width="344" height="1" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="536" y="508" class="z20 g bd">2급 허가증</text>
+<path d="M737 502L741.9 506.9L751 496.4" fill="none" stroke="#5FBF7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="880" y="508" class="z16 r ok">파티 레벨 4 이상</text>
+<text x="536" y="538" class="z16 s2">25gp × 4명</text>
+<text x="880" y="538" class="z20 r ">100gp</text>
+<text x="536" y="572" class="z16 s2">1인 입장료 (산 원정은 인상 전)</text>
+<text x="880" y="572" class="z24 r g bd">50gp</text>
+<text x="536" y="604" class="z16 s2">4명 합계</text>
+<text x="880" y="604" class="z20 r ">200gp</text>
+<text x="536" y="636" class="z16 s2">허가증과 첫 입장료</text>
+<text x="880" y="636" class="z20 r bd">300gp</text>
+<text x="536" y="668" class="z16 s2">낸 뒤 남는 금고</text>
+<text x="880" y="668" class="z20 r ">112gp 6sp</text>
+<text x="536" y="700" class="z16 s2">전멸하면 낼 벌금</text>
+<text x="880" y="700" class="z20 r ng bd">200gp</text>
+<path d="M540 716L552 728M552 716L540 728" stroke="#D9534F" stroke-width="2.6" stroke-linecap="round"/>
+<text x="562" y="728" class="z16 ng">벌금이 금고보다 많다 · 전멸하면 파산</text>
+<rect x="536" y="742" width="344" height="40" rx="6" fill="#0B0F14" fill-opacity=".6" stroke="#E8B64C" stroke-opacity=".7" stroke-width="1.5"/><text x="708" y="768.48" class="z18 c g bd">허가증 사기 · 100gp</text>
+<g opacity=".6">
+<rect x="928" y="184" width="392" height="614" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="923" y="179" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(1325 179) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(923 803) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(1325 803) scale(-1 -1)"/>
+<text x="952" y="220" class="z16 s2">7번 굴 · 3티어</text>
+<text x="1296" y="220" class="z16 r s2">권장 레벨 7~10</text>
+<text x="952" y="274" class="z40 t">악마의 항문</text>
+<text x="952" y="308" class="z18 s2">오르마의 위장</text>
+<rect x="952" y="326" width="344" height="1.5" fill="url(#gl)"/><use href="#coin" x="1116" y="318.75" width="16" height="16" opacity=".8"/>
+<text x="952" y="360" class="z16 s2">환경</text>
+<text x="1040" y="360" class="z18">숨 6분 · 벽이 맥동한다</text>
+<text x="952" y="392" class="z16 s2">나오는 것</text>
+<text x="1040" y="392" class="z18">골렘, 로퍼, 블랙 푸딩,</text>
+<text x="1040" y="418" class="z18">영 레드 드래곤 · 모든 것</text>
+<text x="952" y="450" class="z16 s2">숨</text>
+<text x="1040" y="450" class="z18">6분</text>
+<rect x="952" y="474" width="344" height="1" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="952" y="508" class="z20 g bd">1급 허가증</text>
+<path d="M1118 496L1130 508M1130 496L1118 508" stroke="#D9534F" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1296" y="508" class="z16 r ng">파티 레벨 7 이상 (지금 4)</text>
+<text x="952" y="538" class="z16 s2">250gp × 4명</text>
+<text x="1296" y="538" class="z20 r ">1,000gp</text>
+<text x="952" y="572" class="z16 s2">1인 입장료 (인상 전)</text>
+<text x="1296" y="572" class="z20 r bd">300gp</text>
+<text x="952" y="604" class="z16 s2">4명 합계</text>
+<text x="1296" y="604" class="z20 r ">1,200gp</text>
+<g transform="translate(1124 678) scale(2.2)"><rect x="-7" y="-2" width="14" height="11" rx="2" fill="#9AA0A6"/><path d="M-4.5 -2v-4a4.5 4.5 0 0 1 9 0v4" fill="none" stroke="#9AA0A6" stroke-width="2"/></g>
+<text x="1124" y="744" class="z16 c s2">파티 레벨 7부터 허가증을 살 수 있다</text>
+</g>
+<rect x="1352" y="184" width="472" height="330" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="1347" y="179" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(1829 179) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(1347 519) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(1829 519) scale(-1 -1)"/>
+<text x="1376" y="226" class="z22 bd">칙령 게시판</text>
+<rect x="1376" y="242" width="424" height="1.5" fill="url(#gl)"/><use href="#coin" x="1580" y="234.75" width="16" height="16" opacity=".8"/>
+<rect x="1376" y="260" width="424" height="108" rx="4" fill="#1E1812" stroke="#E8B64C" stroke-opacity=".25"/>
+<text x="1396" y="294" class="z18">골드러시의 질서 유지를 위하여</text>
+<text x="1396" y="322" class="z18">관문세를 조정한다.</text>
+<text x="1780" y="354" class="z16 r s2">— 오스윈 펜델</text>
+<rect x="1376" y="380" width="424" height="108" rx="4" fill="#1E1812" stroke="#E8B64C" stroke-opacity=".25"/>
+<text x="1396" y="414" class="z18">해 진 뒤 입장 금지. 숨이 지난 뒤</text>
+<text x="1396" y="442" class="z18">갱에서 나온 자는 관문 밖에 격리한다.</text>
+<text x="1780" y="474" class="z16 r s2">— 오스윈 펜델</text>
+<rect x="1352" y="538" width="472" height="260" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="1347" y="533" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(1829 533) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(1347 803) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(1829 803) scale(-1 -1)"/>
+<text x="1376" y="580" class="z22 bd">곧 열리는 굴</text>
+<rect x="1376" y="596" width="424" height="1.5" fill="url(#gl)"/><use href="#coin" x="1580" y="588.75" width="16" height="16" opacity=".8"/>
+<text x="1376" y="636" class="z18 dm">1번 굴 · 유치원생들의 놀이터</text>
+<text x="1800" y="636" class="z16 r dm">업데이트</text>
+<text x="1376" y="674" class="z18 dm">3번 굴 · 발목 수집가</text>
+<text x="1800" y="674" class="z16 r dm">업데이트</text>
+<text x="1376" y="712" class="z18 dm">4번 굴 · 축축한 겨드랑이</text>
+<text x="1800" y="712" class="z16 r dm">업데이트</text>
+<text x="1376" y="750" class="z18 dm">5번 굴 · 방귀 동굴</text>
+<text x="1800" y="750" class="z16 r dm">업데이트</text>
+<rect x="96" y="830" width="1728" height="154" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="91" y="825" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(1829 825) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(91 989) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(1829 989) scale(-1 -1)"/>
+<text x="128" y="870" class="z16 s2">고른 굴</text>
+<text x="128" y="906" class="z26 bd">품삯 굴 · 파티 전원</text>
+<text x="520" y="870" class="z16 s2">입장료 합계</text>
+<text x="520" y="906" class="z24 g bd">57gp 1sp 6cp</text>
+<text x="790" y="870" class="z16 s2">낸 뒤 남는 금고</text>
+<text x="790" y="906" class="z24 bd">355gp 4sp 4cp</text>
+<text x="1060" y="870" class="z16 s2">전멸하면 낼 벌금</text>
+<text x="1060" y="906" class="z24 bd">57gp 1sp 6cp</text>
+<circle cx="136.64" cy="951.52" r="7.2" fill="#59B8F0"/><text x="151.28" y="958" class="z18 p1 bd">서아</text>
+<path d="M220.64 943.24L228.56 957.64H212.72Z" fill="#F07AB0"/><text x="235.28" y="958" class="z18 p2 bd">하준</text>
+<rect x="298.52" y="945.4" width="12.24" height="12.24" fill="#A98BF0"/><text x="319.28" y="958" class="z18 p3 bd">도윤</text>
+<path d="M388.64 942.88L397.28 951.52L388.64 960.16L380 951.52Z" fill="#F0A05A"/><text x="403.28" y="958" class="z18 p4 bd">지호</text>
+<text x="472" y="958" class="z16 s2">여관 정문의 출발 종으로 함께 왔다</text>
+<rect x="1540" y="852" width="260" height="60" rx="6" fill="#E8B64C"/><text x="1670" y="891.36" class="z26 c k bd">입장</text>
+<text x="1670" y="950" class="z16 c s2">누르면 10초 뒤 모두 들어간다</text>
+</svg>

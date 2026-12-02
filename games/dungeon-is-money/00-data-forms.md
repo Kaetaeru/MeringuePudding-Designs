@@ -1,13 +1,13 @@
 # 00 공통 폼 (데이터 규약)
 
-> 범위: 모든 문서 · 상태: 완료 (2026-12-01) · 상위 문서: [README](README.md)
+> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영) · 상위 문서: [README](README.md)
 
 ## 1. 목적과 원칙
 
 - 게임의 모든 콘텐츠(인물, 몬스터, 물건, 함정, 방, 굴, 의뢰, 대사, 상호작용)는 이 문서의 **공통 폼**에 맞춰 데이터로 적는다.
 - 코드는 폼을 읽어서 동작한다. 특정 몬스터나 특정 함정을 위한 코드를 따로 쓰지 않는다.
 - 새 콘텐츠를 늘릴 때는 데이터 한 줄을 추가한다. 새 폼이나 새 효과 종류가 필요할 때만 코드를 고친다.
-- 01~12 문서의 표는 모두 이 폼들의 실제 값(인스턴스)이다. 문서와 데이터가 다르면 이 문서의 폼을 기준으로 맞춘다.
+- 01~15 문서의 표는 모두 이 폼들의 실제 값(인스턴스)이다. 문서와 데이터가 다르면 이 문서의 폼을 기준으로 맞춘다.
 - 폼은 서로를 id로 참조한다. 같은 내용을 두 곳에 적지 않는다.
 
 ### 1.1 폼 한눈에 보기
@@ -33,9 +33,9 @@ Constants                       전역 수치
 
 | 항목 | 규칙 | 예 |
 |------|------|----|
-| id | 영어 소문자와 밑줄. 폼 종류를 앞에 붙이지 않는다. 전체에서 겹치지 않는다. | `goblin_warrior`, `rusty_hinge`, `oil_floor` |
+| id | 영어 소문자와 밑줄. 폼 종류를 앞에 붙이지 않는다. 전체에서 겹치지 않는다. 예외: Clue는 단서 번호(01 세계관 9.3절)를 따라 `clue_01`처럼 쓴다. | `goblin_warrior`, `rusty_hinge`, `oil_floor` |
 | 텍스트 | 데이터에는 문장을 직접 쓰지 않는다. 문자열 키를 쓰고, 문장은 언어별 문자열 표에 둔다. | `name: str.item.rusty_hinge.name` |
-| 무게 | 파운드(lb), 소수 한 자리 | `1.0` |
+| 무게 | 파운드(lb), 소수 한 자리. 화면에는 kg으로 보인다(1lb = 0.45kg, 02 캐릭터 문서 9.1절). | `1.0` (화면 0.45kg) |
 | 거리 | 미터(m) | `9` |
 | 시간 | 초 | `6` |
 | 돈 | 동화(cp) 정수. 표시할 때만 gp/sp/cp로 바꾼다. | 1gp = `100` |
@@ -44,7 +44,7 @@ Constants                       전역 수치
 | 태그 | 문자열 목록. 효과와 반응이 태그로 대상을 고른다. | `[metal, shiny]` |
 | 확률 | 0~1 소수 | `0.3` |
 
-**수식 변수:** `mod(능력치)`, `score(능력치)`, `prof`(숙련 보너스), `level`, `floor`(층), `party_size`, `tunnel.value_mult`, `damage_taken`, `item.value`, `crime.fine`
+**수식 변수:** `mod(능력치)`, `score(능력치)`, `prof`(숙련 보너스), `level`, `depth`(층. 함수 `floor`와 이름이 겹치지 않게 했다), `party_size`, `tunnel.value_mult`, `damage_taken`, `item.value`, `crime.fine`
 
 ## 3. Entity (모든 존재의 바탕)
 
@@ -60,6 +60,7 @@ Constants                       전역 수치
 | tags | 태그 목록 | 반응, 욕구, 분류에 쓴다. |
 | liftable | 참/거짓 | 손으로 들 수 있는지. 살아 있는 Actor는 거짓. |
 | statuses_immune | Status id 목록 | 걸리지 않는 상태 |
+| size | `tiny` / `small` / `medium` / `large` / `huge` (선택) | 크기. 몬스터는 SRD 크기를 쓴다(밀치기, 넘어뜨리기의 크기 조건). 물건은 보관 가방 입구(`magic.capacity.max_size`)와 비교한다. |
 | hp | 정수 (선택) | 부술 수 있는 물체와 Actor만 |
 | ac | 정수 (선택) | |
 
@@ -77,7 +78,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | speed | 배율 (플레이어 걷기 = 1) | |
 | senses | {view_angle, view_range_lit, view_range_dark, darkvision} | 07 몬스터 도감 1.3절 |
 | skills | {기술 id: 보정} | 지정하지 않으면 능력치 보정만 |
-| saves | 능력치 목록 | 숙련한 내성 |
+| saves | 능력치 목록 | 숙련한 내성. 내성은 굴리지 않는다. 걸린 효과의 지속 시간을 절반으로 줄이는 데 쓴다(03 판정 문서 3.1절, 3.2절). |
 | passive | {perception, stealth, insight, sleight} | 비우면 `10 + 보정`으로 계산 |
 | attacks | Attack id 목록 | |
 | features | Feature id 목록 | 클래스 특성, 몬스터 특수 능력 |
@@ -87,14 +88,15 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | wallet | 주사위 (cp) | |
 | faction | 문자열 | `townsfolk`, `guard`, `goblin`, `kobold`, `undead`, `rival_party` 등 |
 | attitude | `friendly` / `neutral` / `wary` / `hostile` 또는 확률표 | 처음 태도 |
-| negotiable | 참/거짓 | 비우면 `score(int) >= 8` |
+| negotiable | 참/거짓 | 비우면 `score(int) >= 8`. 말을 하지 못하는 몬스터(스펙터)는 거짓으로 적는다. |
 | desires | 태그 목록 | 뇌물과 던지기 미끼(08 던전 문서 12.5절) |
-| bribe_mult | 배율 | 뇌물 기준가에 곱한다. 루츠는 `0.5` |
+| bribe_mult | 배율 | 뇌물 기준가에 곱한다. 루츠는 `0.5`, 송장 창고 언데드는 `10`, 악마의 항문 드래곤은 `80` |
 | behavior | Behavior id | 5장 |
 | dialogue | Dialogue id | 14장 |
-| voice | `human_m` / `human_f` / `goblin` / `kobold` / `none` | 주사위 눈 읽기 목소리 |
+| voice | `human_m` / `human_f` / `goblin` / `kobold` / `undead` / `dragon` / `none` | 웅얼거림 목소리 종류. NPC의 말은 이 웅얼거림과 자막뿐이고 녹음 대사는 없다(2026-12-02 결정). 인물마다 음높이와 빠르기를 따로 둔다. `undead`는 협상할 수 있는 언데드와 아우렌 왕, `dragon`은 영 레드 드래곤(07 몬스터 도감 12.6절, 13.7절) |
 | witness_role | `exiler` / `guard` / `caller` / `reporter` / `none` | 05 자유도 문서 6.3절 |
 | merchant | Merchant id (선택) | 사고파는 인물 |
+| hire | {does} (선택) | 고용할 수 있는 동료. 여관에서 원정 한 번씩 고용한다. 고용할 때 내는 돈은 없고, 품삯은 정산 때 매입소 판매액에서 Constants `hire_share`만큼 빠진다. `does`는 해 주는 일(`help`, `first_aid`, `carry`). 종류는 09 여관과 NPC 문서 7장에 있다. |
 | party_scaled | 참/거짓 | 무리 마리 수 인원 보정 대상 |
 | on_death | Effect 목록 | 떨어뜨리는 물건, 여관 폐쇄 같은 결과 |
 
@@ -123,6 +125,33 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
     - {type: drop, table: goblin_warrior_loot}
 ```
 
+### 4.1 Class와 Subclass
+
+클래스 특성표와 서브클래스 카드도 데이터다(02 캐릭터 문서 6~8장, 12장). 특성과 카드는 모두 Feature로 적는다.
+
+| 폼 | 필드 | 설명 |
+|----|------|------|
+| Class | `levels: {레벨: [Feature id]}` | 짝수 레벨의 고정 특성. 홀수 레벨(3·5·7·9)은 `subclass_card`라고 적는다. |
+| Class | `auto: {sneak_dice, spell_slots, ...}` | 레벨에 따라 자동으로 느는 값 |
+| Subclass | `class`, `core: Feature id` | 레벨 3에 받는 핵심 특성 |
+| Subclass | `deck: [{card: Feature id, min_level}]` | 카드 더미. 레벨업 때 갖지 않은 카드 3장을 뽑는다. |
+| Subclass | `unlock: {default: 참/거짓, counter, target}` | 해금 조건. `counter`는 메타 저장의 누적 횟수 이름이다. |
+
+```yaml
+- id: porter_brawler
+  kind: subclass
+  class: fighter
+  core: heavy_hands
+  deck:
+    - {card: master_thrower, min_level: 3}
+    - {card: shield_rush, min_level: 3}
+    - {card: shoulder_carry, min_level: 3}
+    - {card: pack_muscle, min_level: 5}
+    - {card: gatekeeper, min_level: 5}
+    - {card: prop_up, min_level: 7}
+  unlock: {default: false, counter: fighter_bulky_returns, target: 10}
+```
+
 ## 5. Behavior (NPC와 몬스터의 행동)
 
 행동은 **모듈을 조합**해서 만든다. 새 몬스터를 만들 때 코드를 쓰지 않고 모듈과 값을 고른다.
@@ -137,8 +166,9 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 |------|---------|--------|--------|
 | patrol | route: `room_loop` / `fixed` | 경로를 돈다 | 스켈레톤, 경비 |
 | sit | spot | 정해진 자리에 앉아 있다 | 여관 손님 |
-| investigate_noise | delay_s, look_around_s | 소리 난 곳으로 간다 | 대부분 |
-| wary_window | seconds, sheathed_bonus_s | 공격 전 경계 시간 | 고블린, 코볼드 |
+| investigate_noise | delay_s, look_around_s, marker | 머리 위에 표시(`?`)를 띄우고 소리 난 곳으로 가서 확인한다 | 대부분 |
+| hear_voice | idle, alert | 들을 수 있는 가장 작은 목소리. 평소에는 `shout`(고함), 경계·전투에서는 `normal`(보통 말소리)(07 몬스터 도감 1.3절) | 모든 몬스터 |
+| wary_window | seconds, sheathed_bonus_s | 공격 전 경계 시간. 경계 중 대화 거리와 경계 공격 거리는 Constants의 `wary_talk_range`, `wary_trigger_range` | 협상 가능 몬스터 |
 | melee_rush / ranged_keep | distance | 근접으로 붙거나 거리를 둔다 | |
 | flee | hp_below, group_below | 도망 조건 | 고블린, 코볼드, 일반인 |
 | hide_after_hit | chance, cooldown_s | 맞으면 숨는다 | 고블린, 그림자 |
@@ -150,21 +180,23 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | lure_by_desire | duration_s | 욕구에 맞는 물건이 던져지면 매달린다 | 협상 가능 몬스터, 쥐, 러스트 몬스터 |
 | false_appearance | looks_like: Item/Object id | 물건인 척 기다린다 | 미믹, 러그, 아머 |
 | drag_victim | condition | 그 상태의 대상을 어둠으로 끈다 | 구울(paralyzed) |
-| engulf | save, dc | 몸으로 삼킨다 | 젤라틴 큐브 |
+| engulf | telegraph_s | 몸으로 삼킨다. 예고 시간 안에 비키지 못한 대상이 삼켜진다(07 몬스터 도감 1.6절) | 젤라틴 큐브 |
 | alarm | trigger, radius, duration_s | 감지하면 소리를 낸다 | 비명버섯 |
 | loot_items | — | 물건을 줍는다 | 경쟁 파티 |
+| follow_party | does | 고용한 사람을 따라다니며 돕기, 응급처치, 운반을 한다. 손짓을 알아듣는다 | 고용 동료 |
 | return_on_breath | threshold | 숨이 가까우면 입구로 돌아간다 | 경쟁 파티 |
 | pickpocket_players | chance_per_min | 플레이어를 소매치기한다 | 세라 |
 | witness | — | 목격 규칙을 따른다(witness_role) | 모든 NPC |
 | shop | merchant | 거래한다 | 상인, 코볼드 장사꾼 |
-| visit_area | area, times_per_day | 정해진 곳을 둘러본다 | 경비(뒷마당) |
+| visit_area | area, after_s | 여관 단계에 들어서고 `after_s`초 뒤 한 번 정해진 곳을 둘러본다 | 경비(뒷마당) |
 
 ```yaml
 - id: goblin_pack
   states: [idle, suspicious, wary, combat, flee]
   modules:
-    - {module: investigate_noise, delay_s: 0.5, look_around_s: 3}
-    - {module: wary_window, seconds: 3, sheathed_bonus_s: 3}
+    - {module: investigate_noise, delay_s: 0.5, look_around_s: 3, marker: "?"}
+    - {module: hear_voice, idle: shout, alert: normal}
+    - {module: wary_window, seconds: 5, sheathed_bonus_s: 5}
     - {module: flee, hp_below: 0.25, group_below: 0.5}
     - {module: hide_after_hit, chance: 0.5, cooldown_s: 6}
     - {module: steal_dropped, target_tags: [bag, shiny]}
@@ -184,7 +216,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | reach, range | m | 근접 거리, 원거리 (정상/최대) |
 | windup_s, cycle_s | 초 | 07 몬스터 도감 1.2절 |
 | hits | 정수 | 연타 수 |
-| mastery | Mastery id (선택) | 04 전투 문서 7장 |
+| mastery | Mastery id (선택) | 무기 기술(Weapon Mastery). 04 전투 문서 7장 |
 | on_hit | Effect 목록 | 마비, 붙잡힘, 녹 같은 추가 효과 |
 | noise | m | 맞았을 때 소리 |
 
@@ -194,27 +226,29 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | type | 매개변수 | 결과 |
 |------|---------|------|
-| damage | dice, damage_type, save | 피해 |
+| damage | dice, damage_type | 피해 |
 | heal | dice | 회복 |
-| apply_status | status, duration_s, save | 상태를 건다 |
+| apply_status | status, duration_s, shorten_by | 상태를 건다. `shorten_by`는 지속 시간을 줄이는 능력치다. 플레이어와 몬스터 모두 같다(9장) |
 | remove_status | status | 상태를 없앤다 |
 | push | distance | 밀어낸다 |
-| prone | save | 넘어뜨린다 |
+| prone | shorten_by | 넘어뜨린다. 넘어져 있는 시간이 `shorten_by` 능력치로 줄어든다(04 전투 문서 9장) |
 | grapple | escape_dc, escape_skills | 붙잡는다 |
 | modify_stat | stat, amount, until | 능력치를 바꾼다 (`rest`, `permanent`, 초) |
 | modify_ac | amount, permanent, min | AC를 바꾼다 |
 | transform_item | filter_tags, into | 물건을 바꾼다 (금속 → 녹 덩어리) |
 | drop | table / item, chance | 물건을 떨어뜨린다 |
 | give_item / take_item | item, count | 주고받는다 |
+| coat_weapon | charges, on_hit | 무기에 바른다. 다음 `charges`번의 공격에 `on_hit` Effect가 붙는다(함정 독침, 06 경제와 아이템 문서 5.1절) |
 | money | amount | 금고에 넣거나 뺀다 |
-| xp | amount, split: `divide` / `whole` | 파티 XP에 더한다. 전투 XP는 `divide`(원정 인원으로 나눈 몫), 마일스톤은 `whole`(그대로) |
+| xp | amount, split: `divide` / `whole` | 파티 XP에 더한다. 전투 XP는 `divide`(4인 기준 XP를 Constants `combat_xp_div`(4)로 나눈 몫. 인원 보정으로 마리 수가 준 무리는 한 마리마다 4인 기준 마리 수 ÷ 실제 마리 수를 곱한다. 인원과 상관없이 같다. 10 런과 성장 문서 6.3절), 마일스톤은 `whole`(그대로) |
 | noise | radius | 소리를 낸다 |
 | light | radius, duration_s | 빛을 낸다 |
-| area | shape, radius, duration_s, tick_s, effects | 장판을 만든다 (불바다, 가스, 기름) |
+| area | shape, radius, duration_s, tick_s, telegraph_s, effects | 장판이나 범위 효과를 만든다 (불바다, 가스, 기름, 용의 숨). `telegraph_s`는 범위가 바닥에 미리 보이는 시간이다. 그 안에 벗어나면 맞지 않는다. 플레이어의 범위 주문은 시전 시간이 곧 예고 시간이고, 몬스터도 이것을 보고 피한다 |
 | spawn | entity, count | 무언가를 만든다 |
 | move_actor | to | 옮긴다 (회전 벽) |
 | block_path | duration | 통로를 막는다 |
-| reveal | what: `traps` / `map` / `cache` / `clue` | 드러낸다 |
+| reveal | what: `traps` / `map` / `cache` / `clue` / `overheard` | 드러낸다. `overheard`는 엿듣는 대사 하나(09 여관과 NPC 문서 6장) |
+| start_quest | quest | 의뢰를 시작한다 (이야기 의뢰) |
 | attitude | steps / set | 태도를 바꾼다 |
 | notoriety | points | 악명을 올린다 |
 | exile | — | 추방한다 |
@@ -222,6 +256,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | set_flag | flag, value | 이야기와 메타 저장 플래그 |
 | start_dialogue | dialogue, topic | 대화창을 연다 |
 | end_expedition | mode: `return` | 귀환한다 |
+| end_run | reason: `bankrupt` / `jail` / `normal_ending` / `true_ending` | 런을 끝낸다. 파산과 감옥은 게임 오버(05 자유도 문서 7.1절), 아우렌 왕 처치는 결말이다(07 몬스터 도감 13.4절) |
 
 ## 8. Trigger (언제 일어나나)
 
@@ -254,14 +289,19 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | advantage_if | 조건 목록 | 돕기, 쇠지렛대 등 |
 | on_success, on_fail | Effect 목록 | |
 | on_nat1, on_nat20 | Effect 목록 | 03 판정 문서 8~9장 |
-| reaction_set | `social` / `stealth` / `spell_save` / `haggle` / `none` | 상대가 주사위를 보고 하는 반응(03 판정 문서 6.5절) |
 
 | roll_mode | 누가, 어떻게 | 쓰는 곳 |
 |-----------|-------------|--------|
 | player_roll | 플레이어가 고른 행동. 주사위가 보인다. | 기술 판정, 주문 시전, 사망 내성 |
-| target_roll | 플레이어 행동의 결과로 상대가 던진다. 주사위가 보인다. | 내 주문에 대한 내성, 흥정 |
-| hidden_roll | 보이지 않게 굴린다. | 무기 전투, 전투 중 몬스터 능력에 대한 내성 |
-| passive | 주사위 없이 고정값으로 비교한다. | 함정 내성, 집중 유지, 자동 감지, NPC가 거는 판정 |
+| target_roll | 플레이어가 건 대결 판정에서 상대도 던진다. 주사위가 보인다. | 흥정, 의심하기 |
+| hidden_roll | 보이지 않게 굴린다. 결과는 대상의 반응으로 보인다. | 무기 전투, 피해를 받아서 굴리는 몬스터 자신의 특성(좀비의 끈기) |
+| passive | 주사위 없이 고정값으로 비교한다. | 집중 유지, 자동 감지, NPC가 거는 판정 |
+
+**내성 굴림은 플레이어도 몬스터도 하지 않는다.** 몬스터 능력, 함정, 플레이어의 주문과 기술 효과에는 Check를 쓰지 않는다(03 판정 문서 3.1절, 3.2절, 07 몬스터 도감 1.6절, 1.7절, 08 던전 문서 5장).
+
+- 피할 수 있는 범위 효과는 조작으로 피한다. `area`의 `telegraph_s`와 Trap의 `dodge`로 적는다. 몬스터는 플레이어 주문의 예고를 보고 피하려 움직인다.
+- 피할 수 없는 효과는 맞으면 걸린다. `apply_status`의 `duration_s`가 기본 지속 시간이고, 대상의 `shorten_by` 능력치가 높을수록 짧아지며, 그 내성에 숙련이 있으면(Actor `saves`) 절반이 된다.
+- 그래서 Effect에는 내성(`save`) 매개변수가 없다. 좀비의 끈기처럼 몬스터 자신의 특성 굴림만 Feature 안의 Check(`hidden_roll`)로 적는다.
 
 ## 10. 물리 상호작용 폼
 
@@ -269,9 +309,9 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 필드 | 형식 | 설명 |
 |------|------|------|
-| id | id | `cloth`, `wood`, `fungus`, `bone`, `metal`, `stone`, `glass`, `flesh`, `jelly` |
+| id | id | `cloth`, `wood`, `fungus`, `bone`, `metal`, `stone`, `glass`, `flesh`, `jelly`, `leather`, `paper`, `food`. 동전은 `metal`이다. |
 | ignite | `never` / 초 | 불이 옮겨붙기까지의 시간 |
-| burns_to | Item id (선택) | 타면 무엇이 되나 (가치 0의 재) |
+| burns_to | Item id (선택) | 타면 무엇이 되나 (가치 0의 재 `ash`. 종이와 천은 `ash`가 된다) |
 | breakable_on_impact | 참/거짓 | 던져서 부딪히면 깨지나 |
 | impact_noise | m | 부딪힐 때 소리 |
 | acid_corrodes | 참/거짓 | |
@@ -281,10 +321,11 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 필드 | 형식 | 설명 |
 |------|------|------|
-| id | id | `burning`, `wet`, `oiled`, `poisoned`, `acid_coated`, `prone`, `grappled`, `paralyzed`, `frightened`, `incapacitated`, `blinded`, `deafened`, `hidden`, `engulfed` |
+| id | id | `burning`, `wet`, `oiled`, `poisoned`, `acid_coated`, `prone`, `grappled`, `restrained`, `paralyzed`, `frightened`, `incapacitated`, `stunned`, `dazed`, `slowed`, `invisible`, `blinded`, `deafened`, `hidden`, `engulfed`, `possessed`, `dying`, `stable`, `mummy_rot`, `max_hp_reduced`, `str_drained`, `attached`, `smothered` |
 | duration_s | 초 / `until_removed` | |
+| immune_after_s | 초 (선택) | 풀린 뒤 다시 걸리지 않는 시간. 구울 마비는 `10` |
 | tick | {interval_s, effects} | |
-| modifiers | 목록 | `disadvantage: ability_checks`, `cannot: hide`, `speed_mult: 0.5`, `fire_damage_mult: 2` 등 |
+| modifiers | 목록 | `disadvantage: ability_checks`, `cannot: hide`, `speed_mult: 0.5`, `fire_damage_mult: 2`, `crit_on_against: 19`, `heal_mult: 0.5` 등 |
 | tags | 태그 목록 | 반응이 이 태그로 상태를 찾는다. 불붙음은 `fire`, 젖음은 `water` |
 | ends_on | Trigger 목록 | 물에 들어감, 구르기 등 |
 
@@ -328,9 +369,11 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | category | `metal` / `monster_part` / `herb` / `relic` / `jewelry` / `junk` / `food` / `document` / `gear` / `relic_gear` / `story` / `consumable` / `tool` / `magic` / `gem` / `art` | 상인의 매입 분류 |
 | tier | 1 / 2 / 3 | 나오는 굴 티어 |
 | material, weight, tags | | Entity와 같다 |
-| value | cp | 기준가 |
+| value | cp, 또는 주사위 식에 곱을 붙인 값 | 기준가. 주사위 식(`2d6*10000`)이면 물건이 놓일 때 한 번 굴려 정한다 (보물 더미 한 줌) |
 | rarity | `common` / `uncommon` / `rare` | 감정 DC와 가격 공개 여부 |
+| fragile | `shatter` / `scuff` (선택) | 깨지기 쉬운 물건. 부딪힐 때마다 충격의 세기에 따라 지금 값의 일부를 잃는다(Constants `fragile_loss`). `shatter`(유리, 도자기, 병)는 큰 충격에 깨져 가치가 0이 되고, `scuff`(석상, 예술품, 가면)는 50%까지만 잃는다. 손실 표시와 소리는 06 경제와 아이템 문서 5.13절 |
 | bulky | 참/거짓 | 비우면 `weight >= 10 and category not in [gear, relic_gear]` |
+| usable_by | `cleric` / `rogue_umd` / `any` (선택) | 주문 두루마리를 쓸 수 있는 사람. 비우면 `cleric`과 "마법 도구 사용" 카드가 있는 로그. 통신 두루마리(전언, 전송)는 `any`(06 경제와 아이템 문서 6.3절) |
 | spawn | {floors, tunnels, weight} | 어디서 얼마나 자주 나오나 |
 | equip | {slot, weapon / armor 블록} (선택) | |
 | use | Effect 목록 (선택) | 마시기, 읽기, 바르기 |
@@ -344,7 +387,13 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | magic.charges | {max, recharge} (선택) | 구슬, 사용 횟수 |
 | magic.cursed | 블록 (선택) | {reveal: `on_attune`, effects: Effect 목록, remove_by: [`remove_curse`, `temple`]} |
 | magic.passive | Effect 목록 | 장착하거나 조율하면 계속 적용 (STR 19, 은신 이점 등) |
-| magic.capacity | {weight, max_size} (선택) | 보관 가방처럼 무게를 지우는 용기 |
+| magic.capacity | {weight, max_size} (선택) | 보관 가방처럼 무게를 지우는 용기. `weight`는 넣을 수 있는 무게(lb), `max_size`는 입구를 지나는 가장 큰 크기(Entity `size`)다. 보관 가방은 `{weight: 500, max_size: small}`이다. 그 크기 이하면 부피 큰 물건(`bulky`)도 들어간다(06 경제와 아이템 문서 7.4절) |
+
+**가격 표시:** 물건의 값은 보는 캐릭터의 지식에 따라 다르게 보인다(06 경제와 아이템 문서 4.1절).
+
+- 흔한 물건, 감정했거나 물건 도감에 있는 물건, 그 캐릭터의 수동 감정 값이 감정 DC 이상인 물건은 정확한 값이 보인다.
+- 아니면 "쌈 / 보통 / 비쌈"으로만 보인다. 경계는 Constants의 `value_bands`에 굴의 물건 가치 배율을 곱한 값이다.
+- 깨질 때 뜨는 손실도 같다. 정확하면 "−3gp"가 뜨고, 막연하면 금 가는 소리와 "값이 떨어졌다"만 뜬다.
 
 ```yaml
 - id: lamp_oil
@@ -369,6 +418,11 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | verbs | Verb id 목록 | 할 수 있는 상호작용 |
 | on_state | {state: Effect 목록} | 상태가 바뀔 때 (레버가 쇠창살을 연다) |
 | owner | Actor id / faction (선택) | 주인이 있으면 가져가기가 절도 |
+| ending_key | `true_ending` (선택) | 부수면 진 엔딩 조건이 채워지는 오브젝트. 카노푸스 단지에만 쓴다(07 몬스터 도감 13.4절, 08 던전 문서 9.4절, 10 런과 성장 문서 1장) |
+| damage_only | 피해 종류 목록 (선택) | 이 피해만 받는다(6장 `damage_type`). 카노푸스 단지는 `[fire]` |
+| hide_dc | 정수 (선택) | 숨은 오브젝트. 수동 지각이나 살피기가 이 값 이상이면 보인다(08 던전 문서 4.3절) |
+
+- **카노푸스 단지 (2026-12-02 결정):** 들 수 없으므로 Item이 아니라 WorldObject다. `fixed: true`, `ac: 17`, `hp: 10`, `ending_key: true_ending`, `damage_only: [fire]`, `hide_dc: 20`이다. 무덤 벽의 벽감 4곳은 종착점 Room의 `cache` 슬롯(15.2절)이고, 원정마다 그중 한 곳에 단지가 놓인다(08 던전 문서 9.4절).
 
 ## 13. 플레이어 상호작용 폼
 
@@ -403,8 +457,10 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | search | X | 지각 |
 | appraise | 가방 화면 | 감정 |
 | read | 가방 화면 | 종교 (옛 문자일 때) |
-| chalk_mark | 분필 | 없음 |
-| talk | E | 없음 |
+| chalk_mark | 빠른 칸 1~4 (분필을 넣었을 때) | 없음 |
+| talk | E (`talk_range` 안, 경계 몬스터는 `wary_talk_range` 안) | 없음 |
+| listen | E (대화 중인 사람을 조준, `listen_range` 안) | 없음 (다른 플레이어의 대화 듣기, 05 자유도 문서) |
+| report | E (경비에게) | 없음 (범인을 지목한다) |
 | persuade, intimidate, deceive | dialogue | 설득, 위협, 기만 |
 | bribe | dialogue | 없음 (가치 비교) |
 | trade, haggle | dialogue | 흥정 |
@@ -413,7 +469,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | first_aid | E (쓰러진 동료) | 의학 |
 | help | 알림에서 E | 없음 (이점) |
 | give | E_hold (동료) | 없음 |
-| gesture | 휠 | 없음 (소리 없음) |
+| gesture | B (원형 메뉴) | 없음 (소리 없음) |
 | hide | C 길게 | 은신 |
 
 ### 13.2 Request, Lie
@@ -449,7 +505,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | topics[].effects | Effect 목록 | 의뢰 주기, 정보 주기(`reveal`), 플래그 |
 | topics[].children | 화제 목록 | 두 번째 단계. 세 번째 단계는 없다. |
 | common_verbs | 참/거짓 | 공통 동사를 붙일지 (기본 참) |
-| barks | {상황: 문자열 키 목록} | 대화창 밖에서 하는 말. `wary`, `bribed`, `fail_read`, `crime_seen`, `exile` 등 |
+| barks | {상황: 문자열 키 목록} | 대화창 밖에서 하는 말. `wary`, `bribed`, `crime_seen`, `exile` 등. 대화 중의 말은 대화창 아래 자막으로만 나오고 말풍선은 없다(2026-12-02 결정) |
 
 ```yaml
 - id: jan
@@ -475,7 +531,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | id | id | |
 | trigger | Trigger | |
 | effects | Effect 목록 | |
-| save | Check (roll_mode: passive) | |
+| dodge | {telegraph_s, area} | 플레이어는 함정에 내성을 굴리지 않는다. 발동 예고(소리, 빛, 흔들림) 동안 범위를 벗어나면 피한다(08 던전 문서 5장). 한 번의 피해는 Constants의 `trap_damage_cap`을 넘지 않는다 |
 | hide_dc, disarm_dc | 층별 값 | |
 | rearm | `none` / 초 | 다시 발동하는 간격 (칼날 진자 3초) |
 | disarm_yield | {item, count} | 해제하면 얻는 것 |
@@ -498,12 +554,16 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | 필드 | 형식 | 설명 |
 |------|------|------|
 | id, name, nickname | | |
-| fee | cp | 1인 입장료 |
+| tier | 1 / 2 / 3 | 굴 티어 |
+| levels | {min, max} | 권장 레벨(01 세계관 5.1절) |
+| permit | 허가증 등급 (선택) | 2·3티어 굴에 필요한 허가증(10 런과 성장 문서 6.3절) |
+| release | `ea` / `update` | 얼리 액세스에 열리는지, 업데이트로 열리는지 |
+| fee | cp | 1인 기본 입장료(인상 전). 인상은 Constants `fee_raise` |
 | value_mult | 배율 | |
 | group_density, trap_density | 배율 | |
 | env_rules | Status/Area id 목록 | 물, 포자, 어둠 |
 | light_mult | 배율 | 송장 창고 0.5 |
-| breath_mult | 배율 | 악마의 항문 0.5 |
+| breath_mult | 배율 | 기본 숨 시간(Constants `breath_s`)에 곱한다. 악마의 항문 0.5 |
 | groups | {floor: [{group, weight}]} | |
 | special_rooms | Room id 목록 | |
 | endpoint | Room id | |
@@ -518,7 +578,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 |------|------|------|
 | id | id | |
 | members | [{actor, count}] | 4인 기준 |
-| scaled | 참/거짓 | 인원 보정을 받나 |
+| scaled | 참/거짓 | 마리 수 인원 보정을 받나. HP와 피해 보정은 모든 몬스터가 받는다(07 몬스터 도감 2장) |
 | attitude | 확률표 (선택) | Actor 값을 덮어쓴다 |
 
 ## 16. 의뢰와 이야기 폼
@@ -548,7 +608,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 필드 | 형식 | 설명 |
 |------|------|------|
-| id | id | `clue_01` ~ |
+| id | id | `clue_01` ~ (2장 id 규칙의 예외) |
 | channel | `item` / `overheard` / `environment` / `behavior` / `document` / `npc_line` | |
 | source | id | 물건, 대사, 방, 행동 모듈 |
 | codex | 문자열 키 | 도감에 남는 글 |
@@ -560,19 +620,45 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 묶음 | 예 |
 |------|----|
-| time | `round_s: 6`, `dice_roll_s: 2.0`, `bonus_roll_s: 1.2`, `bleed_out_s: 30`, `wary_window_s: 3` |
-| combat | `bounce_per_ac: 0.05`, `bounce_max: 0.75`, `crit_on: 20`, `damage_number_range: 15` |
+| time | `round_s: 6`, `dice_roll_s: 2.0`, `cast_s: 1.4`, `bonus_cast_s: 0.8`, `short_rest_s: 30`, `bleed_out_s: 30`, `stable_wake_s: 20`, `wary_window_s: 5`, `wary_sheathed_bonus_s: 5`, `breath_s: 720` |
+| combat | `bounce_per_ac: 0.05`, `bounce_max: 0.75`, `crit_on: 20`, `damage_number_range: 15`, `walk_mps: 3`, `run_mps: 5`, `dex_speed_per_mod: 0.03`, `shorten_per_mod: 0.1`, `friendly_fire_default: 0.5` |
 | carry | `carry_mult: 15`, `light_hold_mult: 1`, `heavy_hold_mult: 5`, `drag_mult: 30`, `bulky_weight: 10` |
 | throw | `throw_table`, `charge_min: 0.4`, `charge_s: 1.0` |
-| economy | `start_vault_per_player: 1500`, `offcategory_buy: 0.3`, `unappraised_buy: 0.5`, `relic_gear_value: 0.5`, `haggle_bonus: 0.2` |
-| freedom | `attitude_dc`, `notoriety_tiers`, `fines`, `vision_angle: 120` |
-| dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor` |
-| party | `party_scale: {1: 0.5, 2: 0.7, 3: 0.85, 4: 1.0}` |
-| progression | `xp_by_cr`, `xp_levels: {2: 300, 3: 900, 4: 2700, 5: 6500}`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.15` |
+| economy | `start_vault_per_player: 2000`, `offcategory_buy: 0.3`, `unappraised_buy: 0.5`, `relic_gear_value: 0.5`, `haggle_bonus: 0.2`, `lodging_per_player: 50`, `revive_fine_fee_mult: 1.0`, `permit_cost_per_player: {2: 2500, 3: 25000}`, `permit_level: {2: 4, 3: 7}`, `value_bands: {cheap: 50, expensive: 500}`, `fragile_loss: {light: 0.1, medium: 0.25, heavy_scuff: 0.5}`, `hire_share: 0.10`, `hire_condolence: 0` |
+| freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `listen_range: 10`, `die_watch_range: 6` |
+| dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor`, `trap_damage_cap: 0.6` |
+| party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, floor_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
+| progression | `xp_by_cr`, `max_level: 10`, `xp_levels: {2: 600, 3: 1500, 4: 2300, 5: 7800, 6: 14600, 7: 21400, 8: 27400, 9: 33400, 10: 39400}`, `combat_xp_div: 4`, `subclass_card_levels: [3, 5, 7, 9]`, `cards_offered: 3`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.30` |
+
+- `cast_s`, `bonus_cast_s`: 슬롯 주문 1.4초, 보너스 행동 주문 0.8초(03 판정 문서 6.1절). 범위 주문은 이 시간이 예고 시간이다. `dice_roll_s`는 기술 판정의 주사위 연출 시간이다.
+- `walk_mps`, `run_mps`, `dex_speed_per_mod`: 걷기 초당 3m, 달리기 초당 5m, DEX 보정 +1마다 3%(02 캐릭터 문서 2장). `short_rest_s`: 짧은 휴식 30초.
+- `shorten_per_mod`: 피할 수 없는 효과의 지속 시간이 관련 능력치 보정 +1마다 줄어드는 비율. 플레이어와 몬스터가 같이 쓴다(03 판정 문서 3.1절, 3.2절).
+- `friendly_fire_default`: 로비 설정 "아군 피해"의 기본값 50%. 고를 수 있는 값은 100 / 50 / 0%이고, 첫 원정부터 같다(04 전투 문서 10장).
+- `stable_wake_s`: 안정된 사람이 HP 1로 일어나기까지의 시간(03 판정 문서 5장).
+- `wary_window_s`, `wary_sheathed_bonus_s`: 경계 시간 5초, 무기를 넣으면 5초 더(모두 10초).
+- `talk_range`, `wary_talk_range`, `wary_trigger_range`: 대화 거리 3m, 경계 중인 몬스터와의 대화 거리 6m, 경계 공격 거리 1.5m(05 자유도 문서 2.1절, 5.3절, 07 몬스터 도감 1.4절).
+- `talk_cam_turn_s`, `listen_range`, `die_watch_range` (2026-12-02 결정): 대화를 열면 시야가 0.3초 동안 상대에게 돌아가 고정된다. 다른 플레이어의 대화는 10m 안에서 듣는다(초기값). 판정 주사위를 던지면 상대와 6m 안의 구경꾼이 고개를 돌려 주사위를 따라 본다(03 판정 문서, 05 자유도 문서).
+- `breath_s`: 기본 숨 시간 12분. 굴의 `breath_mult`를 곱한다(10 런과 성장 문서 4장).
+- 경제와 성장 수치는 경제 시뮬레이션 v2 뒤의 결정(2026-12-02)을 따른다(research/economy-simulation-v2.md). 근거와 규칙은 06 경제와 아이템 문서 2장과 10 런과 성장 문서에 있다.
+- `start_vault_per_player`: 런 시작 금고 1인당 20gp(2000cp). 런을 시작할 때의 인원을 곱한다(4인 80gp).
+- `lodging_per_player`: 숙박비 1인 5sp.
+- `revive_fine_fee_mult`: 부활 벌금. 죽은 사람마다 그 원정에 낸 1인 입장료 × 1.0. 정산 때 빠지고 외상은 없다. 벌금을 뺀 금고로 다음 원정의 파티 전원 입장료를 낼 수 없으면 `end_run`(`bankrupt`)이다(10 런과 성장 문서 7장).
+- `permit_cost_per_player`, `permit_level`: 허가증 값(cp, 1인당)과 파티 레벨 조건. 2급(2티어) 25gp × 인원·레벨 4, 1급(3티어) 250gp × 인원·레벨 7(10 런과 성장 문서 6.3절).
+- `fee_raise`: 원정을 마칠 때마다 입장료 30% 인상. 오른 횟수는 굴마다 따로 센다. 1티어 굴은 런 시작부터, 2·3티어 굴은 허가증을 산 원정부터 센다. 입장료(1인) = Tunnel `fee` × (1 + `fee_raise`)^n × `notoriety_fee_mult`, 동화 단위 올림(10 런과 성장 문서 5장).
+- `party_scale`: 1~4인 보정. `count`는 무리 마리 수(종류마다 확률 반올림, 무리마다 최소 1), `hp`와 `damage`는 보스를 포함한 모든 몬스터(07 몬스터 도감 2장), `floor_value`는 층 목표 가치(08 던전 문서 4.1절). 인원은 플레이어 수이고 고용 동료는 세지 않는다.
+- `xp_levels`: 레벨 2~10의 누적 필요 XP. 규칙은 "레벨 하나 = 그 티어에서 보통 4인 원정 한 번의 XP"다. 2026-12-02 07의 2·3티어 재조정 뒤 같은 규칙으로 다시 맞췄다(초기값, 10 런과 성장 문서 6.3절, research/monster-retune.md).
+- `combat_xp_div`: 전투 XP는 4인 기준 XP를 4로 나눈다. 인원과 상관없다(10 런과 성장 문서 6.3절).
+- `notoriety_fee_mult`: 악명 단계별 입장료 배율(05 자유도 문서 8.2절).
+- `value_bands`: 가격을 막연하게 볼 때 "쌈 / 보통 / 비쌈"을 가르는 기준가(cp). 굴의 물건 가치 배율을 곱한다(11장, 06 경제와 아이템 문서 4.1절).
+- `hire_share`, `hire_condolence`: 고용 동료의 품삯과 위로금(초기값, 2026-12-02). 품삯은 동료 한 명마다 그 원정의 매입소 판매액([전부 팔기]와 [골라 팔기])의 10%다. 동전, 의뢰 보수, 이야기 보수에는 붙지 않는다. 동료가 죽어도 빠지고, 위로금(동료가 죽었을 때의 벌금)은 0이다(09 여관과 NPC 문서 7장, research/hireling-cost.md).
+- `fragile_loss`: 깨지기 쉬운 물건이 충격마다 잃는 비율. 약함 10%, 보통 25%, 큰 충격은 `shatter`면 깨지고 `scuff`면 50%(06 경제와 아이템 문서 5.13절).
+- `dark_sight_m`: 사람과 NPC가 빛 없는 곳에서 보는 거리 1.5m. 08 던전 문서 6장과 05 자유도 문서 6.2절이 같은 값을 쓴다.
+- `trap_damage_cap`: 함정 한 번의 피해 상한. 그 층 권장 레벨의 평균 최대 HP에 곱한다(08 던전 문서 5장).
 
 ## 18. 파일 구성 (권장)
 
 - 작성은 사람이 읽기 쉬운 YAML로 하고, 빌드할 때 엔진 형식으로 바꾼다.
+- 문자열도 YAML(`strings/ko.yaml`)로 쓰고, 빌드할 때 Godot 번역 기능이 읽는 CSV로 바꾼다(12 사운드와 기술 문서 2.3절).
 - 폼 종류마다 폴더 하나, 콘텐츠 묶음마다 파일 하나다.
 
 ```
@@ -589,4 +675,4 @@ data/
 ```
 
 - 빌드할 때 검사한다: 없는 id 참조, 빠진 필수 필드, 문자열 키 누락, 수식 오류. 하나라도 있으면 빌드가 실패한다.
-- 엔진이 정해지면(12 문서) 이 폼을 그대로 엔진의 데이터 형식(ScriptableObject, Resource 등)으로 옮긴다.
+- 엔진은 Godot이다. 빌드할 때 YAML을 JSON으로 바꾸고, 게임은 그 JSON을 GDScript 데이터 클래스로 읽는다(12 사운드와 기술 문서 2.3절).

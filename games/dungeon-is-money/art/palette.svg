@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect width="1200" height="760" fill="#0B0F14"/>
+  <text x="40" y="56" fill="#E8E6E1" font-size="28" font-weight="700">던전은 돈이다 · 색 팔레트</text>
+  <text x="40" y="88" fill="#9AA0A6" font-size="16">횃불과 차가운 어둠. 어둠 속에서 반짝이는 것은 모두 돈이거나, 미끼다.</text>
+
+  <g font-size="14">
+    <text x="40" y="132" fill="#9AA0A6" font-size="16" font-weight="700">어둠과 환경</text>
+    <g transform="translate(40,144)">
+      <rect width="100" height="64" fill="#0B1220"/><text y="84" fill="#E8E6E1">깊은 그림자</text><text y="102" fill="#9AA0A6">#0B1220</text>
+      <rect x="120" width="100" height="64" fill="#142235"/><text x="120" y="84" fill="#E8E6E1">남색 그림자</text><text x="120" y="102" fill="#9AA0A6">#142235</text>
+      <rect x="240" width="100" height="64" fill="#1F3B45"/><text x="240" y="84" fill="#E8E6E1">청록 그림자</text><text x="240" y="102" fill="#9AA0A6">#1F3B45</text>
+      <rect x="360" width="100" height="64" fill="#2E343D"/><text x="360" y="84" fill="#E8E6E1">돌 어두움</text><text x="360" y="102" fill="#9AA0A6">#2E343D</text>
+      <rect x="480" width="100" height="64" fill="#4A505A"/><text x="480" y="84" fill="#E8E6E1">돌</text><text x="480" y="102" fill="#9AA0A6">#4A505A</text>
+      <rect x="600" width="100" height="64" fill="#6B717B"/><text x="600" y="84" fill="#E8E6E1">돌 밝음</text><text x="600" y="102" fill="#9AA0A6">#6B717B</text>
+      <rect x="720" width="100" height="64" fill="#3A2A1E"/><text x="720" y="84" fill="#E8E6E1">나무 어두움</text><text x="720" y="102" fill="#9AA0A6">#3A2A1E</text>
+      <rect x="840" width="100" height="64" fill="#5E4330"/><text x="840" y="84" fill="#E8E6E1">나무</text><text x="840" y="102" fill="#9AA0A6">#5E4330</text>
+      <rect x="960" width="100" height="64" fill="#6E4A35"/><text x="960" y="84" fill="#E8E6E1">녹슨 금속</text><text x="960" y="102" fill="#9AA0A6">#6E4A35</text>
+    </g>
+
+    <text x="40" y="290" fill="#9AA0A6" font-size="16" font-weight="700">빛</text>
+    <g transform="translate(40,302)">
+      <rect width="100" height="64" fill="#FFD08A"/><text y="84" fill="#E8E6E1">횃불 중심</text><text y="102" fill="#9AA0A6">#FFD08A</text>
+      <rect x="120" width="100" height="64" fill="#FF9A3C"/><text x="120" y="84" fill="#E8E6E1">횃불</text><text x="120" y="102" fill="#9AA0A6">#FF9A3C</text>
+      <rect x="240" width="100" height="64" fill="#C8562A"/><text x="240" y="84" fill="#E8E6E1">횃불 가장자리</text><text x="240" y="102" fill="#9AA0A6">#C8562A</text>
+      <rect x="360" width="100" height="64" fill="#FFC46B"/><text x="360" y="84" fill="#E8E6E1">랜턴</text><text x="360" y="102" fill="#9AA0A6">#FFC46B</text>
+      <rect x="480" width="100" height="64" fill="#F2EEDC"/><text x="480" y="84" fill="#E8E6E1">베스의 빛</text><text x="480" y="102" fill="#9AA0A6">#F2EEDC</text>
+      <rect x="600" width="100" height="64" fill="#7FA38A"/><text x="600" y="84" fill="#E8E6E1">사령</text><text x="600" y="102" fill="#9AA0A6">#7FA38A</text>
+      <rect x="720" width="100" height="64" fill="#FF6A2B"/><text x="720" y="84" fill="#E8E6E1">화염 주문</text><text x="720" y="102" fill="#9AA0A6">#FF6A2B</text>
+    </g>
+
+    <text x="40" y="448" fill="#9AA0A6" font-size="16" font-weight="700">돈과 위험</text>
+    <g transform="translate(40,460)">
+      <rect width="100" height="64" fill="#E8B64C"/><text y="84" fill="#E8E6E1">금</text><text y="102" fill="#9AA0A6">#E8B64C</text>
+      <rect x="120" width="100" height="64" fill="#FFE08A"/><text x="120" y="84" fill="#E8E6E1">금 반짝임</text><text x="120" y="102" fill="#9AA0A6">#FFE08A</text>
+      <rect x="240" width="100" height="64" fill="#C9D1D9"/><text x="240" y="84" fill="#E8E6E1">은</text><text x="240" y="102" fill="#9AA0A6">#C9D1D9</text>
+      <rect x="360" width="100" height="64" fill="#8E1F1F"/><text x="360" y="84" fill="#E8E6E1">피</text><text x="360" y="102" fill="#9AA0A6">#8E1F1F</text>
+      <rect x="480" width="100" height="64" fill="#C8463C"/><text x="480" y="84" fill="#E8E6E1">경고</text><text x="480" y="102" fill="#9AA0A6">#C8463C</text>
+    </g>
+
+    <text x="680" y="448" fill="#9AA0A6" font-size="16" font-weight="700">UI (어두운 미니멀)</text>
+    <g transform="translate(680,460)">
+      <rect width="80" height="64" fill="#0B0F14" stroke="#FFFFFF" stroke-opacity="0.2"/><text y="84" fill="#E8E6E1">패널</text><text y="102" fill="#9AA0A6">#0B0F14 80%</text>
+      <rect x="100" width="80" height="64" fill="#E8E6E1"/><text x="100" y="84" fill="#E8E6E1">글자</text><text x="100" y="102" fill="#9AA0A6">#E8E6E1</text>
+      <rect x="200" width="80" height="64" fill="#9AA0A6"/><text x="200" y="84" fill="#E8E6E1">보조 글자</text><text x="200" y="102" fill="#9AA0A6">#9AA0A6</text>
+      <rect x="300" width="80" height="64" fill="#5FBF7A"/><text x="300" y="84" fill="#E8E6E1">성공</text><text x="300" y="102" fill="#9AA0A6">#5FBF7A</text>
+      <rect x="400" width="80" height="64" fill="#D9534F"/><text x="400" y="84" fill="#E8E6E1">실패</text><text x="400" y="102" fill="#9AA0A6">#D9534F</text>
+    </g>
+
+    <text x="40" y="608" fill="#9AA0A6" font-size="16" font-weight="700">플레이어 색 (주사위, 분필, 피해 숫자)</text>
+    <g transform="translate(40,620)">
+      <rect width="100" height="64" rx="8" fill="#59B8F0"/><text y="84" fill="#E8E6E1">1번 하늘</text><text y="102" fill="#9AA0A6">#59B8F0</text>
+      <rect x="120" width="100" height="64" rx="8" fill="#F07AB0"/><text x="120" y="84" fill="#E8E6E1">2번 분홍</text><text x="120" y="102" fill="#9AA0A6">#F07AB0</text>
+      <rect x="240" width="100" height="64" rx="8" fill="#A98BF0"/><text x="240" y="84" fill="#E8E6E1">3번 보라</text><text x="240" y="102" fill="#9AA0A6">#A98BF0</text>
+      <rect x="360" width="100" height="64" rx="8" fill="#F0A05A"/><text x="360" y="84" fill="#E8E6E1">4번 주황</text><text x="360" y="102" fill="#9AA0A6">#F0A05A</text>
+      <rect x="480" width="100" height="64" rx="8" fill="#D8CFB8"/><text x="480" y="84" fill="#E8E6E1">NPC 뼈색</text><text x="480" y="102" fill="#9AA0A6">#D8CFB8</text>
+      <rect x="600" width="100" height="64" rx="8" fill="#1A1A1A" stroke="#6B717B"/><text x="600" y="84" fill="#E8E6E1">몬스터 검정</text><text x="600" y="102" fill="#9AA0A6">#1A1A1A</text>
+    </g>
+  </g>
+</svg>
