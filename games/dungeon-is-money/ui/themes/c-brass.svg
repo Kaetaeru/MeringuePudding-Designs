@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Song+Myung&amp;family=Gowun+Batang:wght@400;700&amp;display=swap');
+    .eng{font-family:'Song Myung','Batang',serif;fill:#E9D3A1;letter-spacing:2px}
+    .body{font-family:'Gowun Batang','Batang',serif}.body:not([fill]){fill:#D9CDB3}
+    .dark{fill:#3B2A12}
+  </style>
+  <defs>
+    <filter id="scratch"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.10 -0.02"/></filter>
+    <filter id="grit"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0"/></filter>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B676"/><stop offset="0.5" stop-color="#A9803F"/><stop offset="1" stop-color="#7A5C2E"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/><stop offset="0.4" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.15"/></linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#1A1C1F"/>
+  <rect width="1600" height="900" filter="url(#grit)"/>
+
+  <g>
+    <rect x="50" y="50" width="700" height="580" rx="6" fill="#2A2E33"/>
+    <rect x="50" y="50" width="700" height="580" rx="6" filter="url(#scratch)"/>
+    <rect x="50" y="50" width="700" height="580" rx="6" fill="none" stroke="url(#brass)" stroke-width="8"/>
+    <g fill="#B8914E"><circle cx="70" cy="70" r="6"/><circle cx="730" cy="70" r="6"/><circle cx="70" cy="610" r="6"/><circle cx="730" cy="610" r="6"/></g>
+    <rect x="250" y="30" width="300" height="50" rx="4" fill="url(#brass)"/>
+    <text x="400" y="64" class="eng dark" font-size="26" text-anchor="middle" style="fill:#3B2A12">짐 꾸러미</text>
+
+    <g class="body" font-size="26">
+      <text x="90" y="140">아우렌 금화 ×3</text><text x="470" y="140" fill="#E8B64C">감정 필요</text>
+      <text x="90" y="190">은 숟가락</text><text x="470" y="190" fill="#E8B64C">감정 필요</text>
+      <text x="90" y="240">녹슨 투구</text><text x="470" y="240">1gp</text><text x="600" y="240" fill="#9A9088">5파운드</text>
+      <text x="90" y="290">고블린 이빨 ×4</text><text x="470" y="290">2sp</text>
+      <text x="90" y="340" fill="#6E6860">깨진 항아리</text><text x="470" y="340" fill="#6E6860">1cp</text>
+    </g>
+    <line x1="80" y1="358" x2="720" y2="358" stroke="#B8914E" stroke-opacity="0.4"/>
+
+    <g transform="translate(400,500)">
+      <path d="M-150 0 A150 150 0 0 1 150 0" fill="none" stroke="#5A4A33" stroke-width="18"/>
+      <path d="M-150 0 A150 150 0 0 1 -43 -144" fill="none" stroke="#7AA35A" stroke-width="18"/>
+      <path d="M-43 -144 A150 150 0 0 1 43 -144" fill="none" stroke="#D4A13A" stroke-width="18"/>
+      <path d="M43 -144 A150 150 0 0 1 150 0" fill="none" stroke="#B2463A" stroke-width="18"/>
+      <line x1="0" y1="0" x2="-118" y2="-92" stroke="#E9D3A1" stroke-width="6" stroke-linecap="round"/>
+      <circle r="16" fill="url(#brass)"/>
+      <text y="44" class="eng" font-size="24" text-anchor="middle">저울 · 46 / 120 파운드</text>
+      <text x="-170" y="22" class="body" font-size="16" fill="#9A9088">가벼움</text><text x="170" y="22" class="body" font-size="16" fill="#9A9088" text-anchor="end">과적</text>
+    </g>
+  </g>
+
+  <g transform="translate(800,50)">
+    <rect width="750" height="580" rx="6" fill="#2A2E33"/>
+    <rect width="750" height="580" rx="6" filter="url(#scratch)"/>
+    <rect width="750" height="580" rx="6" fill="none" stroke="url(#brass)" stroke-width="8"/>
+    <g fill="#B8914E"><circle cx="20" cy="20" r="6"/><circle cx="730" cy="20" r="6"/><circle cx="20" cy="560" r="6"/><circle cx="730" cy="560" r="6"/></g>
+    <rect x="200" y="-20" width="350" height="50" rx="4" fill="url(#brass)"/>
+    <text x="375" y="14" class="eng" font-size="26" text-anchor="middle" style="fill:#3B2A12">고블린 전사</text>
+    <text x="40" y="80" class="body" font-size="20" fill="#C8463C">경계 중 · 시간 멈춤</text>
+    <g class="body" font-size="28">
+      <rect x="28" y="104" width="694" height="50" rx="3" fill="#E8B64C" fill-opacity="0.15" stroke="#B8914E" stroke-opacity="0.5"/>
+      <text x="50" y="140"><tspan fill="#E8B64C">설득 ·</tspan> 통과시켜 줘</text>
+      <text x="50" y="200"><tspan fill="#E8B64C">위협 ·</tspan> 물러나</text>
+      <text x="50" y="260" fill="#6E6860">기만 · 이번 원정에서 실패함</text>
+      <text x="50" y="320"><tspan fill="#E8B64C">뇌물 ·</tspan> 반짝이는 것을 건넨다</text>
+      <text x="50" y="380">거래</text>
+      <text x="50" y="440" fill="#9A9088">작별</text>
+    </g>
+    <text x="40" y="530" class="eng" font-size="30">"…넷. 거짓말."</text>
+  </g>
+
+  <g transform="translate(60,670)">
+    <rect width="90" height="200" rx="40" fill="#14171A" stroke="url(#brass)" stroke-width="6"/>
+    <rect x="12" y="60" width="66" height="128" rx="30" fill="#8E1F1F"/>
+    <rect x="12" y="12" width="66" height="176" rx="30" fill="url(#glass)"/>
+    <text x="110" y="80" class="eng" font-size="34">24 / 31</text>
+    <text x="110" y="120" class="body" font-size="20" fill="#F0A05A">불붙음 4초</text>
+  </g>
+  <g transform="translate(360,700)" class="body" font-size="20">
+    <rect width="140" height="140" rx="6" fill="#2A2E33" stroke="url(#brass)" stroke-width="4"/>
+    <text x="16" y="34" fill="#9A9088">1</text><text x="70" y="90" text-anchor="middle">횃불 ×2</text>
+    <rect x="160" width="140" height="140" rx="6" fill="#2A2E33" stroke="url(#brass)" stroke-width="4"/>
+    <text x="176" y="34" fill="#9A9088">2</text><text x="230" y="90" text-anchor="middle">치료 물약</text>
+  </g>
+
+  <g transform="translate(1110,690)">
+    <rect width="440" height="150" rx="8" fill="url(#brass)"/>
+    <rect x="10" y="10" width="420" height="130" rx="6" fill="none" stroke="#3B2A12" stroke-opacity="0.5" stroke-width="2"/>
+    <circle cx="30" cy="30" r="5" fill="#3B2A12" fill-opacity="0.5"/><circle cx="410" cy="30" r="5" fill="#3B2A12" fill-opacity="0.5"/>
+    <circle cx="30" cy="120" r="5" fill="#3B2A12" fill-opacity="0.5"/><circle cx="410" cy="120" r="5" fill="#3B2A12" fill-opacity="0.5"/>
+    <text x="220" y="70" class="eng" font-size="34" text-anchor="middle" style="fill:#3B2A12">송장 창고 입장</text>
+    <text x="220" y="112" class="body" font-size="22" text-anchor="middle" style="fill:#4A3418">−301gp 8sp</text>
+  </g>
+  <text x="20" y="890" font-family="sans-serif" font-size="14" fill="#8A8278">테마 C · 놋쇠와 쇠</text>
+</svg>

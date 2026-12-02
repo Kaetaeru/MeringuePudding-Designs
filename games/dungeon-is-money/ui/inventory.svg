@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<title>가방</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&amp;display=swap');
+svg{font-family:'Pretendard','Pretendard Variable','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-variant-numeric:tabular-nums;font-size:18px;fill:#E8E6E1}
+.t{font-family:'Nanum Myeongjo','NanumMyeongjo','Batang',serif;font-weight:800;letter-spacing:1px}
+.bd{font-weight:700}.c{text-anchor:middle}.r{text-anchor:end}
+.z16{font-size:16px}.z18{font-size:18px}.z20{font-size:20px}.z22{font-size:22px}.z24{font-size:24px}.z28{font-size:28px}.z40{font-size:40px}
+.w{fill:#E8E6E1}.s2{fill:#9AA0A6}.dm{fill:#5E646C}.g{fill:#E8B64C}.ok{fill:#5FBF7A}.ng{fill:#D9534F}.k{fill:#14100A}
+.p4{fill:#F0A05A}
+</style>
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#E8B64C" stop-opacity="0"/><stop offset=".5" stop-color="#E8B64C" stop-opacity=".5"/><stop offset="1" stop-color="#E8B64C" stop-opacity="0"/></linearGradient>
+<linearGradient id="sel" x1="0" x2="1"><stop offset="0" stop-color="#E8B64C" stop-opacity=".16"/><stop offset="1" stop-color="#E8B64C" stop-opacity=".03"/></linearGradient>
+<linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C86A"/><stop offset="1" stop-color="#9A7428"/></linearGradient>
+<radialGradient id="torch" cx=".2" cy=".92" r=".75"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".42"/><stop offset=".4" stop-color="#C8562A" stop-opacity=".14"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+<symbol id="coin" viewBox="-10 -10 20 20"><path d="M0 -8A8 8 0 1 1 -5.6 -5.7L-3 -3.4L-4.6 -1.4L-6.6 -4.4A8 8 0 0 1 0 -8Z" fill="none" stroke="#E8B64C" stroke-width="1.6"/><circle r="3.2" fill="none" stroke="#E8B64C" stroke-width="1.2"/></symbol>
+<symbol id="cn" viewBox="0 0 44 44"><path d="M3 42V19M19 3H42" fill="none" stroke="#E8B64C" stroke-opacity=".5" stroke-width="2"/><path d="M9 42V25M25 9H42" fill="none" stroke="#E8B64C" stroke-opacity=".25"/><use href="#coin" x="0" y="0" width="18" height="18" opacity=".7"/></symbol>
+<symbol id="crack" viewBox="0 0 20 20"><path d="M5 18Q2 10 6 4H14Q18 10 15 18Z" fill="none" stroke="#9AA0A6" stroke-width="1.6"/><path d="M9 5L11 9L8.5 12L11 16" fill="none" stroke="#D9534F" stroke-width="1.4"/></symbol>
+</defs>
+
+<!-- 배경: 품삯 굴 3층, 가방을 연 채 세상은 계속 흐른다 -->
+<rect width="1920" height="1080" fill="#0B1220"/>
+<g fill="#142235" fill-opacity=".6"><rect x="0" y="0" width="1920" height="1080"/></g>
+<g fill="#000" fill-opacity=".3"><rect x="0" y="0" width="1920" height="40"/><rect x="1260" y="0" width="60" height="1080"/></g>
+<rect width="1920" height="1080" fill="url(#torch)"/>
+<rect width="1920" height="1080" fill="url(#vig)"/>
+
+<!-- 머리: 제목, 주인, 탭 -->
+<text x="96" y="104" class="z40 t">가방</text>
+<path d="M214 84L223 93L214 102L205 93Z" fill="#F0A05A"/>
+<text x="230" y="100" class="z20 p4 bd">지호</text>
+<text x="284" y="100" class="z18 s2">로그 · 레벨 4 · 품삯 굴 3층</text>
+
+<g>
+<rect x="96" y="126" width="140" height="44" rx="6" fill="#0B0F14" fill-opacity=".86" stroke="#E8B64C" stroke-opacity=".5"/>
+<text x="166" y="155" class="z22 c g bd">물건</text>
+<rect x="246" y="126" width="140" height="44" rx="6" fill="#0B0F14" fill-opacity=".7" stroke="#FFFFFF" stroke-opacity=".12"/>
+<text x="316" y="155" class="z22 c s2">의뢰 1</text>
+<rect x="396" y="126" width="140" height="44" rx="6" fill="#0B0F14" fill-opacity=".7" stroke="#FFFFFF" stroke-opacity=".12"/>
+<text x="466" y="155" class="z22 c s2">지도</text>
+<rect x="546" y="126" width="140" height="44" rx="6" fill="#0B0F14" fill-opacity=".7" stroke="#FFFFFF" stroke-opacity=".12"/>
+<text x="616" y="155" class="z22 c s2">장부</text>
+</g>
+
+<!-- 무게 막대: 과적 기준선 두 개 -->
+<text x="1100" y="92" class="z16 s2">무게 (화면은 kg)</text>
+<text x="1824" y="92" class="z20 r bd">20.2kg / 54kg</text>
+<rect x="1100" y="104" width="724" height="16" rx="3" fill="#000" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".12"/>
+<rect x="1101" y="105" width="270" height="14" rx="2" fill="url(#wt)"/>
+<rect x="1340" y="98" width="2" height="28" fill="#E8E6E1"/>
+<rect x="1582" y="98" width="2" height="28" fill="#D9534F"/>
+<text x="1341" y="146" class="z16 c s2">18kg</text>
+<text x="1583" y="146" class="z16 c s2">36kg</text>
+<text x="1824" y="146" class="z18 r g bd">느려짐 · 속도 67%</text>
+
+<!-- 왼쪽 판: 장비 칸 인형, 빠른 칸, 조율 -->
+<rect x="96" y="196" width="280" height="744" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="91" y="191" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(381 191) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(91 945) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(381 945) scale(-1 -1)"/>
+<text x="120" y="238" class="z22 bd">장비</text>
+<rect x="120" y="254" width="232" height="1.5" fill="url(#gl)"/>
+<!-- 인형: 두건과 코까지 올린 목도리, 얼굴 대신 눈빛 두 점 -->
+<g transform="translate(236 340)">
+<path d="M-46 76Q-44 30 -18 20H18Q44 30 46 76Z" fill="#3A2A1E" stroke="#6E4A35" stroke-width="2"/>
+<path d="M-26 22Q-32 -26 0 -40Q32 -26 26 22Z" fill="#05070A" stroke="#5E4330" stroke-width="2"/>
+<path d="M-24 2Q0 -4 24 2L22 20Q0 26 -22 20Z" fill="#F0A05A"/>
+<circle cx="-8" cy="-10" r="2.6" fill="#F2EEDC"/><circle cx="8" cy="-10" r="2.6" fill="#F2EEDC"/>
+<path d="M-44 50H-64M44 50H64M0 76V92" stroke="#E8B64C" stroke-opacity=".5" stroke-width="1.5"/>
+</g>
+<text x="120" y="472" class="z16 s2">목</text><text x="352" y="472" class="z18 r dm">비어 있음</text>
+<text x="120" y="510" class="z16 s2">주손</text><text x="352" y="510" class="z18 r">숏소드</text>
+<text x="120" y="548" class="z16 s2">보조손</text><text x="352" y="548" class="z18 r">단검</text>
+<text x="120" y="586" class="z16 s2">갑옷</text><text x="352" y="586" class="z18 r">가죽 갑옷</text>
+<text x="120" y="624" class="z16 s2">허리</text><text x="352" y="624" class="z18 r">덮개 랜턴</text>
+<text x="120" y="652" class="z16 dm">장착한 것은 가방 무게에 넣지 않는다</text>
+<rect x="120" y="672" width="232" height="1.5" fill="url(#gl)"/>
+<text x="120" y="704" class="z18 bd">빠른 칸</text>
+<g>
+<rect x="120" y="720" width="52" height="52" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="128" y="740" class="z16 s2">1</text>
+<rect x="180" y="720" width="52" height="52" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="188" y="740" class="z16 s2">2</text>
+<rect x="240" y="720" width="52" height="52" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="248" y="740" class="z16 s2">3</text>
+<rect x="300" y="720" width="52" height="52" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="308" y="740" class="z16 s2">4</text>
+</g>
+<text x="146" y="796" class="z16 c">단검</text>
+<text x="206" y="796" class="z16 c">횃불 2</text>
+<text x="266" y="796" class="z16 c">물약</text>
+<text x="326" y="796" class="z16 c">물병</text>
+<rect x="120" y="822" width="232" height="1.5" fill="url(#gl)"/>
+<text x="120" y="858" class="z18 bd">조율</text>
+<text x="352" y="858" class="z18 r">0 / 3</text>
+<text x="120" y="890" class="z16 s2">마법 물건은 짧은 휴식이나</text>
+<text x="120" y="914" class="z16 s2">긴 휴식 때 조율한다</text>
+
+<!-- 가운데 판: 물건 탭 목록 -->
+<rect x="400" y="196" width="900" height="744" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="395" y="191" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(1305 191) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(395 945) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(1305 945) scale(-1 -1)"/>
+<text x="424" y="236" class="z16 s2">정렬</text>
+<rect x="468" y="214" width="96" height="32" rx="5" fill="#E8B64C" fill-opacity=".14" stroke="#E8B64C" stroke-opacity=".6"/><text x="516" y="236" class="z16 c g bd">가치 ▼</text>
+<rect x="572" y="214" width="80" height="32" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity=".2"/><text x="612" y="236" class="z16 c s2">무게</text>
+<rect x="660" y="214" width="120" height="32" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity=".2"/><text x="720" y="236" class="z16 c s2">무게당 가치</text>
+<rect x="788" y="214" width="80" height="32" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity=".2"/><text x="828" y="236" class="z16 c s2">분류</text>
+<text x="1276" y="236" class="z16 r s2">값은 아는 만큼 보인다</text>
+
+<text x="452" y="280" class="z16 s2">이름</text>
+<text x="960" y="280" class="z16 r s2">무게</text>
+<text x="1100" y="280" class="z16 r s2">가치</text>
+<text x="1130" y="280" class="z16 s2">분류</text>
+<rect x="424" y="292" width="852" height="1.5" fill="url(#gl)"/><use href="#coin" x="842" y="284.75" width="16" height="16" opacity=".8"/>
+
+<text x="452" y="330" class="z18 dm">도둑 도구</text><text x="960" y="330" class="z18 r dm">0.5kg</text><text x="1100" y="330" class="z18 r dm">25gp</text><text x="1130" y="330" class="z18 dm">도구 · 상점 물건</text>
+<use href="#crack" x="452" y="354" width="20" height="20"/><text x="478" y="370" class="z18">아우렌 시대 포도주</text><text x="960" y="370" class="z18 r">0.9kg</text><text x="1100" y="370" class="z18 r">15gp</text><text x="1130" y="370" class="z18">음식과 술</text>
+<rect x="416" y="388" width="868" height="44" fill="url(#sel)"/><use href="#coin" x="424" y="402" width="16" height="16"/>
+<text x="452" y="416" class="z18 bd">아우렌 금화 ×3</text><text x="960" y="416" class="z18 r">0kg</text><text x="1100" y="416" class="z18 r g bd">비쌈</text><text x="1130" y="416" class="z18">유물</text>
+<use href="#crack" x="452" y="440" width="20" height="20"/><text x="478" y="456" class="z18">깨진 유리 구슬</text><text x="960" y="456" class="z18 r">0kg</text><text x="1100" y="456" class="z18 r g bd">비쌈</text><text x="1130" y="456" class="z18">장신구</text>
+<text x="452" y="496" class="z18">녹슨 투구 ×3</text><text x="960" y="496" class="z18 r">6.8kg</text><text x="1100" y="496" class="z18 r">3gp</text><text x="1130" y="496" class="z18">금속</text>
+<text x="452" y="536" class="z18">청동 촛대 ×2</text><text x="960" y="536" class="z18 r">2.7kg</text><text x="1100" y="536" class="z18 r">2gp</text><text x="1130" y="536" class="z18">금속</text>
+<text x="452" y="576" class="z18">쇠사슬 토막 ×2</text><text x="960" y="576" class="z18 r">3.6kg</text><text x="1100" y="576" class="z18 r">1gp</text><text x="1130" y="576" class="z18">금속</text>
+<text x="452" y="616" class="z18">함정 부품 ×2</text><text x="960" y="616" class="z18 r">0.9kg</text><text x="1100" y="616" class="z18 r">1gp</text><text x="1130" y="616" class="z18">금속</text>
+<text x="452" y="656" class="z18">벽 횃불걸이 ×2</text><text x="960" y="656" class="z18 r">1.8kg</text><text x="1100" y="656" class="z18 r">6sp</text><text x="1130" y="656" class="z18">금속</text>
+<text x="452" y="696" class="z18">은 숟가락 ×2</text><text x="960" y="696" class="z18 r">0.2kg</text><text x="1100" y="696" class="z18 r g bd">보통</text><text x="1130" y="696" class="z18">금속</text>
+<text x="452" y="736" class="z18">깨진 석판 조각</text><text x="960" y="736" class="z18 r">2.7kg</text><text x="1100" y="736" class="z18 r g bd">보통</text><text x="1130" y="736" class="z18">유물</text>
+<text x="452" y="776" class="z18">고블린 이빨 ×4</text><text x="960" y="776" class="z18 r">0.2kg</text><text x="1100" y="776" class="z18 r">2sp</text><text x="1130" y="776" class="z18">몬스터 부위</text>
+
+<rect x="424" y="800" width="852" height="1.5" fill="url(#gl)"/>
+<use href="#coin" x="424" y="816" width="20" height="20"/>
+<text x="452" y="834" class="z20">동전 3gp 2sp</text>
+<text x="1276" y="834" class="z20 r g bd">가방 가치 약 22gp 8sp</text>
+<text x="1276" y="862" class="z16 r s2">아는 값만 더한다 · 상점 물건은 빼고</text>
+<text x="424" y="894" class="z16 s2">숫자: 흔한 물건, 감정한 물건, 도감에 있는 물건 · 비쌈 / 보통 / 쌈: 그 밖의 물건</text>
+<text x="424" y="918" class="z16 s2">품삯 굴(×1) 기준 쌈 5sp 미만, 비쌈 5gp 초과 · 파는 상인 열은 없다(관문 매입소가 산다)</text>
+
+<!-- 오른쪽 판: 고른 물건 -->
+<rect x="1324" y="196" width="500" height="744" rx="8" fill="#0B0F14" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="1319" y="191" width="44" height="44"/><use href="#cn" width="44" height="44" transform="translate(1829 191) scale(-1 1)"/><use href="#cn" width="44" height="44" transform="translate(1319 945) scale(1 -1)"/><use href="#cn" width="44" height="44" transform="translate(1829 945) scale(-1 -1)"/>
+<g transform="translate(1574 300)">
+<ellipse cx="0" cy="44" rx="86" ry="12" fill="#000" fill-opacity=".4"/>
+<circle cx="-34" cy="10" r="34" fill="#9A7428"/><use href="#coin" x="-68" y="-24" width="68" height="68"/>
+<circle cx="30" cy="16" r="34" fill="#B8892E"/><use href="#coin" x="-4" y="-18" width="68" height="68"/>
+<circle cx="0" cy="-14" r="34" fill="#E8B64C"/><path d="M0 -48A34 34 0 1 1 -24 -38L-13 -28L-20 -20L-28 -33" fill="none" stroke="#14100A" stroke-width="3"/><circle cx="0" cy="-14" r="13" fill="none" stroke="#14100A" stroke-width="2.5"/>
+</g>
+<text x="1348" y="420" class="z28 bd">아우렌 금화 ×3</text>
+<text x="1348" y="452" class="z18 s2">유물 · 드묾 · 0kg</text>
+<rect x="1348" y="470" width="452" height="1.5" fill="url(#gl)"/>
+<text x="1348" y="506" class="z18">옛 아우렌 왕국의 금화다.</text>
+<text x="1348" y="534" class="z18">가장자리에 이빨 자국 같은 홈이 나 있다.</text>
+<text x="1348" y="562" class="z18">골동품상은 이 홈이 있는 것만 따로 사 간다.</text>
+<text x="1348" y="606" class="z16 s2">가치</text>
+<text x="1348" y="638" class="z24 g bd">비쌈</text>
+<text x="1420" y="638" class="z16 s2">감정하지 않음</text>
+<text x="1348" y="664" class="z16 s2">지호의 수동 감정 13 · 드묾 DC 15에 못 미친다</text>
+<text x="1348" y="706" class="z16 s2">특수 매입</text>
+<text x="1348" y="734" class="z18 g">골동품상이 좌판에서 기준가의 120%에 산다.</text>
+<text x="1348" y="760" class="z16 s2">[전부 팔기]에서 저절로 빠진다.</text>
+<rect x="1348" y="784" width="452" height="1.5" fill="url(#gl)"/>
+<rect x="1348" y="804" width="104" height="40" rx="6" fill="#E8B64C" fill-opacity=".14" stroke="#E8B64C" stroke-opacity=".6"/>
+<rect x="1358" y="812" width="22" height="24" rx="4" fill="none" stroke="#E8B64C"/><text x="1369" y="830" class="z16 c g bd">R</text><text x="1418" y="830" class="z18 c g bd">감정</text>
+<rect x="1462" y="804" width="104" height="40" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="1514" y="830" class="z18 c">들기</text>
+<rect x="1576" y="804" width="110" height="40" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="1631" y="830" class="z18 c">빠른 칸에</text>
+<rect x="1696" y="804" width="104" height="40" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".25"/><text x="1748" y="830" class="z18 c">버리기</text>
+<text x="1348" y="882" class="z16 s2">감정은 세상 속 캐릭터가 주사위를 던진다.</text>
+<text x="1348" y="906" class="z16 s2">매입소는 감정하지 않은 물건을 자동 감정한다.</text>
+
+<!-- 아래: 키 안내 -->
+<rect x="96" y="972" width="1728" height="1" fill="#FFFFFF" fill-opacity=".12"/>
+<rect x="96" y="992" width="44" height="26" rx="4" fill="none" stroke="#9AA0A6"/><text x="118" y="1011" class="z16 c s2">Tab</text>
+<text x="150" y="1011" class="z16 s2">가방 닫기</text>
+<rect x="250" y="992" width="26" height="26" rx="4" fill="none" stroke="#9AA0A6"/><text x="263" y="1011" class="z16 c s2">R</text>
+<text x="286" y="1011" class="z16 s2">감정 (가방 화면, 04 전투 문서 2장 키 표)</text>
+<text x="1824" y="1011" class="z16 r s2">여럿이 할 때는 가방을 열어도 게임이 계속 흐른다</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;family=Gaegu:wght@400;700&amp;display=swap');
+    .pencil{font-family:'Nanum Pen Script','Gungsuh',cursive}.pencil:not([fill]){fill:#3E3E42}
+    .marker{font-family:'Gaegu','Gungsuh',cursive}.marker:not([fill]){fill:#2C3A8C}
+    .label{font-family:'Gaegu',sans-serif}.label:not([fill]){fill:#7A7F86}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 L0 0 0 24" fill="none" stroke="#C9D6DE" stroke-width="1"/></pattern>
+    <filter id="graphite"><feTurbulence type="fractalNoise" baseFrequency="1.2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
+    <filter id="felt"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.25 0"/></filter>
+    <filter id="smear"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#4A3426"/>
+  <g stroke="#3A281C" stroke-width="3" opacity="0.6"><path d="M0 100 q800 30 1600 0"/><path d="M0 300 q800 -20 1600 10"/><path d="M0 520 q800 25 1600 -5"/><path d="M0 760 q800 -15 1600 5"/></g>
+
+  <g transform="translate(70,60) rotate(-1.5)">
+    <rect width="760" height="760" fill="#F7F4EA"/>
+    <rect width="760" height="760" fill="url(#grid)"/>
+    <text x="30" y="58" class="label" font-size="22">캐릭터 시트 · 이름</text>
+    <text x="210" y="62" class="pencil" font-size="44">서아 (로그 6)</text>
+    <line x1="200" y1="72" x2="560" y2="72" stroke="#3E3E42" stroke-width="1.5"/>
+
+    <text x="30" y="130" class="label" font-size="22">HP</text>
+    <ellipse cx="150" cy="122" rx="60" ry="22" fill="#B8B8B8" opacity="0.35" filter="url(#smear)"/>
+    <text x="110" y="134" class="pencil" font-size="40" fill="#9A9A9E">31</text>
+    <text x="200" y="134" class="pencil" font-size="46">24</text>
+    <text x="250" y="134" class="pencil" font-size="32">/ 31</text>
+    <text x="330" y="134" class="marker" font-size="26" fill="#C8463C">불붙음! (4초)</text>
+
+    <text x="30" y="200" class="label" font-size="22">가방 (46 / 120 파운드)</text>
+    <g class="pencil" font-size="34" filter="url(#graphite)">
+      <text x="40" y="250">□ 아우렌 금화 ×3</text><text x="420" y="250">? 감정하기</text>
+      <text x="40" y="300">□ 은 숟가락</text><text x="420" y="300">?</text>
+      <text x="40" y="350">□ 녹슨 투구 (5)</text><text x="420" y="350">1gp</text>
+      <text x="40" y="400">□ 고블린 이빨 ×4</text><text x="420" y="400">2sp</text>
+      <text x="40" y="450" fill="#9A9A9E">☒ 깨진 항아리</text><text x="420" y="450" fill="#9A9A9E">버림</text>
+    </g>
+    <path d="M36 440 l330 -4" stroke="#3E3E42" stroke-width="2"/>
+    <g transform="translate(40,480)">
+      <rect width="600" height="26" fill="none" stroke="#3E3E42" stroke-width="2"/>
+      <rect width="230" height="26" fill="#3E3E42" opacity="0.25"/>
+      <line x1="200" y1="-8" x2="200" y2="34" stroke="#C8463C" stroke-width="3"/>
+      <text x="206" y="56" class="marker" font-size="22" fill="#C8463C">40↑ 느려짐</text>
+    </g>
+    <text x="30" y="610" class="label" font-size="22">손에 든 것</text>
+    <text x="40" y="660" class="pencil" font-size="36">① 횃불 ×2   ② 치료 물약</text>
+
+    <g transform="translate(620,-18) rotate(8)">
+      <path d="M0 0 l0 70 a12 12 0 0 0 24 0 l0 -56 a7 7 0 0 0 -14 0 l0 50" fill="none" stroke="#9AA4AE" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g transform="translate(900,80) rotate(2.5)">
+    <rect width="560" height="440" fill="#F7E07A"/>
+    <rect width="560" height="40" fill="#EFD25E"/>
+    <text x="30" y="90" class="marker" font-size="30" font-weight="700">고블린 전사 — 경계 중</text>
+    <g class="marker" font-size="32">
+      <text x="30" y="150">1. [설득] 통과시켜 줘</text>
+      <text x="30" y="200">2. [위협] 물러나</text>
+      <text x="30" y="250" fill="#8A7A3A">3. [기만] 남작이 보냈어</text>
+      <text x="30" y="300">4. [뇌물] 반짝이는 거</text>
+      <text x="30" y="350">5. 거래   6. 작별</text>
+    </g>
+    <path d="M26 240 l330 -2" stroke="#C8463C" stroke-width="3"/>
+    <text x="370" y="252" class="marker" font-size="24" fill="#C8463C">실패함</text>
+    <ellipse cx="160" cy="141" rx="150" ry="28" fill="none" stroke="#2C3A8C" stroke-width="2.5"/>
+  </g>
+
+  <g transform="translate(900,600)">
+    <rect width="380" height="230" rx="18" fill="#2E5A3E"/>
+    <rect x="10" y="10" width="360" height="210" rx="12" fill="none" stroke="#1E3C29" stroke-width="4"/>
+    <g transform="translate(130,115) rotate(-14)">
+      <polygon points="0,-52 46,-26 46,26 0,52 -46,26 -46,-26" fill="#59B8F0" stroke="#2A6E95" stroke-width="3"/>
+      <polygon points="0,-30 26,16 -26,16" fill="none" stroke="#2A6E95" stroke-width="2"/>
+      <text y="12" font-family="Gaegu,sans-serif" font-size="30" text-anchor="middle" fill="#0E3550" font-weight="700">4</text>
+    </g>
+    <text x="210" y="100" class="marker" font-size="34" fill="#F7F4EA">"…넷.</text>
+    <text x="210" y="145" class="marker" font-size="34" fill="#F7F4EA">거짓말."</text>
+  </g>
+
+  <g transform="translate(1310,640) rotate(-3)">
+    <rect width="240" height="170" fill="#FFFFFF"/>
+    <line x1="0" y1="34" x2="240" y2="34" stroke="#E36464" stroke-width="2"/>
+    <line x1="0" y1="70" x2="240" y2="70" stroke="#9EC3E0"/><line x1="0" y1="104" x2="240" y2="104" stroke="#9EC3E0"/><line x1="0" y1="138" x2="240" y2="138" stroke="#9EC3E0"/>
+    <text x="20" y="26" class="label" font-size="18">다음 굴</text>
+    <text x="20" y="96" class="pencil" font-size="38">송장 창고 →</text>
+    <text x="20" y="134" class="pencil" font-size="28">입장료 301gp 8sp</text>
+  </g>
+  <text x="20" y="890" font-family="sans-serif" font-size="14" fill="#C9B29A">테마 E · 테이블탑 캐릭터 시트</text>
+</svg>

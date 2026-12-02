@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=East+Sea+Dokdo&amp;display=swap');
+    .ch{font-family:'Gaegu','Gungsuh',cursive}.ch:not([fill]){fill:#ECEAE2}
+    .big{font-family:'East Sea Dokdo','Gaegu',cursive}.big:not([fill]){fill:#ECEAE2}
+  </style>
+  <defs>
+    <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" result="m"/>
+      <feColorMatrix in="m" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.6" result="mask"/>
+      <feComposite in="d" in2="mask" operator="in"/>
+    </filter>
+    <filter id="smudge"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 -0.02"/></filter>
+    <filter id="wood"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.4" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.37  0 0 0 0 0.26  0 0 0 0 0.18  0 0 0 0.6 0.2"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#5E4330"/>
+  <g stroke="#3A2A1E" stroke-width="2" opacity="0.6">
+    <path d="M0 12 q400 6 800 0 t800 2"/><path d="M0 24 q500 -4 900 2 t700 -2"/>
+    <path d="M0 878 q400 6 800 0 t800 2"/><path d="M0 890 q500 -4 900 2 t700 -2"/>
+    <path d="M14 0 q4 300 0 450 t2 450"/><path d="M1586 0 q-4 300 0 450 t-2 450"/>
+  </g>
+  <rect x="40" y="36" width="1520" height="828" fill="#1F2A26"/>
+  <rect x="40" y="36" width="1520" height="828" filter="url(#smudge)"/>
+
+  <g filter="url(#chalk)">
+    <text x="90" y="118" class="big" font-size="64">오늘의 짐</text>
+    <text x="370" y="114" class="ch" font-size="28" fill="#F2C94C">— 송장 창고, 여섯 번째</text>
+    <path d="M88 132 q160 8 300 -2" stroke="#ECEAE2" stroke-width="3" fill="none"/>
+
+    <g class="ch" font-size="32">
+      <text x="100" y="200">· 아우렌 금화 ×3</text><text x="500" y="200" fill="#F2C94C">???</text><text x="610" y="200" font-size="24" fill="#B9C2BE">골동품상</text>
+      <text x="100" y="250">· 은 숟가락</text><text x="500" y="250" fill="#F2C94C">?</text><text x="610" y="250" font-size="24" fill="#B9C2BE">대장장이</text>
+      <text x="100" y="300">· 녹슨 투구</text><text x="500" y="300">1gp</text><text x="610" y="300" font-size="24" fill="#B9C2BE">5파운드</text>
+      <text x="100" y="350">· 고블린 이빨 ×4</text><text x="500" y="350">2sp</text>
+      <text x="100" y="400" fill="#9AA39F">· 깨진 항아리</text><text x="500" y="400" fill="#9AA39F">1cp</text>
+    </g>
+    <path d="M96 390 l330 -4" stroke="#F07AB0" stroke-width="4"/>
+    <text x="440" y="396" class="ch" font-size="26" fill="#F07AB0">버려!</text>
+    <ellipse cx="530" cy="190" rx="44" ry="24" fill="none" stroke="#F2C94C" stroke-width="3"/>
+
+    <text x="100" y="470" class="ch" font-size="30">짐 무게</text>
+    <text x="230" y="470" class="ch" font-size="30">正 正 正 正 正 正 正 正 正 一</text>
+    <text x="230" y="510" class="ch" font-size="24" fill="#B9C2BE">46 / 120 · 40부터 느려짐</text>
+    <path d="M560 438 l0 50" stroke="#F07AB0" stroke-width="4"/>
+
+    <text x="100" y="590" class="ch" font-size="30">HP</text>
+    <text x="170" y="590" class="ch" font-size="40" fill="#F07AB0">24</text>
+    <text x="230" y="590" class="ch" font-size="30">/ 31</text>
+    <text x="340" y="590" class="ch" font-size="28" fill="#F2A65A">불붙음 4초!</text>
+    <text x="100" y="650" class="ch" font-size="28">[1] 횃불 ×2   [2] 치료 물약</text>
+
+    <path d="M790 90 l0 720" stroke="#ECEAE2" stroke-width="2" stroke-dasharray="8 14"/>
+
+    <text x="850" y="130" class="big" font-size="52">고블린 전사 :</text>
+    <text x="1130" y="126" class="ch" font-size="26" fill="#F2A65A">(경계 중)</text>
+    <g class="ch" font-size="34">
+      <text x="870" y="210">→ <tspan fill="#59B8F0">[설득]</tspan> 통과시켜 줘</text>
+      <text x="870" y="265">→ <tspan fill="#59B8F0">[위협]</tspan> 물러나</text>
+      <text x="870" y="320" fill="#7E8783">→ [기만] 우리 남작 사람이야</text>
+      <text x="870" y="375">→ <tspan fill="#59B8F0">[뇌물]</tspan> 반짝이는 거 줄게</text>
+      <text x="870" y="430">→ 거래</text>
+      <text x="870" y="485" fill="#B9C2BE">→ 작별</text>
+    </g>
+    <path d="M866 310 c120 -6 260 8 400 -2" stroke="#F07AB0" stroke-width="4" fill="none"/>
+    <text x="1290" y="324" class="ch" font-size="26" fill="#F07AB0">이미 실패</text>
+
+    <text x="880" y="590" class="big" font-size="56" fill="#F2C94C">"…넷. 거짓말."</text>
+
+    <g transform="translate(1390,600)">
+      <polygon points="0,-60 52,-30 52,30 0,60 -52,30 -52,-30" fill="none" stroke="#ECEAE2" stroke-width="3"/>
+      <polygon points="0,-34 30,18 -30,18" fill="none" stroke="#ECEAE2" stroke-width="2"/>
+      <text x="0" y="10" class="ch" font-size="30" text-anchor="middle">4</text>
+    </g>
+
+    <rect x="880" y="700" width="420" height="100" fill="none" stroke="#ECEAE2" stroke-width="4" rx="6"/>
+    <text x="1090" y="752" class="big" font-size="48" text-anchor="middle">송장 창고 입장 →</text>
+    <text x="1090" y="788" class="ch" font-size="24" text-anchor="middle" fill="#B9C2BE">−301gp 8sp</text>
+
+    <g transform="translate(1430,180)">
+      <circle r="34" fill="none" stroke="#ECEAE2" stroke-width="3"/>
+      <circle cx="-12" cy="-6" r="5" fill="#ECEAE2"/><circle cx="12" cy="-6" r="5" fill="#ECEAE2"/>
+      <path d="M-14 16 q14 -10 28 0" stroke="#ECEAE2" stroke-width="3" fill="none"/>
+      <path d="M-34 -10 l-26 -14 M34 -10 l26 -14" stroke="#ECEAE2" stroke-width="3"/>
+      <text x="0" y="66" class="ch" font-size="20" text-anchor="middle" fill="#B9C2BE">얘 조심</text>
+    </g>
+  </g>
+  <rect x="40" y="858" width="1520" height="20" fill="#4A3524"/>
+  <rect x="300" y="846" width="60" height="14" rx="3" fill="#ECEAE2"/>
+  <rect x="380" y="848" width="40" height="12" rx="3" fill="#F07AB0"/>
+  <text x="20" y="895" font-family="sans-serif" font-size="14" fill="#E0C9A8">테마 B · 선술집 칠판</text>
+</svg>

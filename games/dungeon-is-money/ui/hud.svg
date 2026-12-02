@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<title>HUD</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&amp;display=swap');
+svg{font-family:'Pretendard','Pretendard Variable','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-variant-numeric:tabular-nums;font-size:18px;fill:#E8E6E1}
+.t{font-family:'Nanum Myeongjo','NanumMyeongjo','Batang',serif;font-weight:800;letter-spacing:1px}
+.bd{font-weight:700}.c{text-anchor:middle}.r{text-anchor:end}
+.z16{font-size:16px}.z17{font-size:17px}.z18{font-size:18px}.z20{font-size:20px}.z22{font-size:22px}.z24{font-size:24px}.z26{font-size:26px}.z28{font-size:28px}.z30{font-size:30px}.z34{font-size:34px}.z40{font-size:40px}.z48{font-size:48px}.z56{font-size:56px}
+.w{fill:#E8E6E1}.s2{fill:#9AA0A6}.dm{fill:#5E646C}.g{fill:#E8B64C}.ok{fill:#5FBF7A}.ng{fill:#D9534F}.inf{fill:#6FA8DC}.wh{fill:#FFFFFF}.k{fill:#14100A}
+.p1{fill:#59B8F0}.p2{fill:#F07AB0}.p3{fill:#A98BF0}.p4{fill:#F0A05A}
+</style>
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#E8B64C" stop-opacity="0"/><stop offset=".5" stop-color="#E8B64C" stop-opacity=".5"/><stop offset="1" stop-color="#E8B64C" stop-opacity="0"/></linearGradient>
+<linearGradient id="sel" x1="0" x2="1"><stop offset="0" stop-color="#E8B64C" stop-opacity=".16"/><stop offset="1" stop-color="#E8B64C" stop-opacity=".03"/></linearGradient>
+<linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9534F"/><stop offset="1" stop-color="#7A1E1A"/></linearGradient>
+<linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C86A"/><stop offset="1" stop-color="#9A7428"/></linearGradient>
+<radialGradient id="fire" cx=".84" cy=".95" r=".75"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".34"/><stop offset=".45" stop-color="#C8562A" stop-opacity=".1"/><stop offset="1" stop-color="#3A2A1E" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+<radialGradient id="torch" cx=".2" cy=".92" r=".75"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".5"/><stop offset=".4" stop-color="#C8562A" stop-opacity=".18"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/></radialGradient>
+<symbol id="coin" viewBox="-10 -10 20 20"><path d="M0 -8A8 8 0 1 1 -5.6 -5.7L-3 -3.4L-4.6 -1.4L-6.6 -4.4A8 8 0 0 1 0 -8Z" fill="none" stroke="#E8B64C" stroke-width="1.6"/><circle r="3.2" fill="none" stroke="#E8B64C" stroke-width="1.2"/></symbol>
+<symbol id="cn" viewBox="0 0 44 44"><path d="M3 42V19M19 3H42" fill="none" stroke="#E8B64C" stroke-opacity=".5" stroke-width="2"/><path d="M9 42V25M25 9H42" fill="none" stroke="#E8B64C" stroke-opacity=".25"/><use href="#coin" x="0" y="0" width="18" height="18" opacity=".7"/></symbol>
+
+</defs>
+<rect width="1920" height="1080" fill="#0B1220"/><polygon points="0,0 760,330 1160,330 1920,0" fill="#142235"/><polygon points="0,1080 760,700 1160,700 1920,1080" fill="#1A2533"/><polygon points="0,0 760,330 760,700 0,1080" fill="#18222F"/><polygon points="1920,0 1160,330 1160,700 1920,1080" fill="#121C28"/><rect x="760" y="330" width="400" height="370" fill="#0A0F18"/><rect width="1920" height="1080" fill="url(#torch)"/>
+<rect width="1920" height="1080" fill="#6FA8DC" fill-opacity=".05"/>
+<g transform="translate(330 560)"><rect x="-26" y="22" width="52" height="130" rx="16" fill="#101826"/><path d="M-26 26Q0 44 26 26L22 42Q0 56 -22 42Z" fill="#59B8F0"/><g transform="scale(.7)"><path d="M-30 30L-30 -4Q-30 -42 0 -44Q30 -42 30 -4L30 30Q16 40 0 40Q-16 40 -30 30Z" fill="#4A505A" stroke="#6B717B" stroke-width="2"/><path d="M-30 -14H30" stroke="#6B717B" stroke-width="2"/><rect x="-23" y="-9" width="46" height="9" rx="2" fill="#05070A"/><rect x="-3.5" y="-9" width="7" height="32" fill="#05070A"/><circle cx="-15" cy="-4.5" r="2.7" fill="#F2EEDC"/><circle cx="9" cy="-4.5" r="2.7" fill="#F2EEDC"/></g></g>
+<circle cx="300" cy="494" r="7" fill="#59B8F0"/>
+<text x="316" y="500" class="z18 p1 bd">서아</text>
+<g transform="translate(820 520) scale(1)" opacity="1"><rect x="12" y="66" width="56" height="90" rx="18" fill="#0E1520"/><polygon points="8,30 -20,16 12,46" fill="#0E1520"/><polygon points="72,30 100,16 68,46" fill="#0E1520"/><ellipse cx="40" cy="40" rx="34" ry="30" fill="#0E1520"/><path d="M10 28Q40 12 70 28L65 52Q40 72 15 52Z" fill="#7E7663" stroke="#A39A82" stroke-opacity=".6" stroke-width="1.5"/><path d="M40 18L37 27L42 31" fill="none" stroke="#3A342A" stroke-width="1.5"/><path d="M26 58l3 4l3 -4l3 4l3 -4l3 4l3 -4l3 4l3 -4" fill="none" stroke="#3A342A" stroke-width="1.5"/><ellipse cx="28" cy="38" rx="8" ry="6" fill="#05070A"/><ellipse cx="52" cy="38" rx="8" ry="6" fill="#05070A"/><circle cx="28" cy="38" r="2.7" fill="#FFD84A"/><circle cx="52" cy="38" r="2.7" fill="#FFD84A"/></g>
+<g transform="translate(1000 500) scale(1.15)" opacity="1"><rect x="12" y="66" width="56" height="90" rx="18" fill="#0E1520"/><polygon points="8,30 -20,16 12,46" fill="#0E1520"/><polygon points="72,30 100,16 68,46" fill="#0E1520"/><ellipse cx="40" cy="40" rx="34" ry="30" fill="#0E1520"/><path d="M10 28Q40 12 70 28L65 52Q40 72 15 52Z" fill="#5E4330" stroke="#A39A82" stroke-opacity=".6" stroke-width="1.5"/><path d="M40 18L37 27L42 31" fill="none" stroke="#3A342A" stroke-width="1.5"/><path d="M26 58l3 4l3 -4l3 4l3 -4l3 4l3 -4l3 4l3 -4" fill="none" stroke="#3A342A" stroke-width="1.5"/><ellipse cx="28" cy="38" rx="8" ry="6" fill="#05070A"/><ellipse cx="52" cy="38" rx="8" ry="6" fill="#05070A"/><circle cx="26" cy="38" r="2.7" fill="#FFD84A"/><circle cx="50" cy="38" r="2.7" fill="#FFD84A"/></g>
+<g transform="translate(1180 560) scale(0.8)" opacity="0.85"><rect x="12" y="66" width="56" height="90" rx="18" fill="#0E1520"/><polygon points="8,30 -20,16 12,46" fill="#0E1520"/><polygon points="72,30 100,16 68,46" fill="#0E1520"/><ellipse cx="40" cy="40" rx="34" ry="30" fill="#0E1520"/><path d="M10 28Q40 12 70 28L65 52Q40 72 15 52Z" fill="#7E7663" stroke="#A39A82" stroke-opacity=".6" stroke-width="1.5"/><path d="M40 18L37 27L42 31" fill="none" stroke="#3A342A" stroke-width="1.5"/><path d="M26 58l3 4l3 -4l3 4l3 -4l3 4l3 -4l3 4l3 -4" fill="none" stroke="#3A342A" stroke-width="1.5"/><ellipse cx="28" cy="38" rx="8" ry="6" fill="#05070A"/><ellipse cx="52" cy="38" rx="8" ry="6" fill="#05070A"/><ellipse cx="25" cy="38" rx="2.8" ry="1" fill="#FFD84A"/><ellipse cx="49" cy="38" rx="2.8" ry="1" fill="#FFD84A"/></g>
+<text x="1214" y="548" class="z40 c g bd">?</text>
+<text x="860" y="466" class="z18 c">고블린 졸개</text>
+<rect x="800" y="476" width="120" height="8" fill="#000" fill-opacity=".6" stroke="#FFFFFF" stroke-opacity=".2"/><rect x="801" y="477" width="44" height="6" fill="url(#hp)"/>
+<rect x="926" y="468" width="22" height="22" rx="3" fill="#C8562A"/>
+<text x="937" y="485" class="z16 c k bd">불</text>
+<text x="1046" y="434" class="z18 c">고블린 전사</text>
+<rect x="986" y="444" width="120" height="8" fill="#000" fill-opacity=".6" stroke="#FFFFFF" stroke-opacity=".2"/><rect x="987" y="445" width="118" height="6" fill="url(#hp)"/>
+<rect x="986" y="458" width="120" height="5" rx="2.5" fill="#000" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".12"/><rect x="986" y="458" width="74.4" height="5" rx="2.5" fill="#E8B64C"/>
+<text x="1046" y="486" class="z16 c g">경계 2.1초</text>
+<text x="890" y="568" class="z34 wh bd">7</text>
+<text x="930" y="536" class="z22 s2">튕김</text>
+<text x="842" y="524" class="z30 p1 bd">5</text>
+<g transform="translate(1290 640)"><path d="M-18 0q-6 -30 6 -40h24q12 10 6 40z" fill="#4A3A2E"/><path d="M-12 -40h24v-6h-24z" fill="#5E4330"/><path d="M-4 -34l6 10l-5 8l7 9" fill="none" stroke="#14100A" stroke-width="2"/></g>
+<text x="1290" y="584" class="z34 c ng bd">−5gp</text>
+<g transform="translate(560 28)"><path d="M0 22L24 4H776L800 22L776 40H24Z" fill="#0B0F14" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".12"/><use href="#cn" x="-5" y="-1" width="30" height="30"/><use href="#cn" width="30" height="30" transform="translate(805 -1) scale(-1 1)"/><use href="#cn" width="30" height="30" transform="translate(-5 45) scale(1 -1)"/><use href="#cn" width="30" height="30" transform="translate(805 45) scale(-1 -1)"/><g stroke="#9AA0A6" stroke-width="1.5"><path d="M100 30v6M200 30v6M300 30v6M500 30v6M600 30v6M700 30v6"/></g></g>
+<text x="960" y="58" class="z20 c bd">북</text>
+<text x="604" y="58" class="z18 s2">서</text>
+<text x="1316" y="58" class="z18 r s2">동</text>
+<path d="M792 44l8 12l8 -12z" fill="#E8B64C"/>
+<text x="800" y="88" class="z16 c g">계단</text>
+<circle cx="900" cy="50" r="7" fill="#59B8F0"/>
+<path d="M1086 43.95L1093.7 57.95H1078.3Z" fill="#F07AB0"/>
+<text x="1086" y="88" class="z16 c p2">분필</text>
+<text x="960" y="118" class="z22 c bd">고블린 두목</text>
+<rect x="610" y="130" width="700" height="14" fill="#000" fill-opacity=".65" stroke="#E8B64C" stroke-opacity=".5" stroke-width="1.5"/><rect x="612" y="132" width="480" height="10" fill="url(#hp)"/>
+<use href="#coin" x="582" y="125" width="24" height="24"/><use href="#coin" x="1314" y="125" width="24" height="24"/>
+<text x="960" y="170" class="z16 c s2">3층 두목 방</text>
+<circle cx="56.64" cy="63.52" r="7.2" fill="#59B8F0"/><text x="71.28" y="70" class="z18 p1 bd">서아</text>
+<rect x="130" y="58" width="150" height="10" fill="#000" fill-opacity=".6" stroke="#FFFFFF" stroke-opacity=".2"/><rect x="131" y="59" width="104" height="8" fill="url(#hp)"/>
+<path d="M56.64 89.24L64.56 103.64H48.72Z" fill="#F07AB0"/><text x="71.28" y="104" class="z18 p2 bd">하준</text>
+<text x="130" y="104" class="z18 ng">쓰러짐 · 출혈 18초</text>
+<rect x="50.52" y="125.4" width="12.24" height="12.24" fill="#A98BF0"/><text x="71.28" y="138" class="z18 p3 bd">도윤</text>
+<text x="130" y="138" class="z18 s2">관전 중 · 다음 원정에 돌아옴</text>
+<text x="1872" y="70" class="z20 r bd">품삯 굴 · 3층</text>
+<text x="1872" y="98" class="z16 r s2">가방 약 14gp · 입장료 57gp 1sp 6cp</text>
+<text x="1872" y="126" class="z18 r g">모래시계 05:58</text>
+<text x="1872" y="380" class="z18 r ng">−5gp · 아우렌 시대 포도주</text>
+<g opacity="1"><polygon points="1608.0,401.0 1618.4,407.0 1618.4,419.0 1608.0,425.0 1597.6,419.0 1597.6,407.0" fill="#E8B64C" stroke="#14100A" stroke-width="1.5"/><polygon points="1608.0,406.3 1613.8,416.4 1602.2,416.4" fill="none" stroke="#14100A" stroke-opacity=".45"/><path d="M1608.0 406.3L1608.0 401.0M1613.8 416.4L1618.4 419.0M1602.2 416.4L1597.6 419.0" stroke="#14100A" stroke-opacity=".45"/></g>
+<path d="M1591 407q-4 6 0 12M1586 404q-6 9 0 18M1625 407q4 6 0 12M1630 404q6 9 0 18" fill="none" stroke="#E8B64C" stroke-width="2" stroke-linecap="round"/>
+<text x="1872" y="420" class="z18 r g">베스의 자비 · 다음 판정은 이점</text>
+<g opacity=".6"><text x="1872" y="460" class="z18 r ok">+6 파티 XP · 고블린 졸개 (25 ÷ 4)</text></g>
+<circle cx="960" cy="540" r="2.5" fill="#E8E6E1"/>
+<g transform="translate(960 612)"><path d="M-46 -8h12M-46 -8v16h12M46 -8h-12M46 -8v16h-12" stroke="#E8B64C" stroke-width="2" fill="none"/><path d="M-24 0Q0 -14 24 0Q0 9 -24 0Z" fill="none" stroke="#E8B64C" stroke-width="2"/><circle r="4.5" fill="#E8B64C"/></g>
+<text x="960" y="648" class="z16 c g">의심받음</text>
+<rect x="906" y="681" width="26" height="27" rx="4" fill="none" stroke="#9AA0A6"/><text x="919" y="700" class="z18 c s2">E</text>
+<text x="942" y="700" class="z20">줍기</text>
+<text x="960" y="734" class="z22 c bd">은 숟가락</text>
+<text x="960" y="760" class="z18 c s2"><tspan class="g">보통</tspan> · 0.1kg</text>
+<rect x="700" y="806" width="520" height="44" rx="6" fill="#000" fill-opacity=".55"/>
+<text x="960" y="836" class="z22 c">[멀리서 들숨 소리]</text>
+<text x="960" y="878" class="z18 c s2">숨이 오기 전에 입구로 나오거나 종착점에서 귀환해야 산다.</text>
+<rect x="48" y="842" width="30" height="30" rx="3" fill="#C8562A"/>
+<text x="63" y="864" class="z16 c k bd">불</text>
+<text x="86" y="864" class="z16 s2">4초</text>
+<g transform="translate(150 856)"><rect x="-7" y="-14" width="14" height="22" rx="7" fill="none" stroke="#E8B64C" stroke-width="2.5"/><path d="M0 8v6" stroke="#E8B64C" stroke-width="2.5"/></g>
+<path d="M172 846q10 -2 12 8q2 8 -6 12q-4 2 -4 6" fill="none" stroke="#E8B64C" stroke-width="2.5"/>
+<text x="194" y="864" class="z16 g">목소리 보통 · 경계 중인 몬스터가 듣는다</text>
+<text x="48" y="912" class="z16 s2">HP</text>
+<text x="82" y="912" class="z20 bd">22 / 27 <tspan class="inf">(+5)</tspan></text>
+<path d="M48 934l10 -8h400l10 8l-10 8h-400z" fill="#000" fill-opacity=".6" stroke="#E8B64C" stroke-opacity=".5"/><path d="M58 929h332v10h-332z" fill="url(#hp)"/><rect x="390" y="929" width="68" height="10" fill="#6FA8DC" fill-opacity=".85"/>
+<text x="48" y="984" class="z16">가방 21kg / 54kg</text>
+<text x="206" y="984" class="z16 g">느려짐 · 속도 67%</text>
+<rect x="48" y="996" width="420" height="12" rx="6" fill="#000" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".12"/><rect x="48" y="996" width="163.333" height="12" rx="6" fill="url(#wt)"/><rect x="187" y="991" width="2" height="22" fill="#E8E6E1"/><rect x="327" y="991" width="2" height="22" fill="#D9534F"/>
+<text x="1872" y="870" class="z18 r g bd">3 / 4</text>
+<g opacity="1"><polygon points="1700.0,853.0 1709.5,858.5 1709.5,869.5 1700.0,875.0 1690.5,869.5 1690.5,858.5" fill="#E8B64C" stroke="#E8B64C" stroke-width="1.5"/><polygon points="1700.0,857.8 1705.3,867.1 1694.7,867.1" fill="none" stroke="#E8B64C" stroke-opacity=".45"/><path d="M1700.0 857.8L1700.0 853.0M1705.3 867.1L1709.5 869.5M1694.7 867.1L1690.5 869.5" stroke="#E8B64C" stroke-opacity=".45"/></g>
+<g opacity="1"><polygon points="1730.0,853.0 1739.5,858.5 1739.5,869.5 1730.0,875.0 1720.5,869.5 1720.5,858.5" fill="#E8B64C" stroke="#E8B64C" stroke-width="1.5"/><polygon points="1730.0,857.8 1735.3,867.1 1724.7,867.1" fill="none" stroke="#E8B64C" stroke-opacity=".45"/><path d="M1730.0 857.8L1730.0 853.0M1735.3 867.1L1739.5 869.5M1724.7 867.1L1720.5 869.5" stroke="#E8B64C" stroke-opacity=".45"/></g>
+<g opacity="1"><polygon points="1760.0,853.0 1769.5,858.5 1769.5,869.5 1760.0,875.0 1750.5,869.5 1750.5,858.5" fill="#E8B64C" stroke="#E8B64C" stroke-width="1.5"/><polygon points="1760.0,857.8 1765.3,867.1 1754.7,867.1" fill="none" stroke="#E8B64C" stroke-opacity=".45"/><path d="M1760.0 857.8L1760.0 853.0M1765.3 867.1L1769.5 869.5M1754.7 867.1L1750.5 869.5" stroke="#E8B64C" stroke-opacity=".45"/></g>
+<g opacity="1"><polygon points="1790.0,853.0 1799.5,858.5 1799.5,869.5 1790.0,875.0 1780.5,869.5 1780.5,858.5" fill="#0B0F14" stroke="#E8B64C" stroke-width="1.5"/><polygon points="1790.0,857.8 1795.3,867.1 1784.7,867.1" fill="none" stroke="#E8B64C" stroke-opacity=".45"/><path d="M1790.0 857.8L1790.0 853.0M1795.3 867.1L1799.5 869.5M1784.7 867.1L1780.5 869.5" stroke="#E8B64C" stroke-opacity=".45"/></g>
+<text x="1672" y="870" class="z16 r s2">영감</text>
+<g opacity="1"><polygon points="1548.0,851.0 1559.3,857.5 1559.3,870.5 1548.0,877.0 1536.7,870.5 1536.7,857.5" fill="#E8B64C" stroke="#14100A" stroke-width="1.5"/><polygon points="1548.0,856.7 1554.3,867.6 1541.7,867.6" fill="none" stroke="#14100A" stroke-opacity=".45"/><path d="M1548.0 856.7L1548.0 851.0M1554.3 867.6L1559.3 870.5M1541.7 867.6L1536.7 870.5" stroke="#14100A" stroke-opacity=".45"/></g>
+<path d="M1530 858q-4 6 0 12M1525 855q-6 9 0 18M1566 858q4 6 0 12M1571 855q6 9 0 18" fill="none" stroke="#E8B64C" stroke-width="2" stroke-linecap="round"/>
+<text x="1504" y="870" class="z16 r g">베스의 자비</text>
+<g fill="#0B0F14" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".15"><rect x="1544" y="908" width="74" height="74"/><rect x="1628" y="908" width="74" height="74"/><rect x="1712" y="908" width="74" height="74"/><rect x="1796" y="908" width="74" height="74"/></g>
+<text x="1550" y="928" class="z16 s2">1</text>
+<text x="1581" y="966" class="z16 c">단검</text>
+<text x="1634" y="928" class="z16 s2">2</text>
+<text x="1665" y="966" class="z16 c">횃불 2</text>
+<text x="1718" y="928" class="z16 s2">3</text>
+<text x="1749" y="966" class="z16 c">물약</text>
+<text x="1802" y="928" class="z16 s2">4</text>
+<text x="1833" y="966" class="z16 c">물병</text>
+<circle cx="1488" cy="945" r="28" fill="#0B0F14" fill-opacity=".82" stroke="#5E646C" stroke-width="5"/><path d="M1488 917A28 28 0 1 1 1460 945" fill="none" stroke="#E8B64C" stroke-width="5"/>
+<text x="1488" y="951" class="z16 c">3초</text>
+<text x="1488" y="1000" class="z16 c s2">교활한 행동</text>
+<text x="960" y="1048" class="z16 c s2">파티 레벨 4 · 2,980 / 7,800</text>
+<rect x="660" y="1060" width="600" height="4" fill="#000" fill-opacity=".6"/><rect x="660" y="1060" width="224" height="4" fill="#E8B64C"/>
+<text x="1872" y="1048" class="z16 r dm">HUD 묶음: 전부 (예시)</text>
+</svg>

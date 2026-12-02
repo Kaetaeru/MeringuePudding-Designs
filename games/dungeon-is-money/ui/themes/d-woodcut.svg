@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Nanum+Myeongjo:wght@400;800&amp;display=swap');
+    .head{font-family:'Black Han Sans','Gungsuh',sans-serif}.head:not([fill]){fill:#1B1714}
+    .txt{font-family:'Nanum Myeongjo','Batang',serif}.txt:not([fill]){fill:#1B1714}
+    .red,.txt.red,.head.red{fill:#A3271F}
+  </style>
+  <defs>
+    <filter id="press"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2" result="m"/><feColorMatrix in="m" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="mask"/><feComposite in="d" in2="mask" operator="in"/></filter>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0.12 0"/></filter>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#1B1714" stroke-width="3"/></pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#E9DFC9"/>
+  <rect width="1600" height="900" filter="url(#paper)"/>
+
+  <g filter="url(#press)">
+    <rect x="40" y="40" width="1520" height="820" fill="none" stroke="#1B1714" stroke-width="10"/>
+    <rect x="58" y="58" width="1484" height="784" fill="none" stroke="#1B1714" stroke-width="3"/>
+    <g fill="#1B1714"><rect x="34" y="34" width="22" height="22" transform="rotate(45 45 45)"/><rect x="1544" y="34" width="22" height="22" transform="rotate(45 1555 45)"/>
+    <rect x="34" y="844" width="22" height="22" transform="rotate(45 45 855)"/><rect x="1544" y="844" width="22" height="22" transform="rotate(45 1555 855)"/></g>
+
+    <text x="800" y="140" class="head" font-size="72" text-anchor="middle">원 정 기 록</text>
+    <text x="800" y="184" class="txt red" font-size="24" text-anchor="middle" font-weight="800">송장 창고 · 여섯 번째 원정 · 남작의 허가로</text>
+    <line x1="120" y1="206" x2="1480" y2="206" stroke="#1B1714" stroke-width="4"/>
+    <line x1="120" y1="214" x2="1480" y2="214" stroke="#1B1714" stroke-width="1.5"/>
+
+    <text x="120" y="270" class="head" font-size="34">짐 목록</text>
+    <g class="txt" font-size="26">
+      <text x="120" y="320">아우렌 금화 셋 ·········· </text><text x="560" y="320" class="red" font-weight="800">값 모름</text>
+      <text x="120" y="365">은 숟가락 ··············· </text><text x="560" y="365" class="red" font-weight="800">값 모름</text>
+      <text x="120" y="410">녹슨 투구 (5파운드) ······ </text><text x="560" y="410" font-weight="800">1gp</text>
+      <text x="120" y="455">고블린 이빨 넷 ··········· </text><text x="560" y="455" font-weight="800">2sp</text>
+    </g>
+    <text x="120" y="525" class="head" font-size="28">짐 무게 46 / 120</text>
+    <rect x="120" y="545" width="560" height="28" fill="none" stroke="#1B1714" stroke-width="3"/>
+    <rect x="120" y="545" width="215" height="28" fill="url(#hatch)"/>
+    <line x1="307" y1="535" x2="307" y2="583" stroke="#A3271F" stroke-width="4"/>
+
+    <text x="120" y="650" class="head" font-size="30">생명 24 / 31</text>
+    <text x="380" y="650" class="txt red" font-size="26" font-weight="800">· 불붙음 ·</text>
+    <text x="120" y="700" class="txt" font-size="24">손에: ① 횃불 둘 ② 치료 물약</text>
+
+    <line x1="760" y1="240" x2="760" y2="800" stroke="#1B1714" stroke-width="3"/>
+
+    <g transform="translate(860,250)">
+      <path d="M60 10 Q100 -20 140 10 Q170 40 150 80 L130 120 L70 120 L50 80 Q30 40 60 10 Z" fill="#1B1714"/>
+      <path d="M50 40 L0 20 L40 60 Z M150 40 L200 20 L160 60 Z" fill="#1B1714"/>
+      <circle cx="80" cy="55" r="9" fill="#E9DFC9"/><circle cx="120" cy="55" r="9" fill="#E9DFC9"/>
+      <rect x="60" y="120" width="80" height="120" fill="url(#hatch)" stroke="#1B1714" stroke-width="3"/>
+    </g>
+    <text x="1100" y="290" class="head" font-size="34">고블린 전사</text>
+    <text x="1100" y="326" class="txt red" font-size="22" font-weight="800">경계함 · 말을 걸면 기다린다</text>
+    <g class="txt" font-size="26">
+      <text x="1100" y="390"><tspan class="red" font-weight="800">설득</tspan> 통과시켜 줘</text>
+      <text x="1100" y="436"><tspan class="red" font-weight="800">위협</tspan> 물러나</text>
+      <text x="1100" y="482" fill="#8A7E6A">기만 (이미 실패)</text>
+      <text x="1100" y="528"><tspan class="red" font-weight="800">뇌물</tspan> 반짝이는 것</text>
+      <text x="1100" y="574">거래 · 작별</text>
+    </g>
+    <text x="860" y="660" class="head" font-size="44">"…넷. 거짓말."</text>
+
+    <g transform="translate(1110,700)">
+      <rect width="380" height="110" fill="#A3271F"/>
+      <rect x="8" y="8" width="364" height="94" fill="none" stroke="#E9DFC9" stroke-width="2"/>
+      <text x="190" y="62" class="head" font-size="38" text-anchor="middle" style="fill:#E9DFC9">입장한다</text>
+      <text x="190" y="92" class="txt" font-size="20" text-anchor="middle" style="fill:#E9DFC9">관문세 301gp 8sp</text>
+    </g>
+  </g>
+  <text x="20" y="890" font-family="sans-serif" font-size="14" fill="#6E6250">테마 D · 목판화 칙령</text>
+</svg>
