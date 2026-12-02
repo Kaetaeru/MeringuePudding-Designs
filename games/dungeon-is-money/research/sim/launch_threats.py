@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""기본 출시판 + 위협 2종(되돌이, 불끄개) 확인. launch_t1_only.py와 economy_recheck_v4.py를 고치지 않고 불러온다.
+표준 라이브러리만 쓴다.
+
+실행: python -I launch_threats.py [--runs 2000] [--seed 1]   (결과는 마크다운 표)
+
+모델 (07 몬스터 도감 14장, 모두 초기값)
+  T1  되돌이: 숨이 반을 넘으면 깨어난다(인원별 확률 WAKE). 깨어 있으면 한 명마다 Q_ECHO 확률로 죽는다.
+  T2  불끄개: 3층에 1마리(3층에 닿으면), 2층에 인원별 확률 P2로 1마리. 만나면 한 명마다 Q_SNUFF 확률로 죽는다.
+  T3  위협마다 따로 전멸 확률 W_THREAT. 실력 위험 배수(SKILL risk)와 인원 배수(SIZE)를 곱한다.
+  T4  위협을 잡을 확률 KILL(실력별), 보상은 기준가 REWARD gp. 숨는 시간 때문에 시간 배수 TIME.
+기존 위험(층마다의 W0, D0)은 그대로 둔다. 죽은 사람의 가방은 기존 규칙대로 70%를 잃는다.
+"""
+import argparse
+import os
+import sys
+from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import launch_t1_only as L  # noqa: E402
+
+E = L.E
+WAKE = {1: 0.3, 2: 0.5, 3: 0.6, 4: 0.7}          # 되돌이가 깨어날 확률
+P2 = {1: 0.0, 2: 0.2, 3: 0.35, 4: 0.5}           # 2층 불끄개 확률
+Q_ECHO, Q_SNUFF = 0.045, 0.035                   # 보통 실력 4인, 한 명마다 죽을 확률 (만났을 때)
+SIZE = {'echo': {1: 0.5, 2: 1.0, 3: 1.0, 4: 1.0}, 'snuff': {1: 2.0, 2: 1.3, 3: 1.1, 4: 1.0}}  # 혼자면 대답할 일이 적고, 쓰러지면 살려 줄 사람이 없다
+W_THREAT = 0.01
+KILL = {'weak': 0.03, 'average': 0.08, 'skilled': 0.15}
+REWARD = {'echo': 30, 'snuff': 40}
+TIME = 1.05
+STATS = Counter()
+ORIG = E.expedition
+
+
+def hit(rng, e, kind, n, sk, cfg):
+    if not e['alive']:
+        return
+    r = E.SKILL[sk]['risk']
+    if rng.random() < W_THREAT * r:
+        STATS['threat_deaths'] += e['alive']
+        e['deaths'] += e['alive']
+        e['alive'], e['bag'] = 0, 0.0
+        return
+    q = (Q_ECHO if kind == 'echo' else Q_SNUFF) * r * SIZE[kind][n] * cfg['threat']
+    died = sum(rng.random() < min(0.9, q) for _ in range(e['alive']))
+    if died >= e['alive']:
+        e['bag'] = 0.0
+    elif died:
+        e['bag'] -= e['bag'] / e['alive'] * died * (1 - E.BAG_RECOVER)
+    e['deaths'] += died
+    e['alive'] -= died
+    STATS['threat_deaths'] += died
+    if e['alive'] and rng.random() < KILL[sk]:
+        e['bag'] += REWARD[kind]
+        STATS['kills'] += 1
+
+
+def expedition(rng, T, n, sk, level, cfg, boss):
+    e = ORIG(rng, T, n, sk, level, cfg, boss)
+    if cfg.get('threat') and T == 1:
+        before = e['deaths']
+        if e['reached'] >= 2 and rng.random() < P2[n]:
+            hit(rng, e, 'snuff', n, sk, cfg)
+        if e['reached'] >= 3 or (e['reached'] == 2 and e['alive'] and rng.random() < 0.5):
+            hit(rng, e, 'snuff', n, sk, cfg)
+        if rng.random() < WAKE[n]:
+            hit(rng, e, 'echo', n, sk, cfg)
+        STATS['threat_exps_with_death'] += e['deaths'] > before
+    STATS['exps'] += 1
+    STATS['exps_with_death'] += e['deaths'] > 0
+    STATS['wipes'] += e['alive'] == 0
+    return e
+
+
+E.expedition = expedition
+
+
+def cfg(rate, threat=0.0):
+    return L.cfg_for(3, rate=rate, threat=threat, time=TIME if threat else 1.0)
+
+
+def rates(n, sk, c, runs, seed):
+    STATS.clear()
+    rs = E.sim(runs, seed, n, sk, c)
+    x = STATS['exps']
+    ex = [r['exps'] for r in rs]
+    return dict(death=100 * STATS['exps_with_death'] / x, wipe=100 * STATS['wipes'] / x,
+                tdeath=100 * STATS['threat_exps_with_death'] / x, kills=100 * STATS['kills'] / x,
+                med=E.med(ex), p=f"{E.q(ex, .1)}-{E.q(ex, .9)}", hours=E.med([r['hours'] for r in rs]),
+                early=E.pct(rs, lambda r: E.lost(r) and r['exps'] <= 5))
+
+
+def selftest():
+    a = rates(4, 'average', cfg(1.35), 200, 0)
+    b = rates(4, 'average', cfg(1.35, 1.0), 200, 0)
+    assert b['death'] > a['death'] and b['tdeath'] > 0 and a['tdeath'] == 0, (a, b)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--runs', type=int, default=2000)
+    ap.add_argument('--seed', type=int, default=1)
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8')
+    selftest()
+    N = a.runs
+    print(f'# 기본 출시판 + 위협 2종 (품삯 굴만, 레벨 상한 3, runs={N}, seed={a.seed})\n')
+    head = ['설정', '실력', '인원', '1명 이상 사망 원정', '위협으로 사망 원정', '전멸 원정', '위협 처치 원정',
+            '버틴 원정 중앙값', 'P10-P90', '시간(h)', '5번 안 파산']
+    rows = []
+    for label, c in (('위협 없음, 인상 35%', cfg(1.35)), ('위협, 인상 35%', cfg(1.35, 1.0)),
+                     ('위협, 인상 32%', cfg(1.32, 1.0)), ('위협, 인상 30%', cfg(1.30, 1.0))):
+        for sk in E.SKILLS:
+            for n in (1, 2, 3, 4):
+                r = rates(n, sk, c, N, a.seed)
+                rows.append([label, E.SKILL_KO[sk], n, f"{r['death']:.0f}%", f"{r['tdeath']:.0f}%", f"{r['wipe']:.1f}%",
+                             f"{r['kills']:.0f}%", E.fmt(r['med']), r['p'], f"{r['hours']:.1f}", f"{r['early']:.0f}%"])
+    E.table(head, rows)
+    print('## 위협 세기 배수 (보통 4인, 인상 32%)\n')
+    rows = []
+    for m in (0.5, 0.75, 1.0, 1.25, 1.5):
+        r = rates(4, 'average', cfg(1.32, m), N, a.seed)
+        rows.append([f'x{m}', f"{r['death']:.0f}%", f"{r['wipe']:.1f}%", E.fmt(r['med']), f"{r['hours']:.1f}"])
+    E.table(['위협 배수', '1명 이상 사망 원정', '전멸 원정', '버틴 원정 중앙값', '시간(h)'], rows)
+
+
+if __name__ == '__main__':
+    main()
