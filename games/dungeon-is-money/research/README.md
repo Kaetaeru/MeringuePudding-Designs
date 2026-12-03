@@ -28,6 +28,7 @@
 |------|------|
 | [questionnaire.md](questionnaire.md) | 질문마다 답. 맨 끝의 "결정 현황", "문서 반영 뒤 추가 결정", "경제 시뮬레이션 v2 뒤 결정" 세 절이 요약이다 |
 | [economy-simulation-v2.md](economy-simulation-v2.md) | 새 구조(전원 입장, 자동 복귀, 최종 보스, 레벨 1~10)로 다시 돌린 경제 시뮬레이션. 권하는 숫자 대부분이 그대로 결정이 됐다(README 16장 "경제 수치"). 스크립트 [sim/economy_sim_v2.py](sim/economy_sim_v2.py) |
+| [economy-simulation-v3.md](economy-simulation-v3.md) | 두 단 구조(윗갱/아랫갱), 두 플레이 방식, 기연, 위협 생성으로 다시 맞춘 품삯 굴 원정 시뮬레이션. 층 가치 윗갱 3배, 아랫갱 4배. 스크립트 [sim/economy_sim_v3.py](sim/economy_sim_v3.py) |
 | [first-hour-comparison.md](first-hour-comparison.md) | Lethal Company, R.E.P.O.의 첫 1시간과 우리 첫 10분 비교. 캐릭터 만들기를 없앤 근거 |
 | [apply-log/](apply-log/) | 결정을 기획 문서에 넣은 기록 8개. 문서별로 바꾼 것, 적용하지 못한 것, 남은 충돌, 디자이너가 확인할 기본값 |
 | [steam-store-draft.md](steam-store-draft.md) | 위 결정에 맞춰 고쳤다(문구, 기능 목록, FAQ, 트레일러, 일본어 짧은 설명 가안, 일정 보류) |
