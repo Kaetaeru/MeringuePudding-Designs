@@ -99,7 +99,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | hire | {does} (선택) | 고용할 수 있는 동료. 여관에서 원정 한 번씩 고용한다. 고용할 때 내는 돈은 없고, 품삯은 정산 때 매입소 판매액에서 Constants `hire_share`만큼 빠진다. `does`는 해 주는 일(`help`, `first_aid`, `carry`). 종류는 09 여관과 NPC 문서 7장에 있다. |
 | party_scaled | 참/거짓 | 무리 마리 수 인원 보정 대상 |
 | role | `prey` / `threat` | 몬스터의 갈래(2026-12-02 결정, 07 몬스터 도감 1.8절). 비우면 `prey`. `threat`이면 HP와 AC를 쓰지 않고 피해를 받지 않는다. 피해 숫자 대신 `on_hit` 효과만 난다. 협상하지 않고, 인원 보정을 받지 않는다 |
-| on_hit | Effect 목록 (위협) | 위협이 무기나 던진 물건에 맞았을 때. 되돌이는 `stagger`(1초)와 `release` |
+| on_hit | Effect 목록 (위협) | 위협이 무기나 던진 물건에 맞았을 때. 장산범은 `stagger`(1초)와 `release` |
 | kill_when | Trigger (위협) | 위협이 죽는 단 하나의 조건. 8장의 `on_fall`, `on_stand_in` |
 | kill_reward | Effect 목록 (위협) | 죽었을 때. 떨어뜨리는 물건, 마일스톤 XP, 단서. `on_death`는 위협에 쓰지 않는다 |
 | on_death | Effect 목록 | 떨어뜨리는 물건, 여관 폐쇄 같은 결과 |
@@ -193,14 +193,14 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | witness | — | 목격 규칙을 따른다(witness_role) | 모든 NPC |
 | shop | merchant | 거래한다 | 상인, 코볼드 장사꾼 |
 | visit_area | area, after_s | 여관 단계에 들어서고 `after_s`초 뒤 한 번 정해진 곳을 둘러본다 | 경비(뒷마당) |
-| voice_mimic | call_every_s, clip_s, answer_window_s, chase_call_every_s, dead_voice_share, near_skip_m | 파티원의 목소리 토막으로 부르고, 부름 뒤 `answer_window_s` 안에 보통 이상으로 말한 사람을 대답으로 친다(11 멀티플레이 문서 2.6절) | 되돌이 |
-| answer_lock | forget_s, search_s, hear_target_m | 마지막으로 대답한 사람을 표적으로 잡는다. 표적의 말소리는 `hear_target_m` 안에서 듣는다 | 되돌이 |
-| embrace | telegraph_s, hold_s, drag_to, release_on_hit, on_finish | 끌어안고 끌고 간다. `on_finish: swallow`는 시체 없는 즉사, 가방은 그 자리에 떨어진다 | 되돌이 |
-| walk_to_exit | stop_at | 출구 쪽으로 배회하고 `gate`(1층 입구의 문턱)에서 멈춘다 | 되돌이 |
-| path_ignores | tags | 길 찾기에서 피하지 않는 것 | 되돌이 `[pit, breath_hole]` |
-| light_seek | sight_m, pick, speeds | 빛만 보고 `pick: brightest`인 빛으로 간다. 사람과 소리는 감지하지 않는다 | 불끄개 |
-| snuff | telegraph_s, on_holder, linger_s | 빛을 덮어 끈다. 든 사람이 있으면 `on_holder`(불끄개 `down`, HP 0) | 불끄개 |
-| flame_lean | radius_m | 주변 불꽃을 자기 쪽으로 기울인다(연출과 단서, 14 아트 디렉션 문서 7.8절) | 불끄개 |
+| voice_mimic | call_every_s, clip_s, answer_window_s, chase_call_every_s, dead_voice_share, near_skip_m | 파티원의 목소리 토막으로 부르고, 부름 뒤 `answer_window_s` 안에 보통 이상으로 말한 사람을 대답으로 친다(11 멀티플레이 문서 2.6절) | 장산범 |
+| answer_lock | forget_s, search_s, hear_target_m | 마지막으로 대답한 사람을 표적으로 잡는다. 표적의 말소리는 `hear_target_m` 안에서 듣는다 | 장산범 |
+| embrace | telegraph_s, hold_s, drag_to, release_on_hit, on_finish | 끌어안고 끌고 간다. `on_finish: swallow`는 시체 없는 즉사, 가방은 그 자리에 떨어진다 | 장산범 |
+| walk_to_exit | stop_at | 출구 쪽으로 배회하고 `gate`(1층 입구의 문턱)에서 멈춘다 | 장산범 |
+| path_ignores | tags | 길 찾기에서 피하지 않는 것 | 장산범 `[pit, breath_hole]` |
+| light_seek | sight_m, pick, speeds | 빛만 보고 `pick: brightest`인 빛으로 간다. 사람과 소리는 감지하지 않는다 | 클로커 |
+| snuff | telegraph_s, on_holder, linger_s | 빛을 덮어 끈다. 든 사람이 있으면 `on_holder`(클로커 `down`, HP 0) | 클로커 |
+| flame_lean | radius_m | 주변 불꽃을 자기 쪽으로 기울인다(연출과 단서, 14 아트 디렉션 문서 7.8절) | 클로커 |
 | hush_on_threat | radius_m, crouch_s | 위협이 가까우면 웅얼거림을 멈추고 쪼그려 앉는다 | 고블린, 코볼드 |
 
 ```yaml
@@ -289,8 +289,8 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | on_contact_tag | tags | 정해진 태그와 닿았을 때 (반응) |
 | on_timer | seconds | 시간이 지났을 때 |
 | on_tick | interval_s | 정해진 간격마다 (상태, 장판) |
-| on_fall | min_m | 그 높이 넘게 떨어졌을 때 (되돌이의 `kill_when`, 3m) |
-| on_stand_in | area, seconds | 그 장판 위에 정해진 시간 동안 있었을 때 (불끄개의 `kill_when`, 불바다 3초) |
+| on_fall | min_m | 그 높이 넘게 떨어졌을 때 (장산범의 `kill_when`, 3m) |
+| on_stand_in | area, seconds | 그 장판 위에 정해진 시간 동안 있었을 때 (클로커의 `kill_when`, 불바다 3초) |
 
 ## 9. Check (판정)
 
@@ -437,7 +437,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | damage_only | 피해 종류 목록 (선택) | 이 피해만 받는다(6장 `damage_type`). 카노푸스 단지는 `[fire]` |
 | hide_dc | 정수 (선택) | 숨은 오브젝트. 수동 지각이나 살피기가 이 값 이상이면 보인다(08 던전 문서 4.3절) |
 
-- **숨구멍 (2026-12-02 결정):** `id: breath_hole`, `fixed: true`, `tags: [breath_hole]`. 빠진 사람과 물건은 삼켜진다(가방 포함). 되돌이가 빠지면 `on_fall`로 죽는다. 배치는 08 던전 문서 13장이다.
+- **숨구멍 (2026-12-02 결정):** `id: breath_hole`, `fixed: true`, `tags: [breath_hole]`. 빠진 사람과 물건은 삼켜진다(가방 포함). 장산범이 빠지면 `on_fall`로 죽는다. 배치는 08 던전 문서 13장이다.
 - **카노푸스 단지 (2026-12-02 결정):** 들 수 없으므로 Item이 아니라 WorldObject다. `fixed: true`, `ac: 17`, `hp: 10`, `ending_key: true_ending`, `damage_only: [fire]`, `hide_dc: 20`이다. 무덤 벽의 벽감 4곳은 종착점 Room의 `cache` 슬롯(15.2절)이고, 원정마다 그중 한 곳에 단지가 놓인다(08 던전 문서 9.4절).
 
 ## 13. 플레이어 상호작용 폼
@@ -587,7 +587,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | category_weights | {category: 배율} | 08 던전 문서 4.2절 |
 | object_weights | {object: 배율} | 08 던전 문서 12.6절 |
 | living_object_chance | 확률 | 악마의 항문 0.2 |
-| threats | [{actor, floors, wake_at, chance_by_party}] | 위협 배치(2026-12-02). `wake_at`은 숨까지 남은 비율(되돌이 0.5, 불끄개 1.0 = 처음부터), `chance_by_party`는 1~4인 확률. 품삯 굴 값은 08 던전 문서 13장 |
+| threats | [{actor, floors, wake_at, chance_by_party}] | 위협 배치(2026-12-02). `wake_at`은 숨까지 남은 비율(장산범 0.5, 클로커 1.0 = 처음부터), `chance_by_party`는 1~4인 확률. 품삯 굴 값은 08 던전 문서 13장 |
 
 ### 15.4 Group
 
@@ -671,7 +671,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 - `hire_share`, `hire_condolence`: 고용 동료의 품삯과 위로금(초기값, 2026-12-02). 품삯은 동료 한 명마다 그 원정의 매입소 판매액([전부 팔기]와 [골라 팔기])의 10%다. 동전, 의뢰 보수, 이야기 보수에는 붙지 않는다. 동료가 죽어도 빠지고, 위로금(동료가 죽었을 때의 벌금)은 0이다(09 여관과 NPC 문서 7장, research/hireling-cost.md).
 - `fragile_loss`: 깨지기 쉬운 물건이 충격마다 잃는 비율. 약함 10%, 보통 25%, 큰 충격은 `shatter`면 깨지고 `scuff`면 50%(06 경제와 아이템 문서 5.13절).
 - `dark_sight_m`: 사람과 NPC가 빛 없는 곳에서 보는 거리 1.5m. 08 던전 문서 6장과 05 자유도 문서 6.2절이 같은 값을 쓴다.
-- `threat` (2026-12-02, 초기값): 위협을 죽였을 때 파티 마일스톤 XP 150. 횃불은 부싯돌로 3초, 다른 불에 대면 1초에 붙는다(08 던전 문서 6장). 되돌이 목소리 토막은 사람마다 최근 20개까지 메모리에만 둔다(12 사운드와 기술 문서 2.2절). 되돌이의 "숨소리가 없다" 자막은 수동 지각 12 이상(07 몬스터 도감 14.2절). 위협 하나하나의 값은 07 몬스터 도감 14.9절의 Behavior 모듈에 둔다.
+- `threat` (2026-12-02, 초기값): 위협을 죽였을 때 파티 마일스톤 XP 150. 횃불은 부싯돌로 3초, 다른 불에 대면 1초에 붙는다(08 던전 문서 6장). 장산범 목소리 토막은 사람마다 최근 20개까지 메모리에만 둔다(12 사운드와 기술 문서 2.2절). 장산범의 "숨소리가 없다" 자막은 수동 지각 12 이상(07 몬스터 도감 14.2절). 위협 하나하나의 값은 07 몬스터 도감 14.9절의 Behavior 모듈에 둔다.
 - `trap_damage_cap`: 함정 한 번의 피해 상한. 그 층 권장 레벨의 평균 최대 HP에 곱한다(08 던전 문서 5장).
 
 ## 18. 파일 구성 (권장)
