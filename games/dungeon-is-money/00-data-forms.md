@@ -196,7 +196,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | voice_mimic | call_every_s, clip_s, answer_window_s, chase_call_every_s, dead_voice_share, near_skip_m | 파티원의 목소리 토막으로 부르고, 부름 뒤 `answer_window_s` 안에 보통 이상으로 말한 사람을 대답으로 친다(11 멀티플레이 문서 2.6절) | 장산범 |
 | answer_lock | forget_s, search_s, hear_target_m | 마지막으로 대답한 사람을 표적으로 잡는다. 표적의 말소리는 `hear_target_m` 안에서 듣는다 | 장산범 |
 | embrace | telegraph_s, hold_s, drag_to, release_on_hit, on_finish | 끌어안고 끌고 간다. `on_finish: swallow`는 시체 없는 즉사, 가방은 그 자리에 떨어진다 | 장산범 |
-| walk_to_exit | stop_at | 출구 쪽으로 배회하고 `gate`(1층 입구의 문턱)에서 멈춘다 | 장산범 |
+| walk_to_exit | stop_at | 출구 쪽으로 배회하고 `gate`(윗갱 입구의 문턱)에서 멈춘다 | 장산범 |
 | path_ignores | tags | 길 찾기에서 피하지 않는 것 | 장산범 `[pit, breath_hole]` |
 | light_seek | sight_m, pick, speeds | 빛만 보고 `pick: brightest`인 빛으로 간다. 사람과 소리는 감지하지 않는다 | 클로커 |
 | snuff | telegraph_s, on_holder, linger_s | 빛을 덮어 끈다. 든 사람이 있으면 `on_holder`(클로커 `down`, HP 0) | 클로커 |
@@ -548,7 +548,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | trigger | Trigger | |
 | effects | Effect 목록 | |
 | dodge | {telegraph_s, area} | 플레이어는 함정에 내성을 굴리지 않는다. 발동 예고(소리, 빛, 흔들림) 동안 범위를 벗어나면 피한다(08 던전 문서 5장). 한 번의 피해는 Constants의 `trap_damage_cap`을 넘지 않는다 |
-| hide_dc, disarm_dc | 층별 값 | |
+| hide_dc, disarm_dc | 깊이별 값 (08 던전 문서 2장의 깊이 1 / 2 / 3) | |
 | rearm | `none` / 초 | 다시 발동하는 간격 (칼날 진자 3초) |
 | disarm_yield | {item, count} | 해제하면 얻는 것 |
 | placeable | 참/거짓 | 플레이어가 설치할 수 있나 |
