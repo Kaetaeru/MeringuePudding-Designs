@@ -521,6 +521,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | topics[].effects | Effect 목록 | 의뢰 주기, 정보 주기(`reveal`), 플래그 |
 | topics[].children | 화제 목록 | 두 번째 단계. 세 번째 단계는 없다. |
 | common_verbs | 참/거짓 | 공통 동사를 붙일지 (기본 참) |
+| quick | {상황: [{line, answers: [{text, gesture, effects}]}]} | 가벼운 대화(05 자유도 문서 2.0절, 2026-12-04). 상대가 먼저 던지는 한 줄과 1~4 대답. 상황 키: `warn`, `toll`, `hawk`, `request`, `watch`, `surrender`, `greet` 등. `gesture`는 대답할 때 내 캐릭터의 몸짓, `effects`는 인내심과 태도 변화, 행동(거래 창 열기, 동전 던지기, 무거운 대화 열기). 대답이 없으면 6초 뒤 `ignore` 효과 |
 | barks | {상황: 문자열 키 목록} | 대화창 밖에서 하는 말. `wary`, `bribed`, `crime_seen`, `exile` 등. 대화 중의 말은 대화창 아래 자막으로만 나오고 말풍선은 없다(2026-12-02 결정) |
 
 ```yaml
@@ -597,6 +598,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | members | [{actor, count}] | 4인 기준 |
 | scaled | 참/거짓 | 마리 수 인원 보정을 받나. HP와 피해 보정은 모든 몬스터가 받는다(07 몬스터 도감 2장) |
 | attitude | 확률표 (선택) | Actor 값을 덮어쓴다 |
+| post | `room` / `choke` (선택, 기본 `room`) | 놓이는 곳. `choke`는 갱도 길목에서 통행료를 걷는 무리(08 던전 문서 2.4절, 2026-12-04) |
 
 ## 16. 의뢰와 이야기 폼
 
@@ -642,7 +644,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | carry | `carry_mult: 15`, `light_hold_mult: 1`, `heavy_hold_mult: 5`, `drag_mult: 30`, `bulky_weight: 10` |
 | throw | `throw_table`, `charge_min: 0.4`, `charge_s: 1.0` |
 | economy | `start_vault_per_player: 2000`, `offcategory_buy: 0.3`, `unappraised_buy: 0.5`, `relic_gear_value: 0.5`, `haggle_bonus: 0.2`, `lodging_per_player: 50`, `revive_fine_fee_mult: 1.0`, `permit_cost_per_player: {2: 2500, 3: 25000}`, `permit_level: {2: 4, 3: 7}`, `value_bands: {cheap: 50, expensive: 500}`, `fragile_loss: {light: 0.1, medium: 0.25, heavy_scuff: 0.5}`, `hire_share: 0.10`, `hire_condolence: 0` |
-| freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `talk_break_m: 8`, `listen_range: 10`, `die_watch_range: 6`, `patience`, `betray` |
+| freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `talk_look_deg: [30, 20]`, `quick_answer_s: 6`, `quick_soothe: 20`, `quick_ignore: 15`, `talk_break_m: 8`, `listen_range: 10`, `die_watch_range: 6`, `patience`, `betray` |
 | dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, floor_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
@@ -653,10 +655,10 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 - `shorten_per_mod`: 피할 수 없는 효과의 지속 시간이 관련 능력치 보정 +1마다 줄어드는 비율. 플레이어와 몬스터가 같이 쓴다(03 판정 문서 3.1절, 3.2절).
 - `friendly_fire_default`: 로비 설정 "아군 피해"의 기본값 50%. 고를 수 있는 값은 100 / 50 / 0%이고, 첫 원정부터 같다(04 전투 문서 10장).
 - `stable_wake_s`: 안정된 사람이 HP 1로 일어나기까지의 시간(03 판정 문서 5장).
-- `patience` (2026-12-04, `wary_window_s`와 `wary_sheathed_bonus_s`를 바꾼다): `{drain_armed: 20, drain_sheathed: 10, approach_per_m: 10, draw_in_talk: 40, flank_per_s: 15, shout: 30, failed_check: 50, back_off_per_s: 15, gift: [40, 20, 10], talk_mult: 0.25, outnumber_mult: [0.75, 1.25], weak_target_mult: 1.25, hands_up_max_s: 10, reset_m: 6, reset_s: 20}`(05 자유도 문서 5.3절, 5.5절).
-- `betray` (2026-12-04): `{downed: 0.3, rich_hand: 0.2, rich_hand_mult: 10, guide_trap: 0.25, tell_s: 2}`. `surrender: 0.5`, `follow_m: [6, 8]`, `toll_hint`, `rally_m: 30`, `search_s: 20`(05 자유도 문서 5.7~5.9절, 07 몬스터 도감 1.9절).
+- `patience` (2026-12-04, `wary_window_s`와 `wary_sheathed_bonus_s`를 바꾼다): `{drain_armed: 20, drain_sheathed: 10, approach_per_m: 10, draw_in_talk: 40, flank_per_s: 15, shout: 30, failed_check: 50, back_off_per_s: 15, gift: [40, 20, 10], gift_min_frac: 0.2, gift_small: 5, talk_mult: 0.25, outnumber_mult: [0.75, 1.25], weak_target_mult: 1.25, hands_up_total_s: 10, reset_m: 6, reset_s: 20}`(05 자유도 문서 5.3절, 5.5절).
+- `betray` (2026-12-04): `{downed: 0.3, rich_hand: 0.2, rich_hand_mult: 10, guide_trap: 0.25, tell_s: 2, grace_s: 30}`(탐욕 `greed`를 곱한다). `surrender: 0.5`, `follow_m: [6, 8]`, `toll_hint`, `rally_m: 30`, `search_s: 20`(05 자유도 문서 5.7~5.9절, 07 몬스터 도감 1.9절).
 - `talk_range`, `wary_talk_range`, `wary_trigger_range`: 대화 거리 3m, 경계 중인 몬스터와의 대화 거리 6m, 경계 공격 거리 1.5m(05 자유도 문서 2.1절, 5.3절, 07 몬스터 도감 1.4절).
-- `talk_cam_turn_s`, `listen_range`, `die_watch_range` (2026-12-02 결정): 대화를 열면 시야가 0.3초 동안 상대 쪽으로 한 번 돌아간다(고정하지 않는다, 2026-12-04). 8m 넘게 멀어지면 대화가 끝난다(`talk_break_m`). 다른 플레이어의 대화는 10m 안에서 듣는다(초기값). 판정 주사위를 던지면 상대와 6m 안의 구경꾼이 고개를 돌려 주사위를 따라 본다(03 판정 문서, 05 자유도 문서).
+- `talk_cam_turn_s`, `listen_range`, `die_watch_range` (2026-12-02 결정): 무거운 대화를 열면 시야가 0.3초 동안 상대 쪽으로 돌아가 붙고, 좌우 30도·위아래 20도까지 둘러볼 수 있다(`talk_look_deg`, 2026-12-04, 킹덤 컴식). 가벼운 대화의 대답 시간은 6초(`quick_answer_s`)다. 8m 넘게 멀어지면 대화가 끝난다(`talk_break_m`). 다른 플레이어의 대화는 10m 안에서 듣는다(초기값). 판정 주사위를 던지면 상대와 6m 안의 구경꾼이 고개를 돌려 주사위를 따라 본다(03 판정 문서, 05 자유도 문서).
 - `breath_s`: 기본 숨 시간 12분. 굴의 `breath_mult`를 곱한다(10 런과 성장 문서 4장).
 - 경제와 성장 수치는 경제 시뮬레이션 v2 뒤의 결정(2026-12-02)을 따른다(research/economy-simulation-v2.md). 근거와 규칙은 06 경제와 아이템 문서 2장과 10 런과 성장 문서에 있다.
 - `start_vault_per_player`: 런 시작 금고 1인당 20gp(2000cp). 런을 시작할 때의 인원을 곱한다(4인 80gp).
