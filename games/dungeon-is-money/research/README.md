@@ -106,6 +106,8 @@
 | [player-friction-audit.md](player-friction-audit.md) | 플레이어 여정별 마찰 감사. 상위 15개 마찰, 디자이너 결정 21개, 퀵윈 26개, 첫 10분 재설계안 |
 | [first-hour-comparison.md](first-hour-comparison.md) | (2026-12-02) Lethal Company, R.E.P.O.의 첫 1시간과 우리 첫 10분 비교 |
 | [steam-store-draft.md](steam-store-draft.md) | 스팀 상점 문구(한/영, 일본어 짧은 설명 가안), 태그, 캡슐과 트레일러 브리프, SRD 출처 문구, Next Fest 일정과 준비 순서. 2026-12-02 결정 반영 |
+| [marketing-strategy.md](marketing-strategy.md) | (2026-12-05) 마케팅 전략. 한 줄 위치와 경쟁작 대비, 대상별 훅, 출시 전후 일정(디자이너/운영자), 채널, 클립 22개, 위시리스트 목표와 뒤처질 때, 가격·할인, 예산, 위험, 운영자 주간 체크리스트 |
+| [trailer-concepts.md](trailer-concepts.md) | (2026-12-05) 트레일러 세 편(85초, 세로 30초, 15초 루프) 컷 표, 찍기 도구와 세션 계획, 찍기 전에 끝낼 기능과 지금 상태, 갱신한 스크린샷 목록, 음악·효과음 요청 |
 | [sim/economy_sim.py](sim/economy_sim.py) | 경제 시뮬레이션 스크립트(표준 라이브러리만) |
 | [sim/economy_sim_v2.py](sim/economy_sim_v2.py) | 경제 시뮬레이션 v2 스크립트(표준 라이브러리만) |
 | [sim/difficulty_sim.py](sim/difficulty_sim.py) | 난이도 시뮬레이션 스크립트(표준 라이브러리만) |
