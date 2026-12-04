@@ -76,7 +76,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | cr | 문자열 (선택) | 몬스터 도전 등급 |
 | xp | 정수 (선택) | 처치·무력화 XP. 비우면 Constants의 `xp_by_cr`로 계산하고, NPC는 템플릿 값을 쓴다(10 런과 성장 문서 6.3절). |
 | speed | 배율 (플레이어 걷기 = 1) | |
-| senses | {view_angle, view_range_lit, view_range_dark, darkvision} | 07 몬스터 도감 1.3절 |
+| senses | {view_angle, view_range_lit, view_range_dark, darkvision, notice_deg, notice_m, near_m} | 07 몬스터 도감 1.3절. `notice_*`, `near_m`은 앉아 걷는 플레이어에 대한 걸림 판정의 눈길과 가까움 거리(2026-12-04). 비우면 수동 지각으로 계산한다(Constants `stealth`) |
 | skills | {기술 id: 보정} | 지정하지 않으면 능력치 보정만 |
 | saves | 능력치 목록 | 숙련한 내성. 내성은 굴리지 않는다. 걸린 효과의 지속 시간을 절반으로 줄이는 데 쓴다(03 판정 문서 3.1절, 3.2절). |
 | passive | {perception, stealth, insight, sleight} | 비우면 `10 + 보정`으로 계산 |
@@ -646,6 +646,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | throw | `throw_table`, `charge_min: 0.4`, `charge_s: 1.0` |
 | economy | `start_vault_per_player: 2000`, `offcategory_buy: 0.3`, `unappraised_buy: 0.5`, `relic_gear_value: 0.5`, `haggle_bonus: 0.2`, `lodging_per_player: 50`, `revive_fine_fee_mult: 1.0`, `permit_cost_per_player: {2: 2500, 3: 25000}`, `permit_level: {2: 4, 3: 7}`, `value_bands: {cheap: 50, expensive: 500}`, `fragile_loss: {light: 0.1, medium: 0.25, heavy_scuff: 0.5}`, `hire_share: 0.10`, `hire_condolence: 0` |
 | freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `talk_look_deg: [30, 20]`, `quick_answer_s: 6`, `quick_soothe: 20`, `quick_ignore: 15`, `talk_break_m: 8`, `listen_range: 10`, `die_watch_range: 6`, `patience`, `betray` |
+| stealth | `freeze_s: 3`, `notice_deg: {base: 90, per_pp: 6, min: 60, max: 160}`, `notice_m: {base: 8, per_pp: 0.5, min: 4, max: 14}`, `near_m: {base: 2, per_pp: 0.5, min: 1, max: 5}`, `rogue_hide_adv_s: 10` (04 전투 문서 5장, 07 몬스터 도감 1.3절, 2026-12-04) |
 | dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, floor_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
