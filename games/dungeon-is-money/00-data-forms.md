@@ -172,7 +172,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | sit | spot | 정해진 자리에 앉아 있다 | 여관 손님 |
 | investigate_noise | delay_s, look_around_s, marker | 머리 위에 표시(`?`)를 띄우고 소리 난 곳으로 가서 확인한다 | 대부분 |
 | hear_voice | idle, alert | 들을 수 있는 가장 작은 목소리. 평소에는 `shout`(고함), 경계·전투에서는 `normal`(보통 말소리)(07 몬스터 도감 1.3절) | 모든 몬스터 |
-| wary_window | seconds, sheathed_bonus_s | 공격 전 경계 시간. 경계 중 대화 거리와 경계 공격 거리는 Constants의 `wary_talk_range`, `wary_trigger_range` | 협상 가능 몬스터 |
+| wary_ladder | start | 대면 사다리(05 자유도 문서 5.3절). 인내심 시작값(기본 100, 고블린 두목·아우렌 왕 60). 줄고 차는 값은 Constants의 `patience` | 협상 가능 몬스터 |
 | melee_rush / ranged_keep | distance | 근접으로 붙거나 거리를 둔다 | |
 | flee | hp_below, group_below | 도망 조건 | 고블린, 코볼드, 일반인 |
 | hide_after_hit | chance, cooldown_s | 맞으면 숨는다 | 고블린, 그림자 |
@@ -637,12 +637,12 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 묶음 | 예 |
 |------|----|
-| time | `round_s: 6`, `dice_roll_s: 2.0`, `cast_s: 1.4`, `bonus_cast_s: 0.8`, `short_rest_s: 30`, `bleed_out_s: 30`, `stable_wake_s: 20`, `wary_window_s: 5`, `wary_sheathed_bonus_s: 5`, `breath_s: 720` |
+| time | `round_s: 6`, `dice_roll_s: 2.0`, `cast_s: 1.4`, `bonus_cast_s: 0.8`, `short_rest_s: 30`, `bleed_out_s: 30`, `stable_wake_s: 20`, `breath_s: 720` |
 | combat | `bounce_per_ac: 0.05`, `bounce_max: 0.75`, `crit_on: 20`, `damage_number_range: 15`, `walk_mps: 3`, `run_mps: 5`, `dex_speed_per_mod: 0.03`, `shorten_per_mod: 0.1`, `friendly_fire_default: 0.5` |
 | carry | `carry_mult: 15`, `light_hold_mult: 1`, `heavy_hold_mult: 5`, `drag_mult: 30`, `bulky_weight: 10` |
 | throw | `throw_table`, `charge_min: 0.4`, `charge_s: 1.0` |
 | economy | `start_vault_per_player: 2000`, `offcategory_buy: 0.3`, `unappraised_buy: 0.5`, `relic_gear_value: 0.5`, `haggle_bonus: 0.2`, `lodging_per_player: 50`, `revive_fine_fee_mult: 1.0`, `permit_cost_per_player: {2: 2500, 3: 25000}`, `permit_level: {2: 4, 3: 7}`, `value_bands: {cheap: 50, expensive: 500}`, `fragile_loss: {light: 0.1, medium: 0.25, heavy_scuff: 0.5}`, `hire_share: 0.10`, `hire_condolence: 0` |
-| freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `listen_range: 10`, `die_watch_range: 6` |
+| freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `talk_break_m: 8`, `listen_range: 10`, `die_watch_range: 6`, `patience`, `betray` |
 | dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, floor_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
@@ -653,9 +653,10 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 - `shorten_per_mod`: 피할 수 없는 효과의 지속 시간이 관련 능력치 보정 +1마다 줄어드는 비율. 플레이어와 몬스터가 같이 쓴다(03 판정 문서 3.1절, 3.2절).
 - `friendly_fire_default`: 로비 설정 "아군 피해"의 기본값 50%. 고를 수 있는 값은 100 / 50 / 0%이고, 첫 원정부터 같다(04 전투 문서 10장).
 - `stable_wake_s`: 안정된 사람이 HP 1로 일어나기까지의 시간(03 판정 문서 5장).
-- `wary_window_s`, `wary_sheathed_bonus_s`: 경계 시간 5초, 무기를 넣으면 5초 더(모두 10초).
+- `patience` (2026-12-04, `wary_window_s`와 `wary_sheathed_bonus_s`를 바꾼다): `{drain_armed: 20, drain_sheathed: 10, approach_per_m: 10, draw_in_talk: 40, flank_per_s: 15, shout: 30, failed_check: 50, back_off_per_s: 15, gift: [40, 20, 10], talk_mult: 0.25, outnumber_mult: [0.75, 1.25], weak_target_mult: 1.25, hands_up_max_s: 10, reset_m: 6, reset_s: 20}`(05 자유도 문서 5.3절, 5.5절).
+- `betray` (2026-12-04): `{downed: 0.3, rich_hand: 0.2, rich_hand_mult: 10, guide_trap: 0.25, tell_s: 2}`. `surrender: 0.5`, `follow_m: [6, 8]`, `toll_hint`, `rally_m: 30`, `search_s: 20`(05 자유도 문서 5.7~5.9절, 07 몬스터 도감 1.9절).
 - `talk_range`, `wary_talk_range`, `wary_trigger_range`: 대화 거리 3m, 경계 중인 몬스터와의 대화 거리 6m, 경계 공격 거리 1.5m(05 자유도 문서 2.1절, 5.3절, 07 몬스터 도감 1.4절).
-- `talk_cam_turn_s`, `listen_range`, `die_watch_range` (2026-12-02 결정): 대화를 열면 시야가 0.3초 동안 상대에게 돌아가 고정된다. 다른 플레이어의 대화는 10m 안에서 듣는다(초기값). 판정 주사위를 던지면 상대와 6m 안의 구경꾼이 고개를 돌려 주사위를 따라 본다(03 판정 문서, 05 자유도 문서).
+- `talk_cam_turn_s`, `listen_range`, `die_watch_range` (2026-12-02 결정): 대화를 열면 시야가 0.3초 동안 상대 쪽으로 한 번 돌아간다(고정하지 않는다, 2026-12-04). 8m 넘게 멀어지면 대화가 끝난다(`talk_break_m`). 다른 플레이어의 대화는 10m 안에서 듣는다(초기값). 판정 주사위를 던지면 상대와 6m 안의 구경꾼이 고개를 돌려 주사위를 따라 본다(03 판정 문서, 05 자유도 문서).
 - `breath_s`: 기본 숨 시간 12분. 굴의 `breath_mult`를 곱한다(10 런과 성장 문서 4장).
 - 경제와 성장 수치는 경제 시뮬레이션 v2 뒤의 결정(2026-12-02)을 따른다(research/economy-simulation-v2.md). 근거와 규칙은 06 경제와 아이템 문서 2장과 10 런과 성장 문서에 있다.
 - `start_vault_per_player`: 런 시작 금고 1인당 20gp(2000cp). 런을 시작할 때의 인원을 곱한다(4인 80gp).
