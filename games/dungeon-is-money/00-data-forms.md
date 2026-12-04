@@ -389,7 +389,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | fragile | `shatter` / `scuff` (선택) | 깨지기 쉬운 물건. 부딪힐 때마다 충격의 세기에 따라 지금 값의 일부를 잃는다(Constants `fragile_loss`). `shatter`(유리, 도자기, 병)는 큰 충격에 깨져 가치가 0이 되고, `scuff`(석상, 예술품, 가면)는 50%까지만 잃는다. 손실 표시와 소리는 06 경제와 아이템 문서 5.13절 |
 | bulky | 참/거짓 | 비우면 `weight >= 10 and category not in [gear, relic_gear]` |
 | usable_by | `cleric` / `rogue_umd` / `any` (선택) | 주문 두루마리를 쓸 수 있는 사람. 비우면 `cleric`과 "마법 도구 사용" 카드가 있는 로그. 통신 두루마리(전언, 전송)는 `any`(06 경제와 아이템 문서 6.3절) |
-| spawn | {floors, tunnels, weight} | 어디서 얼마나 자주 나오나 |
+| spawn | {bands, tunnels, weight} | 어디서 얼마나 자주 나오나. `bands`는 깊이 구간(08 던전 문서 2장의 깊이 1 / 2 / 3) |
 | equip | {slot, weapon / armor 블록} (선택) | |
 | use | Effect 목록 (선택) | 마시기, 읽기, 바르기 |
 | on_break | Effect 목록 (선택) | 깨지면 (기름 바닥, 산 웅덩이) |
@@ -554,7 +554,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | rearm | `none` / 초 | 다시 발동하는 간격 (칼날 진자 3초) |
 | disarm_yield | {item, count} | 해제하면 얻는 것 |
 | placeable | 참/거짓 | 플레이어가 설치할 수 있나 |
-| spawn | {tunnels, floors, room_tags} | |
+| spawn | {tunnels, bands, room_tags} | `bands`는 깊이 구간 |
 
 ### 15.2 Room
 
@@ -582,14 +582,14 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | env_rules | Status/Area id 목록 | 물, 포자, 어둠 |
 | light_mult | 배율 | 송장 창고 0.5 |
 | breath_mult | 배율 | 기본 숨 시간(Constants `breath_s`)에 곱한다. 악마의 항문 0.5 |
-| groups | {floor: [{group, weight}]} | |
+| groups | {band: [{group, weight}]} | 깊이 구간마다 |
 | special_rooms | Room id 목록 | |
 | endpoint | Room id | |
 | endpoint_xp | 정수 | 종착점 클리어 마일스톤 XP |
 | category_weights | {category: 배율} | 08 던전 문서 4.2절 |
 | object_weights | {object: 배율} | 08 던전 문서 12.6절 |
 | living_object_chance | 확률 | 악마의 항문 0.2 |
-| threats | [{actor, floors, wake_at, chance_by_party}] | 위협 배치(2026-12-02). `wake_at`은 숨까지 남은 비율(장산범 0.5, 클로커 1.0 = 처음부터), `chance_by_party`는 1~4인 확률. 품삯 굴 값은 08 던전 문서 13장 |
+| threats | [{actor, bands, wake_at, chance_by_party}] | 위협 배치(2026-12-02). `wake_at`은 숨까지 남은 비율(장산범 0.5, 클로커 1.0 = 처음부터), `chance_by_party`는 1~4인 확률. 품삯 굴 값은 08 던전 문서 13장 |
 
 ### 15.4 Group
 
@@ -647,10 +647,12 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | economy | `start_vault_per_player: 2000`, `offcategory_buy: 0.3`, `unappraised_buy: 0.5`, `relic_gear_value: 0.5`, `haggle_bonus: 0.2`, `lodging_per_player: 50`, `revive_fine_fee_mult: 1.0`, `permit_cost_per_player: {2: 2500, 3: 25000}`, `permit_level: {2: 4, 3: 7}`, `value_bands: {cheap: 50, expensive: 500}`, `fragile_loss: {light: 0.1, medium: 0.25, heavy_scuff: 0.5}`, `hire_share: 0.10`, `hire_condolence: 0` |
 | freedom | `attitude_dc`, `notoriety_tiers`, `notoriety_fee_mult`, `fines`, `vision_angle: 120`, `dark_sight_m: 1.5`, `talk_range: 3`, `wary_talk_range: 6`, `wary_trigger_range: 1.5`, `talk_cam_turn_s: 0.3`, `talk_look_deg: [30, 20]`, `quick_answer_s: 6`, `quick_soothe: 20`, `quick_ignore: 15`, `talk_break_m: 8`, `listen_range: 10`, `die_watch_range: 6`, `patience`, `betray` |
 | stealth | `freeze_s: 3`, `notice_deg: {base: 90, per_pp: 6, min: 60, max: 160}`, `notice_m: {base: 8, per_pp: 0.5, min: 4, max: 14}`, `near_m: {base: 2, per_pp: 0.5, min: 1, max: 5}`, `rogue_hide_adv_s: 10` (04 전투 문서 5장, 07 몬스터 도감 1.3절, 2026-12-04) |
-| dungeon | `rooms_per_floor`, `groups_per_floor`, `traps_per_floor`, `trap_dc_by_floor`, `trap_damage_cap: 0.6` |
-| party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, floor_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
+| dungeon | `sections: 2`, `section_depths`, `rooms_per_section`, `groups_per_section`, `traps_per_section`, `trap_hide_dc`(깊이 구간별), `mimics_per_band`, `trap_damage_cap: 0.6` |
+| party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, section_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
 | progression | `xp_by_cr`, `max_level: 10`, `xp_levels: {2: 600, 3: 1500, 4: 2300, 5: 7800, 6: 14600, 7: 21400, 8: 27400, 9: 33400, 10: 39400}`, `combat_xp_div: 4`, `subclass_card_levels: [3, 5, 7, 9]`, `cards_offered: 3`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.30` |
+
+- 던전 키 (2026-12-05, 08 던전 문서 2.5절 모듈식): 층은 없다. 단마다 값은 `*_per_section`(1 윗갱, 2 아랫갱), 깊이 구간마다 값은 `*_per_band`, `bands`(1~3)로 쓴다. 검사기는 `*_per_floor`와 `floors`를 거부한다.
 
 - `cast_s`, `bonus_cast_s`: 슬롯 주문 1.4초, 보너스 행동 주문 0.8초(03 판정 문서 6.1절). 범위 주문은 이 시간이 예고 시간이다. `dice_roll_s`는 기술 판정의 주사위 연출 시간이다.
 - `walk_mps`, `run_mps`, `dex_speed_per_mod`: 걷기 초당 3m, 달리기 초당 5m, DEX 보정 +1마다 3%(02 캐릭터 문서 2장). `short_rest_s`: 짧은 휴식 30초.
@@ -668,7 +670,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 - `revive_fine_fee_mult`: 부활 벌금. 죽은 사람마다 그 원정에 낸 1인 입장료 × 1.0. 정산 때 빠지고 외상은 없다. 벌금을 뺀 금고로 다음 원정의 파티 전원 입장료를 낼 수 없으면 `end_run`(`bankrupt`)이다(10 런과 성장 문서 7장).
 - `permit_cost_per_player`, `permit_level`: 허가증 값(cp, 1인당)과 파티 레벨 조건. 2급(2티어) 25gp × 인원·레벨 4, 1급(3티어) 250gp × 인원·레벨 7(10 런과 성장 문서 6.3절).
 - `fee_raise`: 원정을 마칠 때마다 입장료 30% 인상. 오른 횟수는 굴마다 따로 센다. 1티어 굴은 런 시작부터, 2·3티어 굴은 허가증을 산 원정부터 센다. 입장료(1인) = Tunnel `fee` × (1 + `fee_raise`)^n × `notoriety_fee_mult`, 동화 단위 올림(10 런과 성장 문서 5장).
-- `party_scale`: 1~4인 보정. `count`는 무리 마리 수(종류마다 확률 반올림, 무리마다 최소 1), `hp`와 `damage`는 보스를 포함한 모든 몬스터(07 몬스터 도감 2장), `floor_value`는 층 목표 가치(08 던전 문서 4.1절). 인원은 플레이어 수이고 고용 동료는 세지 않는다.
+- `party_scale`: 1~4인 보정. `count`는 무리 마리 수(종류마다 확률 반올림, 무리마다 최소 1), `hp`와 `damage`는 보스를 포함한 모든 몬스터(07 몬스터 도감 2장), `section_value`는 단 목표 가치(08 던전 문서 4.1절). 인원은 플레이어 수이고 고용 동료는 세지 않는다.
 - `xp_levels`: 레벨 2~10의 누적 필요 XP. 규칙은 "레벨 하나 = 그 티어에서 보통 4인 원정 한 번의 XP"다. 2026-12-02 07의 2·3티어 재조정 뒤 같은 규칙으로 다시 맞췄다(초기값, 10 런과 성장 문서 6.3절, research/monster-retune.md).
 - `combat_xp_div`: 전투 XP는 4인 기준 XP를 4로 나눈다. 인원과 상관없다(10 런과 성장 문서 6.3절).
 - `notoriety_fee_mult`: 악명 단계별 입장료 배율(05 자유도 문서 8.2절).
