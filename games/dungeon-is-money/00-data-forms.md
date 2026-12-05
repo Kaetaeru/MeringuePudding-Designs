@@ -98,6 +98,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | dialogue | Dialogue id | 14장 |
 | voice | `human_m` / `human_f` / `goblin` / `kobold` / `undead` / `dragon` / `none` | 목소리 종류. NPC와 몬스터의 대사는 모두 영어 TTS 목소리와 자막이다(05 자유도 문서 2.3절, 2026-12-05 웅얼거림을 뺐다). 이름 있는 인물은 자기 목소리를 쓰고, 이름 없는 인물은 이 종류의 목소리를 쓴다. `undead`는 협상할 수 있는 언데드와 아우렌 왕, `dragon`은 영 레드 드래곤(07 몬스터 도감 12.6절, 13.7절) |
 | witness_role | `exiler` / `guard` / `caller` / `reporter` / `none` | 05 자유도 문서 6.3절 |
+| courage | `coward` / `watcher` / `brave` (선택) | 시민의 용기(05 자유도 문서 6.9.2절, 2026-12-05). 비우면 런 시드와 이름으로 정한다(Constants `courage.weights`) |
 | merchant | Merchant id (선택) | 사고파는 인물 |
 | hire | {does} (선택) | 고용할 수 있는 동료. 여관에서 원정 한 번씩 고용한다. 고용할 때 내는 돈은 없고, 품삯은 정산 때 매입소 판매액에서 Constants `hire_share`만큼 빠진다. `does`는 해 주는 일(`help`, `first_aid`, `carry`). 종류는 09 여관과 NPC 문서 7장에 있다. |
 | party_scaled | 참/거짓 | 무리 마리 수 인원 보정 대상 |
@@ -583,6 +584,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | topics[].effects | Effect 목록 | 의뢰 주기, 정보 주기(`reveal`), 플래그 |
 | topics[].children | 화제 목록 | 두 번째 단계. 세 번째 단계는 없다. |
 | common_verbs | 참/거짓 | 공통 동사를 붙일지 (기본 참) |
+| secrets | 문자열 키 목록 | [설득]·[위협]·[뇌물]의 "정보를 줘"가 성공하면 하나씩 털어놓는 것(2026-12-05). 비어 있고 파벌의 정보도 없으면 "정보를 줘"가 나오지 않는다(05 자유도 문서 2.2절) |
 | quick | {상황: [{line, answers: [{text, gesture, effects}]}]} | 가벼운 대화(05 자유도 문서 2.0절, 2026-12-04). 상대가 먼저 던지는 한 줄과 1~4 대답. 상황 키: `warn`, `toll`, `hawk`, `request`, `watch`, `surrender`, `greet` 등. `gesture`는 대답할 때 내 캐릭터의 몸짓, `effects`는 인내심과 태도 변화, 행동(거래 창 열기, 동전 던지기, 무거운 대화 열기). 대답이 없으면 6초 뒤 `ignore` 효과 |
 | barks | {상황: 문자열 키 목록} | 대화창 밖에서 하는 말. `wary`, `bribed`, `crime_seen`, `exile` 등. 대화 중의 말은 대화창 아래 자막으로만 나오고 말풍선은 없다(2026-12-02 결정) |
 
