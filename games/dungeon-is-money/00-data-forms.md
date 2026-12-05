@@ -1,6 +1,6 @@
 # 00 공통 폼 (데이터 규약)
 
-> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영. 위협 필드·모듈·트리거·숨구멍 추가). 2026-12-05: Actor에 생물 종류 `type` 추가, Species와 Background 폼(4.2절) 추가 · 상위 문서: [README](README.md)
+> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영. 위협 필드·모듈·트리거·숨구멍 추가). 2026-12-05: Actor에 생물 종류 `type` 추가, Species와 Background 폼(4.2절) 추가, RoadEvent 폼(19장) 추가 · 상위 문서: [README](README.md)
 
 ## 1. 목적과 원칙
 
@@ -27,6 +27,7 @@ Material, Status, Reaction      물리 상호작용
 Verb, Request, Lie, Crime       플레이어 상호작용과 자유도
 Room, Tunnel, Group             던전 생성
 QuestTemplate, StoryArc, Clue   의뢰와 이야기
+RoadEvent                       마차 길 사건 (19장)
 Constants                       전역 수치
 ```
 
@@ -710,6 +711,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | dungeon | `sections: 2`, `section_depths`, `rooms_per_section`, `groups_per_section`, `traps_per_section`, `trap_hide_dc`(깊이 구간별), `mimics_per_band`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, section_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
+| road | `event_chance: 0.5`, `stack_chance: 0.2`, `first_expedition_free: true`, `start_after_s`, `end_tail_s`, `max_s: 75`, `cargo_min_cp: 500`, 사건마다 묶음 `bandits`, `checkpoint`, `stranger`, `wolves`, `race`, `wheel`, `driver` (16 길 사건 문서, 2026-12-05 초기값) |
 | meta | `currency: guild_tally`, `earn_base: 2`, `earn_per_expedition: 3` (조합 패, 02 캐릭터 문서 1.4절, 2026-12-05 초기값) |
 | species | `darkvision_m: 3`, `darkvision_fade_m: 2`, `tremorsense_m: 18`, `tremorsense_s: 60` (02 캐릭터 문서 1.1절, 2026-12-05 초기값) |
 | progression | `xp_by_cr`, `max_level: 10`, `xp_levels: {2: 600, 3: 1500, 4: 2300, 5: 7800, 6: 14600, 7: 21400, 8: 27400, 9: 33400, 10: 39400}`, `combat_xp_div: 4`, `subclass_card_levels: [3, 5, 7, 9]`, `cards_offered: 3`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.30` |
@@ -760,7 +762,46 @@ data/
   objects.yaml  traps.yaml  rooms.yaml  tunnels.yaml  groups.yaml
   verbs.yaml  requests.yaml  lies.yaml  crimes.yaml
   dialogues/  quests.yaml  stories.yaml  clues.yaml
+  road_events.yaml
 ```
 
 - 빌드할 때 검사한다: 없는 id 참조, 빠진 필수 필드, 문자열 키 누락, 수식 오류. 하나라도 있으면 빌드가 실패한다.
 - 엔진은 Godot이다. 빌드할 때 YAML을 JSON으로 바꾸고, 게임은 그 JSON을 GDScript 데이터 클래스로 읽는다(12 사운드와 기술 문서 2.3절).
+
+## 19. RoadEvent (길 사건, 2026-12-05)
+
+마을과 굴 사이 마차 길에서 일어나는 사건(16 길 사건 문서)이다. 길 하나를 달릴 때 Constants `road.event_chance`로 사건이 생길지 정하고, 생기면 그 길에서 일어날 수 있는 사건 가운데 가중치로 하나를 고른다. 사건 하나하나의 시간 수치는 Constants `road`에 둔다.
+
+| 필드 | 형식 | 설명 |
+|------|------|------|
+| id, name | id, 문자열 키 | |
+| legs | `out` / `back` 목록 | 일어나는 길. `out`은 마을 → 굴, `back`은 굴 → 마을(밤) |
+| weight | {길: 수} | 길마다 기본 가중치. `legs`에 없는 길은 쓸 수 없다 |
+| weight_add | {by, per, max} 목록 (선택) | `by`의 값이 `per` 늘 때마다 +1, 최대 `max`. `by`: `cargo_cp`(짐칸 짐 값), `cargo_lb`(짐칸 짐 무게), `notoriety_tier`(악명 단계 0~4) |
+| requires | `bed_cargo` / `rivals_today` 목록 (선택) | `bed_cargo`: 짐칸 짐이 `road.cargo_min_cp` 이상. `rivals_today`: 이번 원정에 경쟁 파티가 같은 굴에 들어온다(08 던전 문서 11장) |
+| stacks | 참/거짓 | 다른 사건에 겹칠 수 있다(마부 사고) |
+| weapons | 참/거짓 | 사건 동안 짐칸의 무기 잠금(15 §3.1-1)이 풀린다 |
+| outcomes | {id, weight, legs, min_expedition, stack_only} 목록 (선택) | 사건이 시작될 때 호스트가 숨겨서 고르는 결과. `stack_only`는 겹칠 때만 나온다 |
+| cast | {actor, count, scaled, mount, min_level, outcome, legs} 목록 | 나오는 인물과 몬스터. `mount`는 타고 오는 Actor, `scaled`는 1~4인 마리 수 보정, `outcome`이나 `legs`를 적으면 그 결과나 그 길에서만 나온다 |
+| checks | {이름: Check} | 사건의 판정(9장). 사회 판정 DC는 05 자유도 문서 4장의 수식(`attitude_dc + request_mod` 등)을 쓴다 |
+| crime | Crime id (선택) | 사건이 낳는 범죄(검문 돌파 `run_checkpoint`) |
+| lines | {장면: 문자열 키 목록} | 장면마다 마부와 다른 인물의 대사. 목록에서 하나를 말한다 |
+
+- 검사기는 `weight`와 `outcomes`의 길이 `legs` 안에 있는지, `cast`의 `outcome`이 있는 결과인지 본다.
+
+```yaml
+- id: bandits
+  name: str.road_event.bandits.name
+  legs: [out, back]
+  weight: {out: 1, back: 3}
+  weight_add: [{by: cargo_cp, per: 2500, max: 4}]
+  requires: [bed_cargo]
+  weapons: true
+  cast:
+    - {actor: bandit, count: 4, scaled: true, mount: riding_horse}
+    - {actor: bandit_captain, count: 1, mount: riding_horse, min_level: 3}
+  checks:
+    back_off: {skill: intimidation, dc: attitude_dc + request_mod + strength_mod, roll_mode: player_roll}
+  lines:
+    start: [str.road.bandits.start_1, str.road.bandits.start_2]
+```
