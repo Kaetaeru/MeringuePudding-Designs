@@ -309,7 +309,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | roll_mode | 누가, 어떻게 | 쓰는 곳 |
 |-----------|-------------|--------|
-| player_roll | 플레이어가 고른 행동. 주사위가 보인다. | 기술 판정, 주문 시전, 사망 내성 |
+| player_roll | 플레이어가 고른 행동. 주사위가 보인다. | 기술 판정, 주문 시전 |
 | target_roll | 플레이어가 건 대결 판정에서 상대도 던진다. 주사위가 보인다. | 흥정, 의심하기 |
 | hidden_roll | 보이지 않게 굴린다. 결과는 대상의 반응으로 보인다. | 무기 전투, 피해를 받아서 굴리는 몬스터 자신의 특성(좀비의 끈기) |
 | passive | 주사위 없이 고정값으로 비교한다. | 집중 유지, 자동 감지, NPC가 거는 판정 |
@@ -338,7 +338,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 필드 | 형식 | 설명 |
 |------|------|------|
-| id | id | `burning`, `wet`, `oiled`, `poisoned`, `acid_coated`, `prone`, `grappled`, `restrained`, `paralyzed`, `frightened`, `incapacitated`, `stunned`, `dazed`, `slowed`, `invisible`, `blinded`, `deafened`, `hidden`, `engulfed`, `possessed`, `dying`, `stable`, `mummy_rot`, `max_hp_reduced`, `str_drained`, `attached`, `smothered` |
+| id | id | `burning`, `wet`, `oiled`, `poisoned`, `acid_coated`, `prone`, `grappled`, `restrained`, `paralyzed`, `frightened`, `incapacitated`, `stunned`, `dazed`, `slowed`, `invisible`, `blinded`, `deafened`, `hidden`, `engulfed`, `possessed`, `downed`, `mummy_rot`, `max_hp_reduced`, `str_drained`, `attached`, `smothered` |
 | duration_s | 초 / `until_removed` | |
 | immune_after_s | 초 (선택) | 풀린 뒤 다시 걸리지 않는 시간. 구울 마비는 `10` |
 | tick | {interval_s, effects} | |
@@ -642,7 +642,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 | 묶음 | 예 |
 |------|----|
-| time | `round_s: 6`, `dice_roll_s: 2.0`, `cast_s: 1.4`, `bonus_cast_s: 0.8`, `short_rest_s: 30`, `bleed_out_s: 30`, `stable_wake_s: 20`, `breath_s: 720` |
+| time | `round_s: 6`, `dice_roll_s: 2.0`, `cast_s: 1.4`, `bonus_cast_s: 0.8`, `short_rest_s: 30`, `death_save_s: 6`, `breath_s: 720` |
 | combat | `bounce_per_ac: 0.05`, `bounce_max: 0.75`, `crit_on: 20`, `damage_number_range: 15`, `walk_mps: 3`, `run_mps: 5`, `dex_speed_per_mod: 0.03`, `shorten_per_mod: 0.1`, `friendly_fire_default: 0.5` |
 | carry | `carry_mult: 15`, `light_hold_mult: 1`, `heavy_hold_mult: 5`, `drag_mult: 30`, `bulky_weight: 10` |
 | throw | `throw_table`, `charge_min: 0.4`, `charge_s: 1.0` |
@@ -660,7 +660,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 - `walk_mps`, `run_mps`, `dex_speed_per_mod`: 걷기 초당 3m, 달리기 초당 5m, DEX 보정 +1마다 3%(02 캐릭터 문서 2장). `short_rest_s`: 짧은 휴식 30초.
 - `shorten_per_mod`: 피할 수 없는 효과의 지속 시간이 관련 능력치 보정 +1마다 줄어드는 비율. 플레이어와 몬스터가 같이 쓴다(03 판정 문서 3.1절, 3.2절).
 - `friendly_fire_default`: 로비 설정 "아군 피해"의 기본값 50%. 고를 수 있는 값은 100 / 50 / 0%이고, 첫 원정부터 같다(04 전투 문서 10장).
-- `stable_wake_s`: 안정된 사람이 HP 1로 일어나기까지의 시간(03 판정 문서 5장).
+- `death_save_s`: 쓰러진 사람의 사망 내성이 저절로 굴러가는 간격(03 판정 문서 5장).
 - `patience` (2026-12-04, `wary_window_s`와 `wary_sheathed_bonus_s`를 바꾼다): `{drain_armed: 20, drain_sheathed: 10, approach_per_m: 10, draw_in_talk: 40, flank_per_s: 15, shout: 30, failed_check: 50, back_off_per_s: 15, gift: [40, 20, 10], gift_min_frac: 0.2, gift_small: 5, talk_mult: 0.25, outnumber_mult: [0.75, 1.25], weak_target_mult: 1.25, hands_up_total_s: 10, reset_m: 6, reset_s: 20}`(05 자유도 문서 5.3절, 5.5절).
 - `betray` (2026-12-04): `{downed: 0.3, rich_hand: 0.2, rich_hand_mult: 10, guide_trap: 0.25, tell_s: 2, grace_s: 30}`(탐욕 `greed`를 곱한다). `surrender: 0.5`, `follow_m: [6, 8]`, `toll_hint`, `rally_m: 30`, `search_s: 20`(05 자유도 문서 5.7~5.9절, 07 몬스터 도감 1.9절).
 - `talk_range`, `wary_talk_range`, `wary_trigger_range`: 대화 거리 3m, 경계 중인 몬스터와의 대화 거리 6m, 경계 공격 거리 1.5m(05 자유도 문서 2.1절, 5.3절, 07 몬스터 도감 1.4절).
