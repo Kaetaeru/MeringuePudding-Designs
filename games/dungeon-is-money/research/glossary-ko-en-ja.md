@@ -521,7 +521,7 @@
 | 쓰러짐 | Downed | ダウン | HP 0. 5e 気絶状態(Unconscious) 대신 게임 말 |
 | 안정 | Stable | 安定 |  |
 | 사망 | Dead | 死亡 |  |
-| 출혈 시간 | Bleed-out | 失血まで | 쓰러진 뒤 30초 |
+| 사망 내성 | Death save | 死亡セーヴ | 쓰러지면 6초마다 저절로 굴림 (출혈 시간은 없어짐, 2026-12-05) |
 | 최대 HP 감소 | Max HP Reduced | 最大HP減少 |  |
 | 능력치 감소 | Ability Drained | 能力値減少 |  |
 | 불붙음 | Burning | 炎上 |  |
@@ -1252,7 +1252,7 @@
 | 한국어 | English | 日本語 | 메모 |
 |--------|---------|--------|------|
 | 사망 내성 굴리기 | Roll Death Save | 死亡セーヴを振る |  |
-| 안정 · {sec}초 뒤 일어난다 | Stable · Up in {sec}s | 安定・{sec}秒後に起き上がる |  |
+| ~~안정 · {sec}초 뒤 일어난다~~ | ~~Stable · Up in {sec}s~~ | ~~安定・{sec}秒後に起き上がる~~ | 없어짐: 성공 3번이면 바로 일어남 (2026-12-05) |
 | 관전 중 · {name} | Spectating · {name} | 観戦中・{name} |  |
 | 다음 원정에 돌아온다 | Returns next expedition | 次の遠征で戻る |  |
 | 관전 중 · 다음 원정에 돌아옴 | Spectating · Back next expedition | 観戦中・次の遠征で復帰 | 파티 패널 |
