@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
-  <rect width="1200" height="760" fill="#0B0F14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 910" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <rect width="1200" height="910" fill="#0B0F14"/>
   <text x="40" y="56" fill="#E8E6E1" font-size="28" font-weight="700">던전은 돈이다 · 색 팔레트</text>
   <text x="40" y="88" fill="#9AA0A6" font-size="16">횃불과 차가운 어둠. 어둠 속에서 반짝이는 것은 모두 돈이거나, 미끼다.</text>
 
@@ -54,6 +54,13 @@
       <rect x="360" width="100" height="64" rx="8" fill="#F0A05A"/><text x="360" y="84" fill="#E8E6E1">4번 주황</text><text x="360" y="102" fill="#9AA0A6">#F0A05A</text>
       <rect x="480" width="100" height="64" rx="8" fill="#D8CFB8"/><text x="480" y="84" fill="#E8E6E1">NPC 뼈색</text><text x="480" y="102" fill="#9AA0A6">#D8CFB8</text>
       <rect x="600" width="100" height="64" rx="8" fill="#1A1A1A" stroke="#6B717B"/><text x="600" y="84" fill="#E8E6E1">몬스터 검정</text><text x="600" y="102" fill="#9AA0A6">#1A1A1A</text>
+    </g>
+    <text x="40" y="758" fill="#9AA0A6" font-size="16" font-weight="700">쇠와 낡은 참나무 (석조 문, 2026-12-05)</text>
+    <g transform="translate(40,770)">
+      <rect width="100" height="64" fill="#2A2623"/><text y="84" fill="#E8E6E1">검은 쇠</text><text y="102" fill="#9AA0A6">#2A2623</text>
+      <rect x="120" width="100" height="64" fill="#5C5650"/><text x="120" y="84" fill="#E8E6E1">닳은 쇠</text><text x="120" y="102" fill="#9AA0A6">#5C5650</text>
+      <rect x="240" width="100" height="64" fill="#5E5246"/><text x="240" y="84" fill="#E8E6E1">낡은 참나무</text><text x="240" y="102" fill="#9AA0A6">#5E5246</text>
+      <rect x="360" width="100" height="64" fill="#3F362E"/><text x="360" y="84" fill="#E8E6E1">낡은 참나무 어두움</text><text x="360" y="102" fill="#9AA0A6">#3F362E</text>
     </g>
   </g>
 </svg>
