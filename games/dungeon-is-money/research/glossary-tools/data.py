@@ -1146,3 +1146,39 @@ vo.kobold_trade|"산다. 판다. 싸게 안 판다."|"Buy. Sell. No cheap sellin
 vo.kobold_bribed|"좋은 쇠. 저쪽 바닥 밟지 마."|"Good iron. Don't step on that floor."|「いい鉄。あっちの床、踏むな。」|
 vo.goblin_share|"숨에게 몫을 줘야 해. 안 주면 숨이 우리를 가져가."|"The Breath gets its share. If not, the Breath takes us."|「息に分け前をやる。やらないと、息がおれたちを持っていく。」|단서 5
 """)
+sec(H8, "8.11 캐릭터 만들기, 해금, 마차와 길, 전원 기절 (2026-12-05 추가)", """
+cc.title|캐릭터 만들기|Character Creation|キャラクター作成|런 시작 화면 (13 §9.1). 직업, 종족, 배경 순서
+cc.class|직업|Class|クラス|
+cc.species|종족|Species|種族|SRD 5.2는 race 대신 species를 쓴다
+cc.background|배경|Background|背景|
+cc.origin_feat|출신 재주|Origin Feat|出自の特技?|SRD 5.2 새 용어. 게임 문자열과 같다
+species.human|인간|Human|人間|
+species.dwarf|드워프|Dwarf|ドワーフ|
+species.halfling|하플링|Halfling|ハーフリング|
+background.acolyte|시종|Acolyte|侍祭|
+background.criminal|범죄자|Criminal|犯罪者|
+background.sage|학자|Sage|賢者|
+background.soldier|병사|Soldier|兵士|
+feature.darkvision|암시야|Darkvision|暗視|이 게임은 3m 안 흐린 흑백 (02 §1.1). 상점 글은 "sees 3 m in grayscale"로 풀어 쓴다
+meta.unlock|해금|Unlock|解放|
+meta.locked|잠김|Locked|ロック中|
+meta.challenge|도전 과제|Challenge|チャレンジ?|해금 조건을 말한다. Steam 도전 과제(Achievement, 実績)와 섞지 않는다
+meta.guild_tally|조합 패|Guild Tally (복수 Guild Tallies)|組合の割符?|하르그 갱 광부 조합의 쪼갠 나무 품삯 패, 메타 화폐 (02 §1.4). JA 割符는 쪼개어 나눠 갖는 증표라 뜻이 맞다. UI가 좁으면 割符만. 대안 組合札?. EN 주의: 정산(Tally, 9장 3번)과 단어가 겹친다. 바꾸면 Wage Tally 또는 Tally Stick. 게임 문자열은 Guild Tally와 組合の割符를 쓴다
+wagon.wagon|마차|the Wagon|荷馬車|덮개 짐마차, 파티의 로비 (15 §3.1)
+wagon.bed|짐칸|Cargo Bed|荷台|게임 문자열과 같다
+wagon.driver|마부|the Driver|御者|게임 문자열과 같다
+wagon.thumbs_up|따봉 (레디)|Thumbs-up|サムズアップ?|상점 글은 풀어 쓴다: 親指を立てる
+wagon.guard|짐칸 지킴이|Wagon Guard|荷台の番?|굴 입구 공터에 남는 사람
+road.event|길 사건|Road Event|道中の出来事?|KO 이름부터 가안. 15 §3.1에 아직 없다(2026-12-05). 아래 일곱 줄도 같다
+road.bandits|산적|Bandits|山賊|
+road.checkpoint|남작의 검문소|the Baron's Checkpoint|男爵の検問所|
+road.stranger|다친 나그네|Wounded Stranger|傷ついた旅人?|
+road.wolves|늑대 떼|Wolves|狼の群れ|
+road.race|경주|Race|競走?|상대(다른 파티의 마차 등)는 문서 대기
+road.lost_wheel|빠진 바퀴|Lost Wheel|外れた車輪?|
+road.driver_accident|마부의 사고|the Driver's Accident|御者の事故?|
+down.all_down|전원 기절|All Down|全員気絶?|굴 안의 산 사람이 모두 동시에 쓰러짐 (15 §3.1-7)
+down.hours_later|몇 시간 뒤|Hours later|数時間後|게임 문자열 str.scene.hours_later와 같다
+npc.barons_men|남작의 사람들|the Baron's Men|男爵の手下?|전원 기절과 전멸 장면에서 몸과 짐을 거둬 가는 사람들. 대안 男爵の配下?
+fee.rescue|구출비|Rescue Fee|救出料?|전원 기절 때 죽은 사람마다 1인 입장료 (15 §3.1-7, 초기값)
+""")
