@@ -1,6 +1,6 @@
 # 00 공통 폼 (데이터 규약)
 
-> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영. 위협 필드·모듈·트리거·숨구멍 추가) · 상위 문서: [README](README.md)
+> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영. 위협 필드·모듈·트리거·숨구멍 추가). 2026-12-05: Actor에 생물 종류 `type` 추가 · 상위 문서: [README](README.md)
 
 ## 1. 목적과 원칙
 
@@ -71,6 +71,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | 필드 | 형식 | 설명 |
 |------|------|------|
 | control | `player` / `npc` / `monster` | |
+| type | `humanoid` / `beast` / `undead` / `construct` / `dragon` / `monstrosity` / `ooze` / `fiend` / `aberration` / `elemental` / `plant` / `giant` / `fey` / `celestial` | 생물 종류(2026-12-05 추가). SRD 몬스터는 SRD 5.2 값을 쓴다(고블린은 `fey`, 코볼드는 `dragon`). 이 게임이 만든 생물은 07 몬스터 도감의 설명을 따른다(장산범은 `beast`). 플레이어와 NPC 인물은 `humanoid`. 주문과 기술의 대상 조건이 이 값을 본다(인간형 속박은 `humanoid`만, 02 캐릭터 문서 8.2절) |
 | abilities | {str, dex, con, int, wis, cha} | |
 | level, class | 정수, Class id (선택) | 플레이어와 클래스 NPC |
 | cr | 문자열 (선택) | 몬스터 도전 등급 |
@@ -108,6 +109,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 - id: goblin_warrior
   kind: actor
   control: monster
+  type: fey
   material: flesh
   cr: "1/4"
   hp: 10
