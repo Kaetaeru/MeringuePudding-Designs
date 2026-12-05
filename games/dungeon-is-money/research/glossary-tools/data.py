@@ -106,6 +106,7 @@ H2 = "2. 인물·세력"
 sec(H2, "2.1 세력", """
 faction.pendel|펜델 남작가|House Pendel|ペンデル男爵家|
 faction.silver_scale|은저울 조합|the Silver Scale Guild|銀天秤組合|대안 銀秤ギルド
+faction.miners_guild|광부 조합|the Miners' Guild|鉱夫組合|하르그 갱 광부 조합(the Harg Miners' Guild, ハルグ鉱夫組合). 골드러시 전부터 있던 광부 형제회. 짐꾼을 보내고 조합 패와 그 장부를 쥔다(01 6장, 2026-12-05). 상인 조합인 은저울 조합과 다르다. 대안 坑夫組合
 faction.guard|경비대|the Baron's Guard|衛兵隊|
 faction.prospectors|탐광꾼과 모험가|prospectors and adventurers|山師と冒険者|JA 山師는 탐광꾼이자 사기꾼이라는 뜻도 있어 세계관과 맞는다
 faction.red_hammers|붉은 망치단|the Red Hammers|赤槌団|경쟁 파티. 대안 赤いハンマー団
@@ -128,7 +129,6 @@ npc.sera|세라|Sera|セラ|붉은 망치단
 npc.dominik|도미닉|Dominik|ドミニク|붉은 망치단
 npc.karl|카를|Karl|カール|경비(원칙주의)
 npc.lutz|루츠|Lutz|ルッツ|경비(뇌물 좋아함)
-npc.peter|페터|Peter|ペーター|관문지기, 남작의 세리. 독일식 이름이라 JA ペーター
 npc.agnes|아그네스|Agnes|アグネス|베스 신전 사제
 npc.weighmaster|조합 저울잡이|the Weighmaster|秤番|이름 없는 매입소 주인
 """)
@@ -140,7 +140,6 @@ role.antiquarian|골동품상|Antiquarian|骨董商|
 role.clerk|서기|Clerk|書記|
 role.quest_giver|의뢰인|Quest Giver|依頼人|스팀 초안이 quest giver
 role.guard|경비|Guard|衛兵|
-role.gatekeeper|관문지기|Gatekeeper|関守|JA 関守 = 관문지기 옛말. 쉬운 대안 門番
 role.tax_collector|세리|Tax Collector|徴税吏|
 role.priest|사제|Priest|司祭|
 role.drunk|취객|Drunk|酔っ払い|
