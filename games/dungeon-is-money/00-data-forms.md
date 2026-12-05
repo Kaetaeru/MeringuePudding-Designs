@@ -96,7 +96,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | bribe_mult | 배율 | 뇌물 기준가에 곱한다. 루츠는 `0.5`, 송장 창고 언데드는 `10`, 악마의 항문 드래곤은 `80` |
 | behavior | Behavior id | 5장 |
 | dialogue | Dialogue id | 14장 |
-| voice | `human_m` / `human_f` / `goblin` / `kobold` / `undead` / `dragon` / `none` | 웅얼거림 목소리 종류. NPC의 말은 이 웅얼거림과 자막뿐이고 녹음 대사는 없다(2026-12-02 결정). 인물마다 음높이와 빠르기를 따로 둔다. `undead`는 협상할 수 있는 언데드와 아우렌 왕, `dragon`은 영 레드 드래곤(07 몬스터 도감 12.6절, 13.7절) |
+| voice | `human_m` / `human_f` / `goblin` / `kobold` / `undead` / `dragon` / `none` | 목소리 종류. NPC와 몬스터의 대사는 모두 영어 TTS 목소리와 자막이다(05 자유도 문서 2.3절, 2026-12-05 웅얼거림을 뺐다). 이름 있는 인물은 자기 목소리를 쓰고, 이름 없는 인물은 이 종류의 목소리를 쓴다. `undead`는 협상할 수 있는 언데드와 아우렌 왕, `dragon`은 영 레드 드래곤(07 몬스터 도감 12.6절, 13.7절) |
 | witness_role | `exiler` / `guard` / `caller` / `reporter` / `none` | 05 자유도 문서 6.3절 |
 | merchant | Merchant id (선택) | 사고파는 인물 |
 | hire | {does} (선택) | 고용할 수 있는 동료. 여관에서 원정 한 번씩 고용한다. 고용할 때 내는 돈은 없고, 품삯은 정산 때 매입소 판매액에서 Constants `hire_share`만큼 빠진다. `does`는 해 주는 일(`help`, `first_aid`, `carry`). 종류는 09 여관과 NPC 문서 7장에 있다. |
@@ -262,7 +262,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | light_seek | sight_m, pick, speeds | 빛만 보고 `pick: brightest`인 빛으로 간다. 사람과 소리는 감지하지 않는다 | 클로커 |
 | snuff | telegraph_s, on_holder, linger_s | 빛을 덮어 끈다. 든 사람이 있으면 `on_holder`(클로커 `down`, HP 0) | 클로커 |
 | flame_lean | radius_m | 주변 불꽃을 자기 쪽으로 기울인다(연출과 단서, 14 아트 디렉션 문서 7.8절) | 클로커 |
-| hush_on_threat | radius_m, crouch_s | 위협이 가까우면 웅얼거림을 멈추고 쪼그려 앉는다 | 고블린, 코볼드 |
+| hush_on_threat | radius_m, crouch_s | 위협이 가까우면 혼잣말을 멈추고 쪼그려 앉는다 | 고블린, 코볼드 |
 
 ```yaml
 - id: goblin_pack
