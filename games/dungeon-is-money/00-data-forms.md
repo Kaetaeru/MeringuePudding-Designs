@@ -180,6 +180,21 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 - Feature에 두 필드를 더한다. `origin_feat: true`는 출신 재주(배경과 인간의 다재다능이 고를 수 있는 것)다. `spells`는 주문을 주는 재주다: `{list, ability, cantrips: {pick, from}, level1: {pick, from}, free_cast, recommended}`. `from`은 Spell id 목록이다. Spell에는 `lists`(그 주문이 있는 SRD 주문 목록, `cleric` / `wizard`)를 둔다. 비우면 `cleric`이다. 검사기는 `from`의 주문이 그 목록과 레벨(소마법 0, 1레벨 1)에 맞는지 본다.
 - 수치(암시야 거리, 진동 감지 반경과 시간)는 Constants `species`에 둔다.
+- **Unlock (2026-12-05, 02 캐릭터 문서 1.4절):** 잠긴 종족과 배경을 여는 방법. Unlock 표에 없는 종족과 배경은 처음부터 열려 있다.
+
+| 필드 | 형식 | 설명 |
+|------|------|------|
+| id | id | |
+| unlocks | Species id 또는 Background id | 여는 것 |
+| kind | `currency` / `challenge` | 조합 패로 사기, 도전 과제 |
+| cost | 정수 (`currency`) | 조합 패 수 |
+| condition | {counter, target} (`challenge`) | `counter`는 메타 저장의 누적 횟수 이름(Subclass `unlock`과 같은 방식) |
+| desc | 문자열 키 (`challenge`) | 화면에 보이는 과제 한 줄 |
+
+```yaml
+- {id: unlock_dwarf, unlocks: dwarf, kind: challenge, condition: {counter: lower_mine_returns, target: 2}, desc: str.unlock.dwarf.desc}
+- {id: unlock_halfling, unlocks: halfling, kind: currency, cost: 60}
+```
 
 ```yaml
 - id: dwarf
@@ -695,6 +710,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | dungeon | `sections: 2`, `section_depths`, `rooms_per_section`, `groups_per_section`, `traps_per_section`, `trap_hide_dc`(깊이 구간별), `mimics_per_band`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, section_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
+| meta | `currency: guild_tally`, `earn_base: 2`, `earn_per_expedition: 3` (조합 패, 02 캐릭터 문서 1.4절, 2026-12-05 초기값) |
 | species | `darkvision_m: 3`, `darkvision_fade_m: 2`, `tremorsense_m: 18`, `tremorsense_s: 60` (02 캐릭터 문서 1.1절, 2026-12-05 초기값) |
 | progression | `xp_by_cr`, `max_level: 10`, `xp_levels: {2: 600, 3: 1500, 4: 2300, 5: 7800, 6: 14600, 7: 21400, 8: 27400, 9: 33400, 10: 39400}`, `combat_xp_div: 4`, `subclass_card_levels: [3, 5, 7, 9]`, `cards_offered: 3`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.30` |
 
@@ -739,7 +755,7 @@ data/
   strings/ko.yaml
   materials.yaml  statuses.yaml  reactions.yaml
   actors/  players.yaml  townsfolk.yaml  goblins.yaml  undead.yaml ...
-  behaviors.yaml  attacks.yaml  features.yaml  spells.yaml  classes.yaml  species.yaml  backgrounds.yaml
+  behaviors.yaml  attacks.yaml  features.yaml  spells.yaml  classes.yaml  species.yaml  backgrounds.yaml  unlocks.yaml
   items/   metal.yaml  relic.yaml ...
   objects.yaml  traps.yaml  rooms.yaml  tunnels.yaml  groups.yaml
   verbs.yaml  requests.yaml  lies.yaml  crimes.yaml
