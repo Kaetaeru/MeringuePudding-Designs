@@ -1,6 +1,6 @@
 # 00 공통 폼 (데이터 규약)
 
-> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영. 위협 필드·모듈·트리거·숨구멍 추가). 2026-12-05: Actor에 생물 종류 `type` 추가 · 상위 문서: [README](README.md)
+> 범위: 모든 문서 · 상태: 완료 (2026-12-02, 경제 시뮬레이션 v2 수치 반영. 고용 동료 품삯과 새 XP 표 반영. 위협 필드·모듈·트리거·숨구멍 추가). 2026-12-05: Actor에 생물 종류 `type` 추가, Species와 Background 폼(4.2절) 추가 · 상위 문서: [README](README.md)
 
 ## 1. 목적과 원칙
 
@@ -15,6 +15,7 @@
 ```
 Entity (모든 존재의 바탕)
  ├─ Actor (플레이어, NPC, 몬스터) ── Behavior, Dialogue, Attack, Feature
+ │    └─ 플레이어: Class, Species, Background (4.1절, 4.2절)
  ├─ Item (물건) ── Weapon, Armor 블록
  └─ WorldObject (문, 상자, 기둥 등)
 
@@ -156,6 +157,48 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
     - {card: gatekeeper, min_level: 5}
     - {card: prop_up, min_level: 7}
   unlock: {default: false, counter: fighter_bulky_returns, target: 10}
+```
+
+### 4.2 Species와 Background (2026-12-05)
+
+종족과 배경(02 캐릭터 문서 1.1~1.3절)도 데이터다. 종족 특성과 출신 재주는 모두 Feature로 적는다. 캐릭터 만들기 화면(13 UI 문서 9.1절)이 이 두 표를 읽는다.
+
+| 폼 | 필드 | 형식 | 설명 |
+|----|------|------|------|
+| Species | `id`, `name`, `desc` | id, 문자열 키 | |
+| Species | `size` | `small` / `medium` | Entity `size`에 들어간다. 몬스터의 밀치기·붙잡기 크기 조건이 이 값을 본다 |
+| Species | `speed` | 배율 (플레이어 걷기 = 1) | Actor `speed`와 같다. MVP 세 종족은 모두 1.0(SRD 30피트) |
+| Species | `height_m`, `eye_m`, `crouch_eye_m` | m | 몸 높이, 선 채와 앉은 채의 눈(카메라) 높이 |
+| Species | `traits` | Feature id 목록 | 종족 특성 |
+| Species | `model` | 문자열 | 몸 모델 열쇠. 직업 외모를 이 몸에 입힌다 |
+| Background | `id`, `name`, `desc` | id, 문자열 키 | |
+| Background | `abilities` | 능력치 셋 | 능력치 증가를 받는 셋. 서로 달라야 한다 |
+| Background | `skills` | Skill id 둘 | |
+| Background | `tool` | `thieves_tools` / `calligraphers_supplies` / `dice_set` | 도구 숙련 |
+| Background | `feat` | Feature id | 출신 재주. 가리키는 Feature는 `origin_feat: true`여야 한다 |
+| Background | `items` | Item id 목록 (선택) | 시작할 때 가방에 넣어 주는 것. 이미 있으면 주지 않는다. 범죄자의 도둑 도구 하나뿐이다 |
+
+- Feature에 두 필드를 더한다. `origin_feat: true`는 출신 재주(배경과 인간의 다재다능이 고를 수 있는 것)다. `spells`는 주문을 주는 재주다: `{list, ability, cantrips: {pick, from}, level1: {pick, from}, free_cast, recommended}`. `from`은 Spell id 목록이다. Spell에는 `lists`(그 주문이 있는 SRD 주문 목록, `cleric` / `wizard`)를 둔다. 비우면 `cleric`이다. 검사기는 `from`의 주문이 그 목록과 레벨(소마법 0, 1레벨 1)에 맞는지 본다.
+- 수치(암시야 거리, 진동 감지 반경과 시간)는 Constants `species`에 둔다.
+
+```yaml
+- id: dwarf
+  name: str.species.dwarf.name
+  desc: str.species.dwarf.desc
+  size: medium
+  speed: 1.0
+  height_m: 1.35
+  eye_m: 1.2
+  crouch_eye_m: 0.75
+  traits: [darkvision, dwarven_resilience, dwarven_toughness, stonecunning]
+  model: dwarf
+
+- id: soldier
+  name: str.background.soldier.name
+  abilities: [str, dex, con]
+  skills: [athletics, intimidation]
+  tool: dice_set
+  feat: savage_attacker
 ```
 
 ## 5. Behavior (NPC와 몬스터의 행동)
@@ -652,6 +695,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | dungeon | `sections: 2`, `section_depths`, `rooms_per_section`, `groups_per_section`, `traps_per_section`, `trap_hide_dc`(깊이 구간별), `mimics_per_band`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, section_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
+| species | `darkvision_m: 3`, `darkvision_fade_m: 2`, `tremorsense_m: 18`, `tremorsense_s: 60` (02 캐릭터 문서 1.1절, 2026-12-05 초기값) |
 | progression | `xp_by_cr`, `max_level: 10`, `xp_levels: {2: 600, 3: 1500, 4: 2300, 5: 7800, 6: 14600, 7: 21400, 8: 27400, 9: 33400, 10: 39400}`, `combat_xp_div: 4`, `subclass_card_levels: [3, 5, 7, 9]`, `cards_offered: 3`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.30` |
 
 - 던전 키 (2026-12-05, 08 던전 문서 2.5절 모듈식): 층은 없다. 단마다 값은 `*_per_section`(1 윗갱, 2 아랫갱), 깊이 구간마다 값은 `*_per_band`, `bands`(1~3)로 쓴다. 검사기는 `*_per_floor`와 `floors`를 거부한다.
@@ -695,7 +739,7 @@ data/
   strings/ko.yaml
   materials.yaml  statuses.yaml  reactions.yaml
   actors/  players.yaml  townsfolk.yaml  goblins.yaml  undead.yaml ...
-  behaviors.yaml  attacks.yaml  features.yaml  spells.yaml  classes.yaml
+  behaviors.yaml  attacks.yaml  features.yaml  spells.yaml  classes.yaml  species.yaml  backgrounds.yaml
   items/   metal.yaml  relic.yaml ...
   objects.yaml  traps.yaml  rooms.yaml  tunnels.yaml  groups.yaml
   verbs.yaml  requests.yaml  lies.yaml  crimes.yaml
