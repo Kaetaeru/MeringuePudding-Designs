@@ -96,7 +96,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | bribe_mult | 배율 | 뇌물 기준가에 곱한다. 루츠는 `0.5`, 송장 창고 언데드는 `10`, 악마의 항문 드래곤은 `80` |
 | behavior | Behavior id | 5장 |
 | dialogue | Dialogue id | 14장 |
-| voice | `human_m` / `human_f` / `goblin` / `kobold` / `undead` / `dragon` / `none` | 목소리 종류. NPC와 몬스터의 대사는 모두 영어 TTS 목소리와 자막이다(05 자유도 문서 2.3절, 2026-12-05 웅얼거림을 뺐다). 이름 있는 인물은 자기 목소리를 쓰고, 이름 없는 인물은 이 종류의 목소리를 쓴다. `undead`는 협상할 수 있는 언데드와 아우렌 왕, `dragon`은 영 레드 드래곤(07 몬스터 도감 12.6절, 13.7절) |
+| voice | `human_m` / `human_f` / `goblin` / `kobold` / `undead` / `dragon` / `none` | 목소리 종류. NPC와 몬스터의 대사는 모두 웅얼거림 목소리와 자막이다(05 자유도 문서 2.3절, 2026-12-06 TTS를 빼고 웅얼거림으로 되돌렸다). 이름 있는 인물은 자기 목소리를 쓰고, 이름 없는 인물은 이 종류의 목소리를 쓴다. `undead`는 협상할 수 있는 언데드와 아우렌 왕, `dragon`은 영 레드 드래곤(07 몬스터 도감 12.6절, 13.7절) |
 | witness_role | `guard` / `caller` / `reporter` / `none` | 05 자유도 문서 6.3절 |
 | courage | `coward` / `watcher` / `brave` (선택) | 시민의 용기(05 자유도 문서 6.9.2절, 2026-12-05). 비우면 런 시드와 이름으로 정한다(Constants `courage.weights`) |
 | merchant | Merchant id (선택) | 사고파는 인물 |
