@@ -711,7 +711,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | dungeon | `sections: 2`, `section_depths`, `rooms_per_section`, `groups_per_section`, `traps_per_section`, `trap_hide_dc`(깊이 구간별), `mimics_per_band`, `trap_damage_cap: 0.6` |
 | party | `party_scale: {count: {1: 0.25, 2: 0.5, 3: 0.75, 4: 1.0}, hp: {1: 0.35, 2: 0.6, 3: 0.8, 4: 1.0}, damage: {1: 0.4, 2: 0.65, 3: 0.85, 4: 1.0}, section_value: {1: 0.3, 2: 0.55, 3: 0.8, 4: 1.0}}` |
 | threat | `threat_kill_xp: 150`, `torch_light_s: 3`, `torch_light_from_fire_s: 1`, `voice_clip_keep: 20`, `perception_hint: 12` |
-| road | `event_chance: 0.5`, `stack_chance: 0.2`, `first_expedition_free: true`, `start_after_s`, `end_tail_s`, `max_s: 75`, `cargo_min_cp: 500`, 사건마다 묶음 `bandits`, `checkpoint`, `stranger`, `wolves`, `race`, `wheel`, `driver` (16 길 사건 문서, 2026-12-05 초기값) |
+| road | `event_chance: 0.5`, `stack_chance: 0.2`, `first_expedition_free: true`, `start_after_s`, `end_tail_s`, `max_s: 75`, `cargo_min_cp: 500`, 사건마다 묶음 `bandits`, `checkpoint`, `stranger`, `race`, `wheel`, `driver` (16 길 사건 문서, 2026-12-05 초기값) |
 | meta | `currency: guild_tally`, `earn_base: 2`, `earn_per_expedition: 3` (조합 패, 02 캐릭터 문서 1.4절, 2026-12-05 초기값) |
 | species | `darkvision_m: 3`, `darkvision_fade_m: 2`, `tremorsense_m: 18`, `tremorsense_s: 60` (02 캐릭터 문서 1.1절, 2026-12-05 초기값) |
 | progression | `xp_by_cr`, `max_level: 10`, `xp_levels: {2: 600, 3: 1500, 4: 2300, 5: 7800, 6: 14600, 7: 21400, 8: 27400, 9: 33400, 10: 39400}`, `combat_xp_div: 4`, `subclass_card_levels: [3, 5, 7, 9]`, `cards_offered: 3`, `milestone_xp`, `credit_window_s: 10`, `fee_raise: 0.30` |
