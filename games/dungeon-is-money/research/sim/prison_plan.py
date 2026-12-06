@@ -161,8 +161,18 @@ MORE = {
 }
 for _k, _v in MORE.items():
     ROOMS[_k][5].extend(_v)
-LINKS = {"door": 0.60, "bars": 0.18, "crack": 0.14, "hatch": 0.08}
-SIZES = {1: (5, 3), 2: (4, 4), 3: (6, 3), 4: (5, 4)}
+LINKS = {"door": 0.35, "bars": 0.27, "crack": 0.23, "hatch": 0.15}  # 방과 방 사이
+HALL_LINKS = {"door": 0.80, "bars": 0.12, "crack": 0.05, "hatch": 0.03}  # 방과 통로 사이
+SIZES = {1: (5, 4), 2: (7, 3), 3: (6, 4), 4: (7, 4)}
+HALLS = {1: 5, 2: 5, 3: 6, 4: 7}  # 통로 칸. 통로끼리는 문 없이 트여 있다
+
+
+def is_hall(k):
+    return k.startswith("hall")
+
+
+def label(k):
+    return "통로" if is_hall(k) else ROOMS[k][0]
 
 
 def size(r):
@@ -238,7 +248,7 @@ def pack(players, rng):
     """직사각형 격자를 방으로 빈칸 없이 채운다. 실패하면 None."""
     W, H = SIZES[players]
     fixed = [k for k, r in ROOMS.items() if r[4]]
-    left = W * H - sum(ROOMS[k][1] * ROOMS[k][2] for k in fixed)
+    left = W * H - HALLS[players] - sum(ROOMS[k][1] * ROOMS[k][2] for k in fixed)
     pool = [k for k, r in ROOMS.items() if not r[4]]
     rng.shuffle(pool)
     chosen = []
@@ -272,13 +282,35 @@ def pack(players, rng):
     ones = [k for k in order if k not in big]
     free = [(x, y) for x in range(W) for y in range(H) if (x, y) not in grid]
     rng.shuffle(free)
-    edge = [c for c in free if c[1] == H - 1]  # 입구는 아래쪽 변
+    near = lambda c: [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+    edge = [c for c in free if c[1] == H - 1 and any(n in free for n in near(c))]  # 입구는 아래쪽 변
     if not edge:
         return None
     g = rng.choice(edge)
     free.remove(g)
     ones.remove("gate")
-    for k, c in zip(["gate"] + ones, [g] + free):
+    place["gate"], grid[g] = (*g, 1, 1), "gate"
+    # 통로: 정문 옆에서 자라는 한 덩어리. 2x2로 뭉치지 않고, 아직 통로에 닿지 않은 칸을 많이 만나는 쪽으로 간다
+    halls = []
+    served = set()
+    while len(halls) < HALLS[players]:
+        opts = []
+        for c in free:
+            if not any(n in halls for n in near(c)) and (halls or g not in near(c)):
+                continue
+            if any(all((c[0] + i, c[1] + j) in halls or (i, j) == (0, 0) for i in (0, sx) for j in (0, sy)) for sx in (1, -1) for sy in (1, -1)):
+                continue
+            new = {grid.get(n, n) for n in near(c) if 0 <= n[0] < W and 0 <= n[1] < H} - served - set(halls)
+            opts.append((len(new) + rng.random(), c, new))
+        if not opts:
+            return None
+        _, c, new = max(opts)
+        halls.append(c)
+        free.remove(c)
+        served |= new
+    for i, c in enumerate(halls):
+        place[f"hall{i}"], grid[c] = (*c, 1, 1), f"hall{i}"
+    for k, c in zip(ones, free):
         place[k] = (*c, 1, 1)
         grid[c] = k
     pairs = {}
@@ -290,7 +322,9 @@ def pack(players, rng):
     links = {}
     for p, es in pairs.items():
         e = rng.choice(es)
-        kind = rng.choices(list(LINKS), LINKS.values())[0]
+        n = sum(map(is_hall, p))
+        table = HALL_LINKS if n else LINKS
+        kind = "open" if n == 2 else rng.choices(list(table), table.values())[0]
         links[p] = (kind, e)
     # 문만으로 모두 이어지게, 방마다 문이 둘 이상이 되게 바꾼다
     keys = list(links)
@@ -304,38 +338,58 @@ def pack(players, rng):
                 v = par[v]
             return v
         for (a, b), (k, _) in links.items():
-            if k == "door":
+            if k in ("door", "open"):
                 par[f(a)] = f(b)
         return f
+    keys.sort(key=lambda p: -sum(map(is_hall, p)))  # 통로에 닿는 방은 통로로 먼저 잇는다
     for a, b in keys:
         f = comp()
         if f(a) != f(b):
             links[(a, b)] = ("door", links[(a, b)][1])
     for room in place:
+        if is_hall(room):
+            continue
         mine = [p for p in keys if room in p]
         while sum(links[p][0] == "door" for p in mine) < min(2, len(mine)):
             p = rng.choice([p for p in mine if links[p][0] != "door"])
             links[p] = ("door", links[p][1])
 
     def steps(src):
+        """문을 몇 번 지나나. 통로끼리 트인 곳은 세지 않는다."""
         d, dq = {src: 0}, deque([src])
         while dq:
             v = dq.popleft()
             for (a, b), (k, _) in links.items():
-                if k == "door" and v in (a, b):
-                    o = b if v == a else a
-                    if o not in d:
-                        d[o] = d[v] + 1
+                if k in ("door", "open") and v in (a, b):
+                    o, n = (b if v == a else a), d[v] + (k == "door")
+                    if n < d.get(o, 99):
+                        d[o] = n
                         dq.append(o)
         return d
+
+    def cells_from(src):
+        d, dq = {src: 0}, deque([src])
+        while dq:
+            v = dq.popleft()
+            for (a, b), (k, _) in links.items():
+                if k in ("door", "open") and v in (a, b) and (b if v == a else a) not in d:
+                    d[b if v == a else a] = d[v] + 1
+                    dq.append(b if v == a else a)
+        return d
     dg, dv = steps("gate"), steps("vault")
-    if not 2 <= dg["vault"] <= 3 or dv["warden"] < 2 or max(dg.values()) > 6:
+    far = max(cells_from("gate").values())
+    rooms = [k for k in place if not is_hall(k)]
+    on_hall = sum(any(is_hall(a if b == k else b) and links[(a, b)][0] == "door" for a, b in keys if k in (a, b)) for k in rooms)
+    if not 2 <= dg["vault"] <= 3 or cells_from("gate")["vault"] < 3 or dv["warden"] < 2 or far > 8 or on_hall < 0.55 * len(rooms):
         return None
     if "mess" in place and "kitchen" in place and tuple(sorted(("mess", "kitchen"))) not in pairs:
         return None
     doors = sum(k == "door" for k, _ in links.values())
-    return dict(place=place, links=links, W=W, H=H, gate=g, far=max(dg.values()), loops=doors - len(place) + 1,
-                doors=doors, dvault=dg["vault"], start=[k for k, v in dv.items() if v >= 2 and k not in ("gate",)])
+    walk = doors + sum(k == "open" for k, _ in links.values())
+    if walk - len(place) + 1 < 2:
+        return None
+    return dict(place=place, links=links, W=W, H=H, gate=g, far=far, loops=walk - len(place) + 1, doors=doors, on_hall=on_hall / len(rooms),
+                rooms=len(rooms), halls=len(halls), dvault=dg["vault"], start=[k for k in rooms if dv[k] >= 2 and k != "gate"])
 
 
 def build(players, seed):
@@ -414,10 +468,10 @@ def map_svg(m):
     o = []
     tone = {"gate": "#FBE3A2", "vault": "#FFC928", "warden": "#D8CDEE", "yard": "#DCE8D3", "cells": "#D5E1EC"}
     for k, (x, y, w, h) in m["place"].items():
-        o.append(f'<rect x="{ox+x*u+3}" y="{oy+y*u+3}" width="{w*u-6}" height="{h*u-6}" fill="{tone.get(k, "#F1EDE2")}" stroke="#3A372F" stroke-width="3"/>')
-        o.append(f'<text x="{ox+(x+w/2)*u}" y="{oy+(y+h/2)*u+6}" text-anchor="middle" font-size="17" font-weight="600" fill="#22201B">{ROOMS[k][0]}</text>')
-    st = {"door": ("#E7962A", 12, ""), "bars": ("#4A4A4A", 6, "4 4"), "crack": ("#B5482A", 8, "10 5"), "hatch": ("#2F6E55", 10, "")}
-    ln = {"door": 34, "bars": 46, "crack": 34, "hatch": 16}
+        o.append(f'<rect x="{ox+x*u+3}" y="{oy+y*u+3}" width="{w*u-6}" height="{h*u-6}" fill="{"#B9B2A2" if is_hall(k) else tone.get(k, "#F1EDE2")}" stroke="#3A372F" stroke-width="3"/>')
+        o.append(f'<text x="{ox+(x+w/2)*u}" y="{oy+(y+h/2)*u+6}" text-anchor="middle" font-size="17" font-weight="600" fill="#22201B">{label(k)}</text>')
+    st = {"door": ("#E7962A", 12, ""), "bars": ("#4A4A4A", 6, "4 4"), "crack": ("#B5482A", 8, "10 5"), "hatch": ("#2F6E55", 10, ""), "open": ("#B9B2A2", 10, "")}
+    ln = {"door": 34, "bars": 46, "crack": 34, "hatch": 16, "open": 60}
     for kind, ((x, y), (dx, dy)) in m["links"].values():
         c, w, da = st[kind]
         cx, cy, q = ox + (x + .5 + dx / 2) * u, oy + (y + .5 + dy / 2) * u, ln[kind] / 2
@@ -435,7 +489,7 @@ def map_svg(m):
         lx += 130
     H = ly + 26
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><rect width="{W}" height="{H:.0f}" fill="#FFFFFF"/>'
-            f'<text x="{ox}" y="36" font-size="19" font-weight="600" fill="#22201B">4인 지하감옥의 예 ({m["W"]}x{m["H"]}칸, {m["W"]*14}x{m["H"]*14}m, 방 {len(m["place"])}개)</text>' + "".join(o) + "</svg>")
+            f'<text x="{ox}" y="36" font-size="19" font-weight="600" fill="#22201B">4인 지하감옥의 예 ({m["W"]}x{m["H"]}칸, {m["W"]*14}x{m["H"]*14}m, 방 {m["rooms"]}개, 통로 {m["halls"]}칸)</text>' + "".join(o) + "</svg>")
 
 
 def main():
@@ -460,8 +514,8 @@ def main():
             fail += 1
         avg = lambda f: sum(f(m) for m in good) / len(good)
         use = Counter(k for m in good for k in m["place"])
-        print(f"{p}인 {SIZES[p]} 성공 {len(good)}/{runs}, 시도 최대 {max(t for _, t in ms)}, 방 {avg(lambda m: len(m['place'])):.1f}, 문 {avg(lambda m: m['doors']):.1f}, "
-              f"이음 {avg(lambda m: len(m['links'])):.1f}, 고리 최소 {min(m['loops'] for m in good)} 평균 {avg(lambda m: m['loops']):.1f}, 가장 먼 방 {max(m['far'] for m in good)}방, "
+        print(f"{p}인 {SIZES[p]} 성공 {len(good)}/{runs}, 시도 최대 {max(t for _, t in ms)}, 방 {avg(lambda m: m['rooms']):.1f}, 통로 문이 있는 방 {avg(lambda m: m['on_hall']):.0%}, 문 {avg(lambda m: m['doors']):.1f}, "
+              f"이음 {avg(lambda m: len(m['links'])):.1f}, 고리 최소 {min(m['loops'] for m in good)} 평균 {avg(lambda m: m['loops']):.1f}, 가장 먼 방 {max(m['far'] for m in good)}칸, "
               f"소장 시작 후보 최소 {min(len(m['start']) for m in good)}, 배치 종류 {len({tuple(sorted(m['place'].items())) for m in good})}")
         print("    나오는 비율", {ROOMS[k][0]: round(use[k] / len(good), 2) for k in ROOMS if not ROOMS[k][4]})
     m = next(m for m in (build(4, s)[0] for s in range(200)) if {"mess", "kitchen", "laundry"} <= set(m["place"]) and m["place"]["yard"][0] in (1, 2))
