@@ -1535,7 +1535,7 @@
 
 | 일 | 파일 |
 |----|------|
-| 굴 만들기: 방 고르기, 놓기, 잇기, 길 깎기 | `game/dungeon/generator/generator.gd`, `cave.gd`, `greybox.gd`, `generator_sdf.gd` |
+| 굴 만들기: 방 고르기, 놓기, 잇기, 길 깎기 | `game/dungeon/generator/generator.gd`, `cave.gd`, `greybox.gd`, `game/dungeon/modules/kit.gd` (`generator_sdf.gd`는 2026-12-05에 은퇴했다) |
 | 방 모듈과 표시 | `game/dungeon/modules/` (맵 관리자) |
 | 곁 보물과 작은 바늘, 둥지 | `game/dungeon/spots.gd` |
 | 큰 바늘 (부품을 엮어 실행) | `game/dungeon/set_pieces.gd`를 넓힌다 |
