@@ -500,7 +500,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 
 - **숨구멍 (2026-12-02 결정):** `id: breath_hole`, `fixed: true`, `tags: [breath_hole]`. 빠진 사람과 물건은 삼켜진다(가방 포함). 장산범이 빠지면 `on_fall`로 죽는다. 배치는 08 던전 문서 13장이다.
 - **상자 (2026-12-04 결정):** 상자는 WorldObject다. `chest_tier: 1~5`, `legend: id`(전설 상자의 종류, 5등급만), `lock_dc`, `key: id`(열쇠가 필요한 상자), `open_s`(뚜껑이 열리는 시간), `mimic_ok`(3등급 이상). 등급별 배수와 운은 Constants `loot.chest_mult: [0.3, 1, 3, 6, 15]`, `loot.lucky: {double: 0.1, rare: 0.01}`, `loot.legend_chance: 0.2`, `loot.share: {treasure: 0.45, floor: 0.25, cache: 0.15, monster: 0.15}`(08 던전 문서 4.4절).
-- **카노푸스 단지 (2026-12-02 결정):** 들 수 없으므로 Item이 아니라 WorldObject다. `fixed: true`, `ac: 17`, `hp: 10`, `ending_key: true_ending`, `damage_only: [fire]`, `hide_dc: 20`이다. 무덤 벽의 벽감 4곳은 종착점 Room의 `cache` 슬롯(15.2절)이고, 원정마다 그중 한 곳에 단지가 놓인다(08 던전 문서 9.4절).
+- **카노푸스 단지 (2026-12-02 결정):** 들 수 없으므로 Item이 아니라 WorldObject다. `fixed: true`, `ac: 17`, `hp: 10`, `ending_key: true_ending`, `damage_only: [fire]`, `hide_dc: 20`이다. 무덤 벽의 벽감 4곳은 아우렌 왕의 무덤 Room의 `cache` 슬롯(15.2절)이고 (2026-12-06 디자이너: 클리어 기준 없음), 원정마다 그중 한 곳에 단지가 놓인다(08 던전 문서 9.4절).
 
 ## 13. 플레이어 상호작용 폼
 
@@ -647,7 +647,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | groups | {band: [{group, weight}]} | 깊이 구간마다 |
 | special_rooms | Room id 목록 | |
 | endpoint | Room id | |
-| endpoint_xp | 정수 | 종착점 클리어 마일스톤 XP |
+| big_jackpot_xp | 정수 | 큰 대박을 들고 나온 마일스톤 XP (2026-12-06 디자이너: 클리어 기준 없음) |
 | category_weights | {category: 배율} | 08 던전 문서 4.2절 |
 | object_weights | {object: 배율} | 08 던전 문서 12.6절 |
 | living_object_chance | 확률 | 악마의 항문 0.2 |
@@ -670,7 +670,7 @@ Entity를 이어받는다. 플레이어, NPC, 몬스터가 같은 폼을 쓴다.
 | 필드 | 형식 | 설명 |
 |------|------|------|
 | id | id | |
-| kind | `collect` / `specific_item` / `proof` / `relic_recovery` / `endpoint` / `deliver` / `steal` | |
+| kind | `collect` / `specific_item` / `proof` / `relic_recovery` / `big_jackpot_out` / `deliver` / `steal` | `big_jackpot_out`은 정해진 굴에서 큰 대박을 들고 나오는 의뢰다. `deliver`에 `place: deep_room`이 있으면 석조 구역 맨 안쪽 방에 두고 오는 의뢰다 (2026-12-06 디자이너: 클리어 기준 없음) |
 | givers | Actor id / `board` | |
 | params | 뽑기 규칙 | 분류, 개수, 굴 |
 | goal | 조건 | |
