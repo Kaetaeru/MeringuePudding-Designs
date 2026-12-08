@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1290" viewBox="0 0 1200 1290" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" fill="none">
+<rect width="1200" height="1290" fill="#5b554d"/>
+<path d="M600 700 C480 700 330 680 260 600 C190 520 190 380 240 290 C290 190 400 130 540 125 C720 110 880 150 950 250 C1010 340 1010 470 950 560 C880 660 740 700 600 700" stroke="#2e2a26" stroke-width="46" stroke-linecap="round"/>
+<path d="M600 700 L600 850" stroke="#2e2a26" stroke-width="60" stroke-linecap="round"/>
+<path d="M690 696 L716 570" stroke="#2e2a26" stroke-width="56" stroke-linecap="round"/>
+<path d="M520 697 L545 560" stroke="#2e2a26" stroke-width="40" stroke-linecap="round"/>
+<path d="M540 125 L548 240" stroke="#2e2a26" stroke-width="40" stroke-linecap="round"/>
+<path d="M985 400 L850 396" stroke="#2e2a26" stroke-width="40" stroke-linecap="round"/>
+<path d="M245 285 C190 260 160 240 120 215" stroke="#2e2a26" stroke-width="40" stroke-linecap="round"/>
+<path d="M985 330 C1030 300 1050 285 1085 262" stroke="#2e2a26" stroke-width="40" stroke-linecap="round"/>
+<path d="M203 430 C250 400 270 460 300 430 C320 410 330 425 360 425" stroke="#2e2a26" stroke-width="20" stroke-linecap="round"/>
+<path d="M215 500 C260 490 280 530 300 480 C310 450 300 440 300 430" stroke="#2e2a26" stroke-width="20" stroke-linecap="round"/>
+<path d="M206 400 C240 350 280 360 300 385 C310 400 300 420 300 430" stroke="#2e2a26" stroke-width="20" stroke-linecap="round"/>
+<ellipse cx="105" cy="205" rx="53" ry="39" fill="#2e2a26"/>
+<ellipse cx="1105" cy="250" rx="49" ry="37" fill="#2e2a26"/>
+<ellipse cx="600" cy="860" rx="100" ry="47" fill="#2e2a26"/>
+<circle cx="262" cy="425" r="19" fill="#2e2a26"/>
+<circle cx="300" cy="480" r="19" fill="#2e2a26"/>
+<circle cx="250" cy="497" r="19" fill="#2e2a26"/>
+<circle cx="252" cy="358" r="19" fill="#2e2a26"/>
+<circle cx="300" cy="385" r="19" fill="#2e2a26"/>
+<path d="M340 400 C330 290 440 215 560 215 C700 200 850 250 870 370 C890 490 780 590 640 590 C500 600 350 530 340 400 Z" fill="#c99a5b" stroke="#2e2a26" stroke-width="10"/>
+<path d="M600 700 C480 700 330 680 260 600 C190 520 190 380 240 290 C290 190 400 130 540 125 C720 110 880 150 950 250 C1010 340 1010 470 950 560 C880 660 740 700 600 700" stroke="#a39d92" stroke-width="36" stroke-linecap="round"/>
+<path d="M600 700 L600 850" stroke="#a39d92" stroke-width="50" stroke-linecap="round"/>
+<path d="M690 696 L716 570" stroke="#a39d92" stroke-width="46" stroke-linecap="round"/>
+<path d="M520 697 L545 560" stroke="#a39d92" stroke-width="30" stroke-linecap="round"/>
+<path d="M540 125 L548 240" stroke="#a39d92" stroke-width="30" stroke-linecap="round"/>
+<path d="M985 400 L850 396" stroke="#a39d92" stroke-width="30" stroke-linecap="round"/>
+<path d="M245 285 C190 260 160 240 120 215" stroke="#a39d92" stroke-width="30" stroke-linecap="round"/>
+<path d="M985 330 C1030 300 1050 285 1085 262" stroke="#a39d92" stroke-width="30" stroke-linecap="round"/>
+<ellipse cx="105" cy="205" rx="48" ry="34" fill="#a39d92"/>
+<ellipse cx="1105" cy="250" rx="44" ry="32" fill="#a39d92"/>
+<ellipse cx="600" cy="860" rx="95" ry="42" fill="#a39d92"/>
+<path d="M203 430 C250 400 270 460 300 430 C320 410 330 425 360 425" stroke="#c99a5b" stroke-width="11" stroke-linecap="round"/>
+<path d="M215 500 C260 490 280 530 300 480 C310 450 300 440 300 430" stroke="#c99a5b" stroke-width="11" stroke-linecap="round"/>
+<path d="M206 400 C240 350 280 360 300 385 C310 400 300 420 300 430" stroke="#c99a5b" stroke-width="11" stroke-linecap="round"/>
+<circle cx="262" cy="425" r="14" fill="#c99a5b"/>
+<circle cx="300" cy="480" r="14" fill="#c99a5b"/>
+<circle cx="250" cy="497" r="14" fill="#c99a5b"/>
+<circle cx="252" cy="358" r="14" fill="#c99a5b"/>
+<circle cx="300" cy="385" r="14" fill="#c99a5b"/>
+<path d="M905 620 C850 665 790 685 745 692" stroke="#c99a5b" stroke-width="36"/>
+<path d="M222 330 C230 305 245 280 262 255" stroke="#c99a5b" stroke-width="36"/>
+<path d="M760 142 C800 150 850 170 885 190" stroke="#c99a5b" stroke-width="36"/>
+<path d="M340 400 C330 290 440 215 560 215 C700 200 850 250 870 370 C890 490 780 590 640 590 C500 600 350 530 340 400 Z" fill="#c99a5b"/>
+<path d="M372 320 C400 250 480 218 560 215 C680 202 790 235 840 300 C870 345 880 400 868 440 L828 430 C836 395 825 355 800 325 C740 275 660 255 565 262 C490 265 430 295 405 335 Z" fill="#8f8a82" stroke="#4a453f" stroke-width="3"/>
+<path d="M462 567 C520 590 590 596 655 589 L650 550 C590 557 530 550 485 532 Z" fill="#8f8a82" stroke="#4a453f" stroke-width="3"/>
+<ellipse cx="445" cy="455" rx="30" ry="18" fill="#8f8a82" stroke="#4a453f" stroke-width="3"/>
+<ellipse cx="700" cy="500" rx="26" ry="16" fill="#8f8a82" stroke="#4a453f" stroke-width="3"/>
+<ellipse cx="690" cy="330" rx="22" ry="14" fill="#8f8a82" stroke="#4a453f" stroke-width="3"/>
+<path d="M620 860 L620 720 C620 700 690 715 697 680 L712 590 C720 540 700 490 650 475 C560 455 500 430 520 380 C540 330 640 325 675 365 C705 400 690 450 660 478" stroke="#4d3018" stroke-width="13" stroke-dasharray="3 8"/>
+<path d="M620 860 L620 720 C620 700 690 715 697 680 L712 590 C720 540 700 490 650 475 C560 455 500 430 520 380 C540 330 640 325 675 365 C705 400 690 450 660 478" stroke="#2b2b2e" stroke-width="3"/>
+<path d="M652 570 C740 555 810 500 846 436" stroke="#6b4423" stroke-width="13"/>
+<path d="M652 570 C740 555 810 500 846 436" stroke="#a8743d" stroke-width="9" stroke-dasharray="7 2"/>
+<path d="M610 262 L604 350" stroke="#6b4423" stroke-width="13"/>
+<path d="M610 262 L604 350" stroke="#a8743d" stroke-width="9" stroke-dasharray="7 2"/>
+<circle cx="602" cy="402" r="36" fill="#8a6416"/>
+<circle cx="602" cy="400" r="30" fill="#f0c23c"/>
+<circle cx="590" cy="392" r="5" fill="#fff2b0"/>
+<circle cx="612" cy="396" r="5" fill="#fff2b0"/>
+<circle cx="600" cy="412" r="5" fill="#fff2b0"/>
+<circle cx="585" cy="408" r="5" fill="#fff2b0"/>
+<circle cx="616" cy="412" r="5" fill="#fff2b0"/>
+<path d="M765 420 C860 470 930 600 1060 705" stroke="#3a1420" stroke-width="20" stroke-dasharray="4 9" opacity=".75"/>
+<path d="M765 420 C700 440 560 520 440 500" stroke="#3a1420" stroke-width="20" stroke-dasharray="4 9" opacity=".75"/>
+<path d="M850 664 C920 690 980 700 1060 705" stroke="#3a1420" stroke-width="20" stroke-dasharray="4 9" opacity=".75"/>
+<ellipse cx="765" cy="420" rx="19" ry="14" fill="#1b0d10" stroke="#7a4a24" stroke-width="6"/>
+<ellipse cx="850" cy="664" rx="19" ry="14" fill="#1b0d10" stroke="#7a4a24" stroke-width="6"/>
+<ellipse cx="1075" cy="710" rx="72" ry="48" fill="#3a1420" stroke="#e07a8a" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="1040" cy="700" r="6" fill="#7fae4d"/>
+<circle cx="1068" cy="722" r="6" fill="#7fae4d"/>
+<circle cx="1100" cy="700" r="6" fill="#7fae4d"/>
+<circle cx="1084" cy="690" r="5" fill="#f0c23c"/>
+<circle cx="1056" cy="738" r="5" fill="#f0c23c"/>
+<circle cx="1115" cy="722" r="5" fill="#f0c23c"/>
+<path d="M287 222 L392 300" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="287" cy="222" r="9" fill="#ffe9a8" stroke="#2e2a26" stroke-width="3"/>
+<circle cx="287" cy="222" r="3.5" fill="#2e2a26"/>
+<path d="M905 600 L815 520" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="905" cy="600" r="9" fill="#ffe9a8" stroke="#2e2a26" stroke-width="3"/>
+<circle cx="905" cy="600" r="3.5" fill="#2e2a26"/>
+<path d="M318 642 L410 512" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="318" cy="642" r="9" fill="#ffe9a8" stroke="#2e2a26" stroke-width="3"/>
+<circle cx="318" cy="642" r="3.5" fill="#2e2a26"/>
+<defs>
+<marker id="b" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto">
+<path d="M0 0 L5 2.5 L0 5 Z" fill="#1f5fd0"/>
+</marker>
+</defs>
+<path d="M600 570 C720 566 820 515 850 430 C850 340 760 250 628 240 L622 345" stroke="#fff" stroke-width="8" opacity=".55"/>
+<path d="M600 570 C720 566 820 515 850 430 C850 340 760 250 628 240 L622 345" stroke="#1f5fd0" stroke-width="4.5" marker-end="url(#b)"/>
+<defs>
+<marker id="r" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto">
+<path d="M0 0 L5 2.5 L0 5 Z" fill="#d02525"/>
+</marker>
+</defs>
+<path d="M560 545 C565 500 575 470 588 445" stroke="#fff" stroke-width="8" opacity=".55"/>
+<path d="M560 545 C565 500 575 470 588 445" stroke="#d02525" stroke-width="4.5" marker-end="url(#r)"/>
+<defs>
+<marker id="g" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto">
+<path d="M0 0 L5 2.5 L0 5 Z" fill="#1d7a35"/>
+</marker>
+</defs>
+<path d="M203 430 C250 400 270 460 300 430 C320 410 330 425 360 425 C430 415 500 405 558 402" stroke="#fff" stroke-width="8" opacity=".55"/>
+<path d="M203 430 C250 400 270 460 300 430 C320 410 330 425 360 425 C430 415 500 405 558 402" stroke="#1d7a35" stroke-width="4.5" marker-end="url(#g)"/>
+<circle cx="450" cy="265" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<circle cx="530" cy="238" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<circle cx="700" cy="236" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<circle cx="780" cy="270" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<circle cx="853" cy="375" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<circle cx="480" cy="400" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="455" cy="360" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="540" cy="470" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="660" cy="430" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="720" cy="380" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="640" cy="300" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="510" cy="330" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="750" cy="470" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="400" cy="400" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="262" cy="425" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="300" cy="480" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="252" cy="358" r="6" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="678" cy="640" r="7" fill="#7a3fb0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="720" cy="645" r="7" fill="#7a3fb0" stroke="#fff" stroke-width="1.5"/>
+<rect x="715" y="835" width="328" height="50" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="732" cy="850" r="11" fill="#e8c766"/>
+<text x="732" y="855" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">1</text>
+<text x="749" y="856" font-size="16" font-weight="700" fill="#f4ead2">입구 하역장</text>
+<text x="749" y="877" font-size="13" fill="#cdbf9f">훔친 것을 싣는 곳, 끌려와 쫓겨나는 곳</text>
+<rect x="380" y="608" width="110" height="30" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="397" cy="623" r="11" fill="#e8c766"/>
+<text x="397" y="628" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">2</text>
+<text x="414" y="629" font-size="16" font-weight="700" fill="#f4ead2">구경 턱</text>
+<rect x="412" y="418" width="144" height="30" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="429" cy="433" r="11" fill="#e8c766"/>
+<text x="429" y="438" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">3</text>
+<text x="446" y="439" font-size="16" font-weight="700" fill="#f4ead2">두목의 더미</text>
+<rect x="18" y="420" width="159" height="50" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="35" cy="435" r="11" fill="#e8c766"/>
+<text x="35" y="440" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">4</text>
+<text x="52" y="441" font-size="16" font-weight="700" fill="#f4ead2">잠자리 굴</text>
+<text x="52" y="462" font-size="13" fill="#cdbf9f">졸개마다 숨긴 곳</text>
+<rect x="575" y="160" width="185" height="50" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="592" cy="175" r="11" fill="#e8c766"/>
+<text x="592" y="180" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">5</text>
+<text x="609" y="181" font-size="16" font-weight="700" fill="#f4ead2">궁수 턱</text>
+<text x="609" y="202" font-size="13" fill="#cdbf9f">돌. 두더지가 못 옴</text>
+<rect x="706" y="441" width="144" height="30" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="723" cy="456" r="11" fill="#e8c766"/>
+<text x="723" y="461" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">6</text>
+<text x="740" y="462" font-size="16" font-weight="700" fill="#f4ead2">두더지 구멍</text>
+<rect x="1000" y="770" width="211" height="50" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="1017" cy="785" r="11" fill="#e8c766"/>
+<text x="1017" y="790" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">7</text>
+<text x="1034" y="791" font-size="16" font-weight="700" fill="#f4ead2">먹이 창고</text>
+<text x="1034" y="812" font-size="13" fill="#cdbf9f">땅속. 자리는 매번 다름</text>
+<rect x="18" y="120" width="198" height="50" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="35" cy="135" r="11" fill="#e8c766"/>
+<text x="35" y="140" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">8</text>
+<text x="52" y="141" font-size="16" font-weight="700" fill="#f4ead2">옛 채굴장</text>
+<text x="52" y="162" font-size="13" fill="#cdbf9f">조용함. 숨 돌리는 곳</text>
+<rect x="745" y="612" width="127" height="30" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="762" cy="627" r="11" fill="#e8c766"/>
+<text x="762" y="632" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">9</text>
+<text x="779" y="633" font-size="16" font-weight="700" fill="#f4ead2">경비 자리</text>
+<rect x="1040" y="180" width="127" height="30" rx="2" fill="#17140f" opacity=".9"/>
+<circle cx="1057" cy="195" r="11" fill="#e8c766"/>
+<text x="1057" y="200" font-size="14" font-weight="700" fill="#17140f" text-anchor="middle">8</text>
+<text x="1074" y="201" font-size="16" font-weight="700" fill="#f4ead2">옛 채굴장</text>
+<text x="24" y="44" font-size="26" font-weight="700" fill="#f4ead2">고블린 소굴 — 위에서 본 모습</text>
+<text x="24" y="70" font-size="15" fill="#cdbf9f">예시 한 판. 가운데 굴의 너비는 약 60m</text>
+<path d="M24 742 h26" stroke="#fff" stroke-width="8" opacity=".7"/>
+<path d="M24 742 h26" stroke="#1f5fd0" stroke-width="5"/>
+<text x="58" y="747" font-size="14.5" fill="#f4ead2">위로: 두더지 안전, 눈에 띔</text>
+<path d="M24 766 h26" stroke="#fff" stroke-width="8" opacity=".7"/>
+<path d="M24 766 h26" stroke="#d02525" stroke-width="5"/>
+<text x="58" y="771" font-size="14.5" fill="#f4ead2">가로질러: 빠름, 전부 위험</text>
+<path d="M24 790 h26" stroke="#fff" stroke-width="8" opacity=".7"/>
+<path d="M24 790 h26" stroke="#1d7a35" stroke-width="5"/>
+<text x="58" y="795" font-size="14.5" fill="#f4ead2">뒤로: 좁고 어두움, 자는 놈들</text>
+<rect x="24" y="812" width="26" height="16" fill="#c99a5b"/>
+<text x="58" y="825" font-size="14.5" fill="#f4ead2">흙: 두더지가 올라옴</text>
+<rect x="24" y="836" width="26" height="16" fill="#a39d92"/>
+<text x="58" y="849" font-size="14.5" fill="#f4ead2">돌: 두더지가 못 올라옴</text>
+<circle cx="268" cy="844" r="7" fill="#4f8a2b" stroke="#fff" stroke-width="1.5"/>
+<text x="284" y="849" font-size="14.5" fill="#f4ead2">졸개</text>
+<circle cx="344" cy="844" r="7" fill="#7a3fb0" stroke="#fff" stroke-width="1.5"/>
+<text x="360" y="849" font-size="14.5" fill="#f4ead2">경비</text>
+<circle cx="420" cy="844" r="7" fill="#b3261e" stroke="#fff" stroke-width="1.5"/>
+<text x="436" y="849" font-size="14.5" fill="#f4ead2">궁수</text>
+<circle cx="268" cy="820" r="8" fill="#ffe9a8" stroke="#2e2a26" stroke-width="3"/>
+<text x="294" y="825" font-size="14.5" fill="#f4ead2">마을이 보이는 틈</text>
+<rect x="0" y="930" width="1200" height="360" fill="#3f3a34"/>
+<text x="24" y="966" font-size="26" font-weight="700" fill="#f4ead2">옆에서 자른 모습</text>
+<path d="M300 1160 L300 1090 C330 970 480 955 640 960 C800 955 900 990 930 1090 L930 1160 Z" fill="#d8c9a6" />
+<path d="M0 1160 H1200 V1290 H0 Z" fill="#a67a45" />
+<path d="M300 1160 V1090 H390 V1160 Z" fill="#8f8a82" />
+<path d="M830 1160 V1055 H930 V1160 Z" fill="#8f8a82" />
+<path d="M0 1160 H300 V1184 H0 Z" fill="#8f8a82" />
+<path d="M930 1160 H1200 V1184 H930 Z" fill="#8f8a82" />
+<path d="M130 1160 V1100 Q170 1075 210 1100 V1160 Z" fill="#d8c9a6" />
+<path d="M1010 1160 V1100 Q1050 1075 1090 1100 V1160 Z" fill="#d8c9a6" />
+<path d="M210 1108 L322 1048" stroke="#d8c9a6" stroke-width="12"/>
+<path d="M175 1114 L580 1100" stroke="#ffe9a8" stroke-width="2.5" stroke-dasharray="2 8" opacity="0"/>
+<path d="M625 1052 H832" stroke="#6b4423" stroke-width="9"/>
+<path d="M700 1056 V1160" stroke="#6b4423" stroke-width="6"/>
+<path d="M545 1160 Q600 1075 660 1160 Z" fill="#f0c23c" stroke="#8a6416" stroke-width="4"/>
+<path d="M475 1160 C475 1205 560 1222 700 1220 C800 1220 860 1238 960 1240" stroke="#2a1218" stroke-width="44"/>
+<ellipse cx="1010" cy="1242" rx="100" ry="36" fill="#2a1218"/>
+<ellipse cx="690" cy="1220" rx="50" ry="21" fill="#7d6a63"/>
+<path d="M645 1212 L622 1220 L645 1229 Z" fill="#e58f9b"/>
+<path d="M660 1234 l-14 9 M680 1238 l-12 9" stroke="#e9d9c8" stroke-width="5"/>
+<path d="M475 1157 V1204" stroke="#efe0b0" stroke-width="3"/>
+<circle cx="345" cy="1061.25" r="6.8999999999999995" fill="#1d3f8f"/>
+<path d="M345 1068.15 V1080.8 M345 1080.8 l-5.75 9.2 M345 1080.8 l5.75 9.2 M336.95 1073.9 h16.099999999999998" stroke="#1d3f8f" stroke-width="4.0249999999999995" stroke-linecap="round"/>
+<circle cx="365" cy="1061.25" r="6.8999999999999995" fill="#1d3f8f"/>
+<path d="M365 1068.15 V1080.8 M365 1080.8 l-5.75 9.2 M365 1080.8 l5.75 9.2 M356.95 1073.9 h16.099999999999998" stroke="#1d3f8f" stroke-width="4.0249999999999995" stroke-linecap="round"/>
+<circle cx="170" cy="1131.25" r="6.8999999999999995" fill="#1d3f8f"/>
+<path d="M170 1138.15 V1150.8 M170 1150.8 l-5.75 9.2 M170 1150.8 l5.75 9.2 M161.95 1143.9 h16.099999999999998" stroke="#1d3f8f" stroke-width="4.0249999999999995" stroke-linecap="round"/>
+<circle cx="860" cy="1030" r="6" fill="#b3261e"/>
+<path d="M860 1036 V1047 M860 1047 l-5 8 M860 1047 l5 8 M853 1041 h14" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="890" cy="1030" r="6" fill="#b3261e"/>
+<path d="M890 1036 V1047 M890 1047 l-5 8 M890 1047 l5 8 M883 1041 h14" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="430" cy="1135" r="6" fill="#4f8a2b"/>
+<path d="M430 1141 V1152 M430 1152 l-5 8 M430 1152 l5 8 M423 1146 h14" stroke="#4f8a2b" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="520" cy="1135" r="6" fill="#4f8a2b"/>
+<path d="M520 1141 V1152 M520 1152 l-5 8 M520 1152 l5 8 M513 1146 h14" stroke="#4f8a2b" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="740" cy="1135" r="6" fill="#4f8a2b"/>
+<path d="M740 1141 V1152 M740 1152 l-5 8 M740 1152 l5 8 M733 1146 h14" stroke="#4f8a2b" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="780" cy="1135" r="6" fill="#4f8a2b"/>
+<path d="M780 1141 V1152 M780 1152 l-5 8 M780 1152 l5 8 M773 1146 h14" stroke="#4f8a2b" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="955" cy="1258" r="6" fill="#4f8a2b"/>
+<path d="M962 1259 h22" stroke="#4f8a2b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="995" cy="1258" r="6" fill="#4f8a2b"/>
+<path d="M1002 1259 h22" stroke="#4f8a2b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1040" cy="1258" r="6" fill="#6b8fe0"/>
+<path d="M1047 1259 h22" stroke="#6b8fe0" stroke-width="5" stroke-linecap="round"/>
+<circle cx="940" cy="1268" r="4" fill="#f0c23c"/>
+<circle cx="985" cy="1268" r="4" fill="#f0c23c"/>
+<circle cx="1072" cy="1268" r="4" fill="#f0c23c"/>
+<text x="420" y="1048" font-size="15" font-weight="700" fill="#17140f" text-anchor="middle">구경 턱</text>
+<text x="838" y="1022" font-size="15" font-weight="700" fill="#17140f" text-anchor="middle">궁수 턱</text>
+<text x="602" y="1102" font-size="15" font-weight="700" fill="#17140f" text-anchor="middle">더미</text>
+<text x="728" y="1040" font-size="15" font-weight="700" fill="#17140f" text-anchor="middle">나무 발판</text>
+<text x="170" y="1068" font-size="15" font-weight="700" fill="#f4ead2" text-anchor="middle">갱도</text>
+<text x="1050" y="1068" font-size="15" font-weight="700" fill="#f4ead2" text-anchor="middle">갱도</text>
+<text x="470" y="1240" font-size="14" font-weight="700" fill="#17140f" text-anchor="end">밧줄로 내려감</text>
+<text x="1010" y="1228" font-size="15" font-weight="700" fill="#f4ead2" text-anchor="middle">먹이 창고</text>
+<text x="690" y="1264" font-size="15" font-weight="700" fill="#17140f" text-anchor="middle">두더지</text>
+</svg>
