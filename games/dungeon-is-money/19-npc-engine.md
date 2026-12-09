@@ -4,6 +4,7 @@
 
 - 디자이너가 정한 것: 못 본 범인을 어림으로 고르지 않는다. 하지 않은 일로 범인이 되는 것은 불쾌하고 이상하다.
 - 나머지 세부는 코디네이터가 추천했고 디자이너가 만들라고 했다. 해 보고 바꾼다.
+- **다른 게임의 검증된 장치를 먼저 본다(디자이너, 2026-12-09).** GTA V·VI, RDR2, Skyrim, Kingdom Come의 사회 시스템을 정리한 역기획서가 [research/open-world-social-systems.md](research/open-world-social-systems.md)다. 이 문서의 절을 고칠 때는 그 12장을 옆에 둔다.
 
 ## 0. 한눈에
 
