@@ -26,6 +26,14 @@
 
 | 파일 | 내용 |
 |------|------|
+| [level-design-rules.md](level-design-rules.md) | 2026-12-09 연구 보고서. 1인칭 게임의 레벨 디자인 규칙과 잴 수 있는 기준(고리와 여러 입구, 길잡이, 시선, 숨는 곳, 협동과 무작위 배치의 검사). 다른 장르는 요소만 빌렸다. 11장이 20 §5에 쓰였다 |
+| [skyrim-family-level-design.md](skyrim-family-level-design.md) | 2026-12-09 역기획서. 스카이림 계열의 던전과 거점: 벽은 키트로 돌려 쓰고, 사는 놈과 갈고리로 얼굴을 바꾼다. 고블린 굴, 랜드마크, 시선, 소리 공식. 14장이 20 §5에 쓰였다 |
+| [periodic-threat-and-growth.md](periodic-threat-and-growth.md) | 2026-12-09 역기획서. 정해진 날에 오는 위협(7 Days to Die, 나이트레인, 리썰 컴퍼니 등)과 그 사이의 성장. 예고 단계, 늦었을 때, 지는 법. 12장이 21 §7과 §9에 쓰였다 |
+| [friendslop-blame.md](friendslop-blame.md) | 2026-12-09 역기획서. 친구가 친구를 망치는 장치(리썰 컴퍼니, PEAK, R.E.P.O., 시 오브 시브즈 등 열한 게임): 한 명이 쥐고 다른 한 명이 치른다. 8장이 우리 기획과의 비교와 더할 것 여섯이다 |
+| [class-growth-balance.md](class-growth-balance.md) | 2026-12-09 역기획서. 직업마다 자라는 모양과 몫(SRD 5.2, 다크 앤 다커, 딥 락 갤럭틱, 버민타이드 2 등), 무기 단, 인원 배율. 마지막 장이 21 §7.2에 쓰였다. 직업별 성장표는 SRD 모양이라 우리 규칙(02 §6~8)과 다르다 |
+| [systemic-intuition.md](systemic-intuition.md) | 2026-12-09 역기획서. 적은 규칙을 곱하고 원인을 보이게 하는 법: 차기, 던지기, 나르기, 불, 소리와 거기에 반응하는 몬스터와 NPC. 10장이 규칙과 검사 목록이다 |
+| [fp-combat-and-bosses.md](fp-combat-and-bosses.md) | 2026-12-09 역기획서. 1인칭 근접 전투와 보스: 예고, 틈, 페이즈, 인원, 성장이 보이는 법. 13장이 21 §7.3에 쓰였다 |
+| [animation-readability.md](animation-readability.md) | 2026-12-09 연구 보고서. 몸만 보고 읽히는 캐릭터: 실루엣, 공격 예고, NPC의 상태와 사회 신호, 친구의 3인칭 몸. 8장이 시작값, 장면별 박자표, 검사 목록, 디자이너가 정할 일이다 |
 | [open-world-social-systems.md](open-world-social-systems.md) | 2026-12-09 역기획서. GTA V·VI, RDR2, Skyrim, KCD1·2와 Blacklist, TLOU, Hitman, WD2의 지각, 목격과 신고, 수배, 체포, 장물, 하루, 따로 반응하기, 평판, 기억, 변장. 12장이 19 §5와 20 §2.3~2.11에 옮길 것 |
 | [questionnaire-2026-12-05.md](questionnaire-2026-12-05.md) | 2026-12-05 밤 작업 중 추천대로 적용한 결정(여관 내기 게시판, 구덩이·노름굴 악용 막기, 화살 피하기 보류, 동료 품삯) |
 | [questionnaire.md](questionnaire.md) | 질문마다 답. 맨 끝의 "결정 현황", "문서 반영 뒤 추가 결정", "경제 시뮬레이션 v2 뒤 결정" 세 절이 요약이다 |
