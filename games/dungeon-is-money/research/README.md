@@ -26,6 +26,7 @@
 
 | 파일 | 내용 |
 |------|------|
+| [open-world-social-systems.md](open-world-social-systems.md) | 2026-12-09 역기획서. GTA V·VI, RDR2, Skyrim, KCD1·2와 Blacklist, TLOU, Hitman, WD2의 지각, 목격과 신고, 수배, 체포, 장물, 하루, 따로 반응하기, 평판, 기억, 변장. 12장이 19 §5와 20 §2.3~2.11에 옮길 것 |
 | [questionnaire-2026-12-05.md](questionnaire-2026-12-05.md) | 2026-12-05 밤 작업 중 추천대로 적용한 결정(여관 내기 게시판, 구덩이·노름굴 악용 막기, 화살 피하기 보류, 동료 품삯) |
 | [questionnaire.md](questionnaire.md) | 질문마다 답. 맨 끝의 "결정 현황", "문서 반영 뒤 추가 결정", "경제 시뮬레이션 v2 뒤 결정" 세 절이 요약이다 |
 | [economy-simulation-v2.md](economy-simulation-v2.md) | 새 구조(전원 입장, 자동 복귀, 최종 보스, 레벨 1~10)로 다시 돌린 경제 시뮬레이션. 권하는 숫자 대부분이 그대로 결정이 됐다(README 16장 "경제 수치"). 스크립트 [sim/economy_sim_v2.py](sim/economy_sim_v2.py) |
